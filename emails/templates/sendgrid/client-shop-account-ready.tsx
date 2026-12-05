@@ -20,7 +20,7 @@ export default function ShopAccountReadyEmail() {
   return (
     <TransactionalLayout preview="Your SeeMyHealth shop account is ready, and it already knows you.">
       <Eyebrow>Your shop account</Eyebrow>
-      <Heading>One you, everywhere.</Heading>
+      <Heading>One You, Everywhere</Heading>
       <Body>
         We've set up your account at the SeeMyHealth shop and joined it to your app, so your orders,
         your devices and any Premium discounts all live in one place.

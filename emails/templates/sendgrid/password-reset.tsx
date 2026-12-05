@@ -15,7 +15,6 @@ const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
 
 const IMAGES = {
   heroRing: `${CDN}/ring-gold-hands-portrait/public`,
-  goalsAchieved: `${CDN}/app-goals-achieved/public`,
 };
 
 export default function PasswordResetEmail() {
@@ -25,22 +24,23 @@ export default function PasswordResetEmail() {
       {/* ── Hero image ── */}
       <Img
         src={IMAGES.heroRing}
-        alt="SeeMyHealth smart ring"
-        width="100%"
+        alt="Ring One in Aurora Gold, held in two hands"
+        width="560"
+        height="700"
         style={heroImage}
       />
 
       {/* ── Heading ── */}
-      <Text style={heading}>Reset your password</Text>
+      <Text style={heading}>Reset Your Password</Text>
 
       <Text style={paragraph}>
-        Hey {"{{first_name}}"}, we received a request to reset your
+        {"Hey{{#if first_name}} {{first_name}}{{/if}},"} we received a request to reset your
         SeeMyHealth password. Tap the button below to choose a new one.
       </Text>
 
       {/* ── Reset CTA ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/auth/reset/{{reset_token}}`}>
+        <PrimaryButton href="{{action_url}}">
           Reset Password
         </PrimaryButton>
       </Section>
@@ -58,7 +58,7 @@ export default function PasswordResetEmail() {
       <Text style={sectionLabel}>SECURITY</Text>
 
       <Section style={securityCard}>
-        <Text style={securityHeading}>Did not request this?</Text>
+        <Text style={securityHeading}>Didn't Request This?</Text>
         <Text style={securityText}>
           If you did not request a password reset, you can safely ignore
           this email. Your password will not change.
@@ -66,7 +66,7 @@ export default function PasswordResetEmail() {
 
         <Hr style={cardDivider} />
 
-        <Text style={tipsHeading}>Keep your account secure</Text>
+        <Text style={tipsHeading}>Keep Your Account Safe</Text>
 
         <Section style={tipRow}>
           <Row>
@@ -98,45 +98,6 @@ export default function PasswordResetEmail() {
 
       <Hr style={divider} />
 
-      {/* ── While you're here ── */}
-      <Section style={featureCard}>
-        <Img
-          src={IMAGES.goalsAchieved}
-          alt="SeeMyHealth app goals dashboard"
-          width="100%"
-          style={featureImage}
-        />
-        <Section style={featureContent}>
-          <Text style={featureLabel}>WHILE YOU ARE HERE</Text>
-          <Text style={featureHeading}>Enable biometric login</Text>
-          <Text style={featureText}>
-            Skip the password entirely. Turn on Face ID or Touch ID in the
-            app for faster, more secure access to your health data.
-          </Text>
-        </Section>
-      </Section>
-
-      <Hr style={divider} />
-
-      {/* ── App download ── */}
-      <Section style={appDownloadSection}>
-        <Text style={appDownloadHeading}>Get the app</Text>
-        <Row>
-          <Column style={appBtnCol}>
-            <a href={`${BASE_URL}/download/ios`} style={appButton}>
-              App Store
-            </a>
-          </Column>
-          <Column style={appBtnCol}>
-            <a href={`${BASE_URL}/download/android`} style={appButton}>
-              Google Play
-            </a>
-          </Column>
-        </Row>
-      </Section>
-
-      <Hr style={divider} />
-
       <Text style={footerNote}>
         This email was sent to {"{{email}}"}. If you did not request a
         password reset, please contact{" "}
@@ -149,7 +110,8 @@ export default function PasswordResetEmail() {
 
 // ── Styles ──
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
+  width: "100%",
   borderRadius: "12px",
   display: "block" as const,
   marginBottom: "24px",
@@ -267,7 +229,7 @@ const featureCard = {
   border: "1px solid #1a1a1a",
 };
 
-const featureImage = {
+const featureImage = { backgroundColor: "#141414", height: "auto",
   display: "block" as const,
   borderRadius: "0",
 };

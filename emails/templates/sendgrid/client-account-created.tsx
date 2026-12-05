@@ -10,15 +10,17 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_ACCOUNT_CREATED: a practice made an account for this person at the counter. */
+/** CLIENT_ACCOUNT_CREATED: a centre made an account for this person at the counter. */
 export default function ClientAccountCreatedEmail() {
   return (
     <TransactionalLayout preview="Your account is ready. A couple of taps and it's all yours.">
       <Eyebrow>Your account is ready</Eyebrow>
-      <Heading>Hi {field("client_name")}, we saved you a seat.</Heading>
+      <Heading>
+        {"{{#if client_name}}"}Hi {field("client_name")}, We{"{{else}}"}We{"{{/if}}"} Saved You a Seat
+      </Heading>
       <Body>
         Your SeeMyHealth account has been set up for you
-        {"{{#if practice_name}}"} by {field("practice_name")}{"{{/if}}"}. All that's left
+        {"{{#if centre_name}}"} by {field("centre_name")}{"{{/if}}"}. All that's left
         is the fun part: pick how you'll sign in and make it yours.
       </Body>
 

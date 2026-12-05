@@ -12,7 +12,7 @@ import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const LINKS = "https://links.seemyhealth.ai";
 
 const IMAGES = {
   hero: `${CDN}/lifestyle-athlete/public`,
@@ -27,21 +27,22 @@ export default function ChallengeWonEmail() {
         <Img
           src={IMAGES.hero}
           width="560"
-          alt="Challenge champion"
+          height="315"
+          alt="Someone mid-workout, giving it everything"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroLabel}>CHALLENGE CHAMPION</Text>
-          <Text style={heroTitle}>You did it.</Text>
+          <Text style={heroTitle}>You Did It</Text>
         </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        Congrats, {"{{first_name}}"}.
+        {"Congratulations{{#if first_name}}, {{first_name}}{{/if}}"}
       </Text>
       <Text style={paragraph}>
-        You crushed the <strong style={{ color: "#f5f5f5" }}>{"{{challenge_name}}"}</strong> challenge
+        You won the <strong style={{ color: "#f5f5f5" }}>{"{{challenge_name}}"}</strong> challenge
         and came out on top. Your dedication is paying off.
       </Text>
 
@@ -142,7 +143,7 @@ export default function ChallengeWonEmail() {
 
       {/* ── Share ── */}
       <Section style={shareSection} className="force-white">
-        <Text style={shareHeading}>Share your win</Text>
+        <Text style={shareHeading}>Share Your Win</Text>
         <Text style={shareText}>
           Let your friends know you are a challenge champion.
         </Text>
@@ -180,12 +181,12 @@ export default function ChallengeWonEmail() {
 
       {/* ── Next challenge CTA ── */}
       <Section style={ctaSection}>
-        <Text style={ctaHeading}>Ready for the next one?</Text>
+        <Text style={ctaHeading}>Ready for the Next One?</Text>
         <Text style={ctaText}>
-          New challenges start every week. Keep your momentum going.
+          Find your next challenge in the app and keep the momentum going.
         </Text>
         <Section style={ctaCenter}>
-          <PrimaryButton href={`${BASE_URL}/app`}>
+          <PrimaryButton href={`${LINKS}/challenges`}>
             Browse Challenges
           </PrimaryButton>
         </Section>
@@ -204,7 +205,7 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",

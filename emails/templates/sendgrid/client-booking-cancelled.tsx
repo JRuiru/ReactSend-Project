@@ -12,19 +12,19 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_BOOKING_CANCELLED: a booking with a provider has been cancelled. */
+/** CLIENT_BOOKING_CANCELLED: a booking with an expert has been cancelled. */
 export default function BookingCancelledEmail() {
   return (
     <TransactionalLayout preview="Your booking is cancelled. Here are the details.">
       <Eyebrow>Booking cancelled</Eyebrow>
-      <Heading>Your booking is cancelled.</Heading>
+      <Heading>Your Booking Is Cancelled</Heading>
       <Body>
         This one's off the calendar. Here's what was cancelled, so nothing catches you by surprise.
       </Body>
 
       <DetailCard
         rows={[
-          ["Provider", field("provider_name")],
+          ["Expert", field("expert_name")],
           ["Service", field("service_name")],
           ["Date", field("appointment_date")],
         ]}
@@ -32,11 +32,11 @@ export default function BookingCancelledEmail() {
       />
 
       <IfField name="cancellation_reason">
-        <Body>Reason given: {field("cancellation_reason")}</Body>
+        <Body>The reason given: {field("cancellation_reason")}</Body>
       </IfField>
 
       <Body>
-        Still want to be seen? Book another time whenever suits you. If you'd paid, any refund
+        Still want that session? Book another time whenever suits you. If you'd paid, any refund
         follows on its own.
       </Body>
 

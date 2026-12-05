@@ -1,14 +1,20 @@
 import { Hr, Section, Text, Link } from "@react-email/components";
 import * as React from "react";
+import { MarketingFooter } from "./MarketingFooter";
 
 interface FooterProps {
-  /** SendGrid templates pass "{{year}}", so the year is the send's, not the deploy's. */
+  /**
+   * SendGrid templates pass "{{year}}", so the year is the send's, not the deploy's. "" leaves the
+   * year out, for a template whose sender sends no `year` (the backend's feedback emails).
+   */
   year?: string;
   /** SendGrid templates pass "{{support_email}}" for a line saying where to ask. */
   supportEmail?: string;
+  /** A marketing (Klaviyo) email: adds the unsubscribe and preference links and the postal address. */
+  marketing?: boolean;
 }
 
-export const Footer = ({ year, supportEmail }: FooterProps = {}) => (
+export const Footer = ({ year, supportEmail, marketing }: FooterProps = {}) => (
   <Section>
     <Hr style={hr} />
     {supportEmail && (
@@ -20,13 +26,14 @@ export const Footer = ({ year, supportEmail }: FooterProps = {}) => (
       </Text>
     )}
     <Text style={footerText}>
-      &copy; {year ?? new Date().getFullYear()} SeeMyHealth. All rights reserved.
+      &copy; {year === "" ? "" : `${year ?? new Date().getFullYear()} `}SeeMyHealth. All rights reserved.
     </Text>
     <Text style={footerText}>
       <Link href="https://seemyhealth.ai" style={link}>
         seemyhealth.ai
       </Link>
     </Text>
+    {marketing && <MarketingFooter />}
   </Section>
 );
 

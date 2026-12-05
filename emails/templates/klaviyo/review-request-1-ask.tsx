@@ -9,47 +9,47 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
-
-
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { CompleteYourSet } from "../../components/CompleteYourSet";
+import { firstName } from "../../components/klaviyo";
+import { PAGES, image } from "../../components/links";
 
 const IMAGES = {
-  hero: `${CDN}/ring-man-smiling-lifestyle/public`,
+  hero: image("ring-gold-woman-casual"),
 };
 
 export default function ReviewRequestAsk() {
   return (
-    <EmailLayout preview="You have had your device for 2 weeks — we would love your honest review.">
+    <EmailLayout marketing preview="Two weeks in. Tell us how it's going, good or bad.">
 
       {/* ── Hero Image ── */}
       <Section style={heroSection}>
         <Img
           src={IMAGES.hero}
-          width="560"
-          alt="How is your SeeMyHealth experience?"
+          width="480"
+          height="480"
+          alt="Someone wearing Ring One in Aurora Gold"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroTagline}>2 WEEKS IN</Text>
-          <Text style={heroTitle}>How's it going?</Text>
+          <Text style={heroTitle}>How's It Going?</Text>
         </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
         <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, you have had your devices for two weeks.
+          We'd Love Your Review
         </Text>
         <Text style={paragraph}>
-          By now you have had enough time to settle in. We would love to hear
-          your honest thoughts — good, bad, or somewhere in between.
+          Hi {firstName()}, by now you've had time to settle in. We'd love your honest thoughts,
+          good, bad or somewhere in between.
         </Text>
       </Section>
 
       {/* ── One-Click Star Rating ── */}
       <Section style={reviewCard}>
-        <Text style={reviewTitle}>Tap your rating</Text>
+        <Text style={reviewTitle}>Tap Your Rating</Text>
         <Text style={reviewDesc}>
           One tap takes you straight to the review form with your rating
           pre-filled. It takes less than a minute.
@@ -59,7 +59,7 @@ export default function ReviewRequestAsk() {
             {[1, 2, 3, 4, 5].map((star) => (
               <Column key={star} style={{ padding: "0 4px" }}>
                 <Button
-                  href={`${BASE_URL}/reviews?rating=${star}&product={{ event.ProductHandle|default:'' }}`}
+                  href={`${PAGES.reviews}?rating=${star}&product={{ event.ProductHandle|default:'' }}`}
                   style={starButton}
                 >
                   {"★".repeat(star)}{"☆".repeat(5 - star)}
@@ -77,7 +77,7 @@ export default function ReviewRequestAsk() {
 
       {/* ── What to Include Checklist ── */}
       <Text style={sectionLabel}>WHAT TO INCLUDE</Text>
-      <Text style={sectionHeading}>A few ideas to get you started.</Text>
+      <Text style={sectionHeading}>A Few Ideas to Get You Started</Text>
 
       <Section style={checklistCard}>
         <Section style={checklistItem}>
@@ -139,35 +139,21 @@ export default function ReviewRequestAsk() {
 
       <Hr style={divider} />
 
-      {/* ── Social Proof ── */}
-      <Section style={socialProofSection}>
-        <Text style={socialProofNumber}>4.8 / 5</Text>
-        <Text style={socialProofText}>
-          average rating from 10,000+ customers
-        </Text>
-      </Section>
-
-      <Hr style={divider} />
-
       {/* ── Help Card ── */}
       <Section style={helpCard}>
-        <Text style={helpTitle}>Having an issue?</Text>
+        <Text style={helpTitle}>Something Not Right?</Text>
         <Text style={helpDesc}>
-          If something is not working right, do not leave a bad review — let
-          us fix it first. Our support team is here to help.
+          Our support team is happy to help with setup or anything else,
+          whatever you decide to write.
         </Text>
         <Section style={{ textAlign: "center" as const, marginTop: "16px" }}>
-          <Button href={`${BASE_URL}/support`} style={darkButton}>
+          <Button href={PAGES.support} style={darkButton}>
             Contact Support
           </Button>
         </Section>
       </Section>
 
-      {/* ── Footer Note ── */}
-      <Text style={footerNote}>
-        You received this email because you purchased from seemyhealth.ai
-        about 2 weeks ago.
-      </Text>
+      <CompleteYourSet source="klaviyo" />
 
     </EmailLayout>
   );
@@ -184,8 +170,10 @@ const heroSection = {
 
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
+  backgroundColor: "#141414",
 };
 
 const heroOverlay = {
@@ -318,26 +306,8 @@ const checkDesc = {
   margin: "0",
 };
 
-// ── Social Proof ──
 
-const socialProofSection = {
-  textAlign: "center" as const,
-  padding: "8px 0",
-};
 
-const socialProofNumber = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#F97316",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
-const socialProofText = {
-  fontSize: "14px",
-  color: "#6b6b6b",
-  margin: "4px 0 0 0",
-};
 
 // ── Help Card ──
 
@@ -399,12 +369,3 @@ const starHint = {
   margin: "8px 0 0 0",
 };
 
-// ── Footer ──
-
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "32px 0 0 0",
-  lineHeight: "20px",
-};

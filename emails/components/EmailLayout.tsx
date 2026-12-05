@@ -9,10 +9,12 @@ interface EmailLayoutProps {
   /** Passed to the footer; SendGrid templates use `transactional` instead of setting these by hand. */
   year?: string;
   supportEmail?: string;
+  /** A marketing (Klaviyo) email: the footer carries unsubscribe, preferences and the postal address. */
+  marketing?: boolean;
   children: React.ReactNode;
 }
 
-export const EmailLayout = ({ preview, title, year, supportEmail, children }: EmailLayoutProps) => (
+export const EmailLayout = ({ preview, title, year, supportEmail, marketing, children }: EmailLayoutProps) => (
   <Html>
     <Head>
       <meta name="color-scheme" content="dark" />
@@ -27,7 +29,7 @@ export const EmailLayout = ({ preview, title, year, supportEmail, children }: Em
         .force-white h1, .force-white h2, .force-white h3 {
           color: #ffffff !important;
         }
-        /* Force dark mode — prevent email clients from inverting */
+        /* Force dark mode, so email clients do not invert it */
         @media (prefers-color-scheme: dark) {
           body, .email-bg, .outer-bg { background-color: #0a0a0a !important; }
           .email-container { background-color: #0a0a0a !important; }
@@ -77,7 +79,7 @@ export const EmailLayout = ({ preview, title, year, supportEmail, children }: Em
         <Container style={container} className="email-container">
           <Header title={title} />
           {children}
-          <Footer year={year} supportEmail={supportEmail} />
+          <Footer year={year} supportEmail={supportEmail} marketing={marketing} />
         </Container>
       </Section>
     </Body>

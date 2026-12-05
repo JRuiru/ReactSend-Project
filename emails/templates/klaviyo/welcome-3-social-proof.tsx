@@ -1,205 +1,131 @@
-import {
-  Text,
-  Section,
-  Img,
-  Row,
-  Column,
-  Hr,
-} from "@react-email/components";
+import { Text, Section, Img, Row, Column, Hr, Link } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
+import { firstName } from "../../components/klaviyo";
+import { DEVICES, PAGES, image, tagged } from "../../components/links";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const SOURCE = "welcome-3";
 
-const IMAGES = {
-  hero: `${CDN}/fitness-ring-portrait/public`,
-  ring: `${CDN}/ring-gold-woman-writing/public`,
-  scale: `${CDN}/scale-stepon-body-comp/public`,
-  hydra: `${CDN}/bottle-black-bedside/public`,
-  bp: `${CDN}/bp-doctor-sharing/public`,
-};
+// What each device does in an ordinary day, in the words of its seemyhealth.ai page
+// (seemyhealth-site/src/data/products.ts). No reviews or figures: add real, verified ones only.
+const DAY = [
+  {
+    key: "ring" as const,
+    image: { src: image("ring-sleeping"), width: 480, height: 480, alt: "Someone asleep wearing Ring One" },
+    label: "Overnight",
+    title: "Ring One Reads Your Night",
+    text: "Light, deep and REM, plus overnight HRV and skin temperature. By morning there's a recovery score waiting, so you can plan your day around the night you actually had.",
+  },
+  {
+    key: "scale" as const,
+    image: { src: image("scale-bathroom-stepon-v3"), width: 480, height: 397, alt: "Stepping onto The Scale in a bathroom" },
+    label: "Morning",
+    title: "The Scale Looks Past the Number",
+    text: "Body fat, muscle mass, visceral fat and more, 14 numbers from one step. Daily weight wobbles; the trend shows what's really changing across weeks.",
+  },
+  {
+    key: "hydra" as const,
+    image: { src: image("bottle-black-bedside"), width: 480, height: 611, alt: "Hydra One on a bedside table" },
+    label: "All Day",
+    title: "Hydra One Notices Every Sip",
+    text: "The sensor picks up each sip and the app updates on its own. Twelve lights round the lid fill up as your day goes. Full ring, goal done.",
+  },
+  {
+    key: "bp" as const,
+    image: { src: image("bp-doctor-sharing"), width: 480, height: 270, alt: "Looking over blood pressure readings in the app" },
+    label: "Morning and Evening",
+    title: "BP Monitor Builds Your History",
+    text: "Wrap the cuff and press the button. About 30 seconds later your reading is on the screen and in the app, and you choose who else gets to see it.",
+  },
+];
 
 export default function WelcomeSocialProof() {
   return (
-    <EmailLayout preview="See what SeeMyHealth owners are saying about their health journey.">
-
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="SeeMyHealth customer wearing Ring One"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>REAL RESULTS</Text>
-          <Text style={heroTitle}>Don't take our word for it.</Text>
-        </Section>
-      </Section>
-
+    <EmailLayout marketing preview="A day with SeeMyHealth, device by device.">
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
-        <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, see what others are experiencing.
-        </Text>
+        <Text style={eyebrow}>A Day With SeeMyHealth</Text>
+        <Text style={heading}>What Each Device Does</Text>
         <Text style={paragraph}>
-          Real customers. Real results. Here is what SeeMyHealth owners have to
-          say about their devices.
+          Hi {firstName()}, here's how the devices fit into an ordinary day, from the moment you wake
+          up to the moment you switch off.
         </Text>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Testimonial 1 — Ring ── */}
-      <Section style={testimonialCard}>
-        <Img src={IMAGES.ring} width="480" alt="Ring One owner" style={testimonialImage} />
-        <Section style={testimonialBody}>
-          <Text style={stars}>&#9733; &#9733; &#9733; &#9733; &#9733;</Text>
-          <Text style={testimonialText}>
-            "After two weeks with the Ring One, my sleep score went from 62 to
-            84. I wake up feeling rested for the first time in years. The app
-            pinpointed that my late caffeine was the problem."
-          </Text>
-          <Text style={testimonialAuthor}>Nalini T., Ring One Owner</Text>
-        </Section>
-      </Section>
-
-      {/* ── Testimonial 2 — Scale ── */}
-      <Section style={testimonialCard}>
-        <Img src={IMAGES.scale} width="480" alt="Scale body composition tracking" style={testimonialImage} />
-        <Section style={testimonialBody}>
-          <Text style={stars}>&#9733; &#9733; &#9733; &#9733; &#9733;</Text>
-          <Text style={testimonialText}>
-            "Lost 4kg of fat and gained 2kg of muscle in 3 months. The Scale
-            tracks everything and the trends in the app kept me accountable.
-            Worth every penny."
-          </Text>
-          <Text style={testimonialAuthor}>Rachel W., Scale Owner</Text>
-        </Section>
-      </Section>
-
-      {/* ── Testimonial 3 — Hydra One ── */}
-      <Section style={testimonialCard}>
-        <Img src={IMAGES.hydra} width="480" alt="Hydra One at a cafe" style={testimonialImage} />
-        <Section style={testimonialBody}>
-          <Text style={stars}>&#9733; &#9733; &#9733; &#9733; &#9733;</Text>
-          <Text style={testimonialText}>
-            "I was only drinking 1.2L a day and did not even know it. The Hydra
-            One got me to 2.5L consistently. My energy levels and skin have
-            completely changed."
-          </Text>
-          <Text style={testimonialAuthor}>Thandiwe N., Hydra One Owner</Text>
-        </Section>
-      </Section>
-
-      {/* ── Testimonial 4 — BP Monitor ── */}
-      <Section style={testimonialCard}>
-        <Img src={IMAGES.bp} width="480" alt="Sharing BP data with doctor" style={testimonialImage} />
-        <Section style={testimonialBody}>
-          <Text style={stars}>&#9733; &#9733; &#9733; &#9733; &#9733;</Text>
-          <Text style={testimonialText}>
-            "My doctor was impressed when I showed her 3 months of daily BP
-            readings from the app. She could actually see the trend, not just a
-            single snapshot."
-          </Text>
-          <Text style={testimonialAuthor}>Lisa M., BP Monitor Owner</Text>
-        </Section>
-      </Section>
+      {DAY.map((d) => {
+        const href = tagged(DEVICES[d.key].url, "klaviyo", SOURCE);
+        return (
+          <Section key={d.key} style={card}>
+            <Link href={href}>
+              <Img
+                src={d.image.src}
+                width={d.image.width}
+                height={d.image.height}
+                alt={d.image.alt}
+                style={cardImage}
+              />
+            </Link>
+            <Section style={cardBody}>
+              <Text style={cardLabel}>{d.label}</Text>
+              <Text style={cardTitle}>{d.title}</Text>
+              <Text style={cardText}>{d.text}</Text>
+              <Link href={href} style={cardLink}>
+                More about {DEVICES[d.key].name}
+              </Link>
+            </Section>
+          </Section>
+        );
+      })}
 
       <Hr style={divider} />
 
-      {/* ── Guarantee Row ── */}
+      {/* ── Promises (as the site states them) ── */}
       <Section style={guaranteeSection}>
         <Row>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>Free Shipping</Text>
-            <Text style={guaranteeDesc}>On every order</Text>
+            <Link href={tagged(PAGES.shipping, "klaviyo", SOURCE)} style={guaranteeTitle}>
+              Free Shipping on Qualifying Orders
+            </Link>
           </Column>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>30-Day Returns</Text>
-            <Text style={guaranteeDesc}>Full refund, no hassle</Text>
+            <Link href={tagged(PAGES.shipping, "klaviyo", SOURCE)} style={guaranteeTitle}>
+              30-Day Returns
+            </Link>
           </Column>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>1-Year Warranty</Text>
-            <Text style={guaranteeDesc}>We have got you covered</Text>
+            <Link href={tagged(PAGES.warranty, "klaviyo", SOURCE)} style={guaranteeTitle}>
+              1-Year Limited Warranty
+            </Link>
           </Column>
         </Row>
       </Section>
 
-      <Hr style={divider} />
-
-      {/* ── Social Proof ── */}
-      <Section style={socialProofSection}>
-        <Text style={socialProofNumber}>4.8 / 5</Text>
-        <Text style={socialProofText}>
-          average rating from 10,000+ customers
-        </Text>
-      </Section>
-
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
-          Shop Now
-        </PrimaryButton>
+        <PrimaryButton href={tagged(PAGES.shop, "klaviyo", SOURCE)}>Explore the Shop</PrimaryButton>
       </Section>
-
-      {/* ── Footer Note ── */}
-      <Text style={footerNote}>
-        You received this email because you created an account at
-        seemyhealth.ai. This is email 3 of 4 in our welcome series.
-      </Text>
-
     </EmailLayout>
   );
 }
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
-const heroImage = {
-  width: "100%",
-  display: "block" as const,
-  borderRadius: "12px",
-};
-
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#b3b3b3",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
 const greetingSection = {
   marginBottom: "8px",
+};
+
+const eyebrow = {
+  fontSize: "11px",
+  fontWeight: "600" as const,
+  color: "#8a8a8a",
+  letterSpacing: "3px",
+  textTransform: "uppercase" as const,
+  margin: "0 0 6px 0",
 };
 
 const heading = {
@@ -226,9 +152,7 @@ const ctaCenter = {
   margin: "28px 0 0 0",
 };
 
-// ── Testimonial cards ──
-
-const testimonialCard = {
+const card = {
   borderRadius: "12px",
   overflow: "hidden" as const,
   marginBottom: "16px",
@@ -236,39 +160,46 @@ const testimonialCard = {
   backgroundColor: "#141414",
 };
 
-const testimonialImage = {
+const cardImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
+  borderRadius: "12px 12px 0 0",
+  backgroundColor: "#141414",
 };
 
-const testimonialBody = {
+const cardBody = {
   padding: "20px 24px 24px",
-  textAlign: "center" as const,
 };
 
-const stars = {
-  fontSize: "20px",
+const cardLabel = {
+  fontSize: "10px",
+  fontWeight: "700" as const,
   color: "#F97316",
-  letterSpacing: "4px",
+  letterSpacing: "2px",
+  textTransform: "uppercase" as const,
+  margin: "0 0 8px 0",
+};
+
+const cardTitle = {
+  fontSize: "18px",
+  fontWeight: "700" as const,
+  color: "#f5f5f5",
+  margin: "0 0 8px 0",
+};
+
+const cardText = {
+  fontSize: "14px",
+  lineHeight: "22px",
+  color: "#8a8a8a",
   margin: "0 0 12px 0",
 };
 
-const testimonialText = {
-  fontSize: "15px",
-  fontStyle: "italic" as const,
-  color: "#a3a3a3",
-  lineHeight: "24px",
-  margin: "0 0 12px 0",
-};
-
-const testimonialAuthor = {
+const cardLink = {
   fontSize: "13px",
-  color: "#5e5e5e",
-  margin: "0",
-  fontWeight: "600" as const,
+  color: "#d4d4d4",
+  textDecoration: "underline",
 };
-
-// ── Guarantee row ──
 
 const guaranteeSection = {
   backgroundColor: "#0d2618",
@@ -295,42 +226,5 @@ const guaranteeTitle = {
   fontSize: "13px",
   fontWeight: "600" as const,
   color: "#f5f5f5",
-  margin: "0 0 2px 0",
-};
-
-const guaranteeDesc = {
-  fontSize: "12px",
-  color: "#6b6b6b",
-  margin: "0",
-};
-
-// ── Social proof ──
-
-const socialProofSection = {
-  textAlign: "center" as const,
-  padding: "8px 0",
-};
-
-const socialProofNumber = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#F97316",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
-const socialProofText = {
-  fontSize: "14px",
-  color: "#6b6b6b",
-  margin: "4px 0 0 0",
-};
-
-// ── Footer ──
-
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "32px 0 0 0",
-  lineHeight: "20px",
+  textDecoration: "none",
 };

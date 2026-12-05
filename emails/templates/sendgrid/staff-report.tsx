@@ -17,7 +17,7 @@ export default function StaffReportEmail() {
   return (
     <TransactionalLayout preview={`New report: ${field("report_kind_label")}, ${field("item_name")}`} title="Staff">
       <Eyebrow>New report</Eyebrow>
-      <Heading>A {field("report_kind_label")} has been reported.</Heading>
+      <Heading>New Report: {field("report_kind_label")}</Heading>
       <Body>Someone flagged this in the app. The details are below.</Body>
 
       <DetailCard
@@ -31,7 +31,7 @@ export default function StaffReportEmail() {
 
       <DetailCard
         rows={[
-          ["Reason", <>{field("reason_label")} ({field("reason")})</>],
+          ["Reason", <>{field("reason_label")}{"{{#if reason}}"} ({field("reason")}){"{{/if}}"}</>],
           ["Details", field("details")],
         ]}
       />

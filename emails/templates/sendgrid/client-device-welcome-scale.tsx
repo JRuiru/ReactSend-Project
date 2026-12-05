@@ -1,4 +1,5 @@
 import * as React from "react";
+import { CompleteYourSet } from "../../components/CompleteYourSet";
 import {
   Body,
   Cta,
@@ -14,9 +15,9 @@ import {
 /** CLIENT_DEVICE_WELCOME_SCALE: the first time this account paired a scale. Tips for good readings. */
 export default function DeviceWelcomeScaleEmail() {
   return (
-    <TransactionalLayout preview="Your scale is in. A few tips for readings you can trust.">
+    <TransactionalLayout preview="Your scale is in. A few tips for steady readings.">
       <Eyebrow>The Scale</Eyebrow>
-      <Heading>Your scale is in.</Heading>
+      <Heading>Your Scale Is In</Heading>
       <Body>
         All set. Your scale is paired, and every weigh-in lands in the app on its own. Here's how to
         keep the readings steady from one day to the next.
@@ -38,6 +39,8 @@ export default function DeviceWelcomeScaleEmail() {
       </Small>
 
       <SignOff />
+
+      <CompleteYourSet source="sendgrid" exclude={["scale"]} />
     </TransactionalLayout>
   );
 }

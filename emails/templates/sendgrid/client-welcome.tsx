@@ -1,5 +1,7 @@
-import { Img, Section, Text } from "@react-email/components";
+import { Text } from "@react-email/components";
 import * as React from "react";
+import { CompleteYourSet } from "../../components/CompleteYourSet";
+import { image } from "../../components/links";
 import {
   Body,
   Cta,
@@ -7,31 +9,31 @@ import {
   Divider,
   Eyebrow,
   Heading,
+  HeroImage,
   SignOff,
   Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-
 /** CLIENT_WELCOME: a new account, the first email anybody gets from us. No name is sent. */
 export default function WelcomeEmail() {
   return (
     <TransactionalLayout preview="Hey. Your body's talking. Now you can listen.">
-      <Section style={heroSection}>
-        <Img src={`${CDN}/lifestyle-sun-portrait/public`} width="560" alt="Welcome to SeeMyHealth" style={heroImage} />
-      </Section>
+      <HeroImage
+        src={image("lifestyle-sun-portrait")}
+        width={768}
+        height={768}
+        alt="Someone smiling in the morning sun"
+      />
 
       <Eyebrow>Welcome to SeeMyHealth</Eyebrow>
-      <Heading>Hey. Your body's talking.</Heading>
+      <Heading>Hey. Your Body's Talking.</Heading>
       <Body>
         Sleep, steps, meals and water keep dropping hints. SeeMyHealth puts them side by side so
         they finally make sense together. Stop guessing. Start listening.
       </Body>
-      <Body>
-        It works from day one, no device needed. Here's a good place to start:
-      </Body>
+      <Body>It works from day one, no device needed. Here's a good place to start:</Body>
 
       <DetailCard
         rows={[
@@ -45,20 +47,22 @@ export default function WelcomeEmail() {
 
       <Divider />
 
-      <Text style={asideHeading}>Already have a fitness tracker?</Text>
+      <Text style={asideHeading}>Already Have a Fitness Tracker?</Text>
       <Small>
         Keep it. Seriously, we're not the jealous type. Switch on Apple Health or Health Connect and
         its steps, heart rate and sleep land right next to everything else.
       </Small>
-      <Small>
-        Premium is on us for your first two weeks, so go and have a proper look around.
-      </Small>
+      <Small>Premium is on us for your first two weeks, so go and have a proper look around.</Small>
 
       <SignOff />
+
+      <CompleteYourSet
+        source="sendgrid"
+        heading="When You Fancy a Device"
+        line="None needed to start. When you want the app to see more, each of these adds its own part of the picture."
+      />
     </TransactionalLayout>
   );
 }
 
-const heroSection = { marginBottom: "28px" };
-const heroImage = { width: "100%", display: "block" as const, borderRadius: "12px" };
 const asideHeading = { fontSize: "16px", fontWeight: "600" as const, color: "#f5f5f5", margin: "0 0 8px 0" };

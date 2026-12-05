@@ -7,7 +7,13 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "outDir": "./dist",
-    "rootDir": "."
+    "rootDir": ".",
+    "types": [
+      "node"
+    ]
   },
-  "include": ["emails/**/*", "scripts/**/*"]
+  "include": [
+    "emails/**/*",
+    "scripts/**/*"
+  ]
 }

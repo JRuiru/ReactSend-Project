@@ -17,7 +17,7 @@ export default function PaymentFailedEmail() {
   return (
     <TransactionalLayout preview="Your payment didn't go through. Here's how to sort it.">
       <Eyebrow>Payment didn't go through</Eyebrow>
-      <Heading>Your payment didn't go through.</Heading>
+      <Heading>Your Payment Didn't Go Through</Heading>
       <Body>
         We couldn't take the payment for your booking, so nothing has been charged. It's usually a
         quick fix, like an expired card or a bank check.
@@ -26,7 +26,7 @@ export default function PaymentFailedEmail() {
       <DetailCard
         rows={[
           ["Amount", `${field("amount")} ${field("currency")}`],
-          ["Provider", field("provider_name")],
+          ["Expert", field("expert_name")],
           ["Service", field("service_name")],
         ]}
         footnote={<>Booking ID: {field("booking_id")}</>}

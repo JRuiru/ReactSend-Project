@@ -8,12 +8,12 @@ import {
   Button,
 } from "@react-email/components";
 import * as React from "react";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../components/links";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { SecondaryButton } from "../../components/SecondaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const LINKS = "https://links.seemyhealth.ai";
 
 const IMAGES = {
   hero: `${CDN}/app-community-challenges/public`,
@@ -29,18 +29,19 @@ export default function GroupInviteEmail() {
         <Img
           src={IMAGES.hero}
           width="560"
-          alt="Group invite"
+          height="420"
+          alt="Community in the SeeMyHealth app"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroLabel}>GROUP INVITATION</Text>
-          <Text style={heroTitle}>You are invited.</Text>
+          <Text style={heroTitle}>You're Invited</Text>
         </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        Hey {"{{first_name}}"},
+        {"Hey{{#if first_name}} {{first_name}}{{/if}},"}
       </Text>
       <Text style={paragraph}>
         <strong style={{ color: "#f5f5f5" }}>{"{{inviter_name}}"}</strong> invited
@@ -87,14 +88,9 @@ export default function GroupInviteEmail() {
 
       {/* ── CTAs ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/groups/{{group_id}}/join`}>
-          Join Group
+        <PrimaryButton href={`${LINKS}/groups/{{group_id}}`}>
+          See the Group
         </PrimaryButton>
-      </Section>
-      <Section style={ctaSecondary}>
-        <SecondaryButton href={`${BASE_URL}/groups/{{group_id}}`}>
-          View Group
-        </SecondaryButton>
       </Section>
 
       <Hr style={divider} />
@@ -108,7 +104,7 @@ export default function GroupInviteEmail() {
             <Text style={benefitNum}>1</Text>
           </Column>
           <Column>
-            <Text style={benefitTitle}>Shared feed</Text>
+            <Text style={benefitTitle}>Shared Feed</Text>
             <Text style={benefitDesc}>
               Celebrate wins and share health milestones with the group.
             </Text>
@@ -122,7 +118,7 @@ export default function GroupInviteEmail() {
             <Text style={benefitNum}>2</Text>
           </Column>
           <Column>
-            <Text style={benefitTitle}>Group challenges</Text>
+            <Text style={benefitTitle}>Group Challenges</Text>
             <Text style={benefitDesc}>
               Compete together and hold each other accountable.
             </Text>
@@ -149,7 +145,8 @@ export default function GroupInviteEmail() {
         <Img
           src={IMAGES.lifestyle}
           width="560"
-          alt="Friends being social and healthy together"
+          height="560"
+          alt="Friends catching up together"
           style={lifestyleImage}
         />
       </Section>
@@ -165,15 +162,6 @@ export default function GroupInviteEmail() {
         </Text>
       </Section>
 
-      {/* ── Testimonial ── */}
-      <Section style={testimonialSection}>
-        <Text style={testimonialQuote}>
-          "Our running group has done three challenges together. The leaderboard keeps everyone honest."
-        </Text>
-        <Text style={testimonialAuthor}>
-          Amara W., group admin
-        </Text>
-      </Section>
 
       <Hr style={divider} />
 
@@ -187,12 +175,12 @@ export default function GroupInviteEmail() {
         <Section style={downloadStoreRow}>
           <Row>
             <Column align="center" style={downloadStoreCol}>
-              <Button href="https://apps.apple.com/app/seemyhealth" style={downloadStoreButton}>
+              <Button href={APP_STORE_URL} style={downloadStoreButton}>
                 App Store
               </Button>
             </Column>
             <Column align="center" style={downloadStoreCol}>
-              <Button href="https://play.google.com/store/apps/details?id=ai.seemyhealth" style={downloadStoreButton}>
+              <Button href={GOOGLE_PLAY_URL} style={downloadStoreButton}>
                 Google Play
               </Button>
             </Column>
@@ -213,7 +201,7 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -374,7 +362,7 @@ const lifestyleImageSection = {
   margin: "28px 0 0 0",
 };
 
-const lifestyleImage = {
+const lifestyleImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",

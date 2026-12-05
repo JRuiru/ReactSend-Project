@@ -9,75 +9,47 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
-
-
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { CompleteYourSet } from "../../components/CompleteYourSet";
+import { PAGES, image } from "../../components/links";
 
 export default function ReviewRequestReminder() {
   return (
-    <EmailLayout preview="Quick reminder — your review really helps other customers.">
+    <EmailLayout marketing preview="A quick reminder: your review helps other people choose.">
 
       {/* ── Hero ── */}
       <Section style={heroSection}>
-        <Img src={`${CDN}/ring-gold-woman-showing/public`} width="560" alt="SeeMyHealth customer" style={heroImage} />
+        <Img
+          src={image("ring-gold-hands-portrait")}
+          width="480"
+          height="600"
+          alt="Hands wearing Ring One in Aurora Gold"
+          style={heroImage}
+        />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroTagline}>REVIEW REMINDER</Text>
-          <Text style={heroTitle}>One minute matters.</Text>
+          <Text style={heroTitle}>One Minute Matters</Text>
         </Section>
       </Section>
 
       {/* ── Badge ── */}
       <Section style={{ textAlign: "center" as const, marginBottom: "24px", marginTop: "8px" }}>
-        <Button href={`${BASE_URL}/reviews`} style={badge}>
+        <Button href={PAGES.reviews} style={badge}>
           Quick Reminder
         </Button>
       </Section>
 
       {/* ── Heading ── */}
-      <Text style={heading}>One minute makes a big difference.</Text>
+      <Text style={heading}>Got a Minute for a Review?</Text>
       <Text style={paragraph}>
-        We sent you a review request a few days ago. If you have not had a
-        chance yet, we would really appreciate your honest feedback.
+        We asked a few days ago, and if you haven't had a chance yet, we'd
+        really value your honest feedback. It helps other people choose.
       </Text>
-
-      <Hr style={divider} />
-
-      {/* ── Why Reviews Matter Card ── */}
-      <Text style={sectionLabel}>WHY REVIEWS MATTER</Text>
-      <Text style={sectionHeading}>Your words help others decide.</Text>
-
-      <Section style={statsCard}>
-        <Section style={{ padding: "24px" }}>
-          <Row style={{ marginBottom: "20px" }}>
-            <Column style={metricNumCol}>
-              <Text style={metricNumber}>93%</Text>
-            </Column>
-            <Column style={metricDescCol}>
-              <Text style={metricDesc}>
-                of customers read reviews before buying a health device
-              </Text>
-            </Column>
-          </Row>
-          <Hr style={cardDivider} />
-          <Row style={{ marginTop: "20px" }}>
-            <Column style={metricNumCol}>
-              <Text style={metricNumber}>4.8</Text>
-            </Column>
-            <Column style={metricDescCol}>
-              <Text style={metricDesc}>
-                is our current average rating — your review keeps it honest
-              </Text>
-            </Column>
-          </Row>
-        </Section>
-      </Section>
 
       <Hr style={divider} />
 
       {/* ── One-Click Star Rating ── */}
       <Section style={reviewCard}>
-        <Text style={reviewTitle}>Tap your rating</Text>
+        <Text style={reviewTitle}>Tap Your Rating</Text>
         <Text style={reviewDesc}>
           One tap takes you straight to the review form with your rating
           pre-filled. Good or bad, we want to hear it.
@@ -87,7 +59,7 @@ export default function ReviewRequestReminder() {
             {[1, 2, 3, 4, 5].map((star) => (
               <Column key={star} style={{ padding: "0 4px" }}>
                 <Button
-                  href={`${BASE_URL}/reviews?rating=${star}&product={{ event.ProductHandle|default:'' }}`}
+                  href={`${PAGES.reviews}?rating=${star}&product={{ event.ProductHandle|default:'' }}`}
                   style={starButton}
                 >
                   {"★".repeat(star)}{"☆".repeat(5 - star)}
@@ -103,8 +75,10 @@ export default function ReviewRequestReminder() {
 
       {/* ── Footer Note ── */}
       <Text style={footerNote}>
-        This is our last review reminder — we will not ask again.
+        This is our last review reminder. We won't ask again.
       </Text>
+
+      <CompleteYourSet source="klaviyo" />
 
     </EmailLayout>
   );
@@ -134,8 +108,10 @@ const heroSection = {
 
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
+  backgroundColor: "#141414",
 };
 
 const heroOverlay = {
@@ -178,22 +154,7 @@ const paragraph = {
   margin: "0 0 8px 0",
 };
 
-const sectionLabel = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#5e5e5e",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 8px 0",
-};
 
-const sectionHeading = {
-  fontSize: "22px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0 0 24px 0",
-  letterSpacing: "-0.3px",
-};
 
 const divider = {
   borderColor: "#1a1a1a",
@@ -202,41 +163,11 @@ const divider = {
 
 // ── Stats Card ──
 
-const statsCard = {
-  backgroundColor: "#141414",
-  borderRadius: "12px",
-  border: "1px solid #1a1a1a",
-  overflow: "hidden" as const,
-};
 
-const metricNumCol = {
-  width: "64px",
-  verticalAlign: "top" as const,
-};
 
-const metricDescCol = {
-  verticalAlign: "top" as const,
-  paddingLeft: "16px",
-};
 
-const metricNumber = {
-  fontSize: "22px",
-  fontWeight: "700" as const,
-  color: "#F97316",
-  margin: "0",
-};
 
-const metricDesc = {
-  fontSize: "14px",
-  lineHeight: "22px",
-  color: "#a3a3a3",
-  margin: "0",
-};
 
-const cardDivider = {
-  borderColor: "#1a1a1a",
-  margin: "0",
-};
 
 // ── Review Card ──
 

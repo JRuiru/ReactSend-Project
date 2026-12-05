@@ -15,21 +15,20 @@ import {
 /** CLIENT_BOOKING_REMINDER: a booked visit is coming up. */
 export default function AppointmentReminderEmail() {
   return (
-    <TransactionalLayout preview="Your visit is coming up. Quick reminder.">
+    <TransactionalLayout preview="Your session is coming up. A quick reminder.">
       <Eyebrow>Coming up {field("time_until")}</Eyebrow>
-      <Heading>Your visit is nearly here.</Heading>
+      <Heading>Your Session Is Nearly Here</Heading>
       <Body>
         A friendly nudge, so it doesn't sneak up on you. Here's who, when and where.
       </Body>
 
       <DetailCard
         rows={[
-          ["With", field("doctor_name")],
-          ["Specialty", field("doctor_specialty")],
+          ["With", field("expert_name")],
           ["Date", field("appointment_date")],
           ["Time", field("appointment_time")],
           ["Duration", field("duration")],
-          ["Visit type", field("visit_type")],
+          ["Type", field("visit_type")],
           ["Location", field("location")],
         ]}
       />

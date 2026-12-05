@@ -1,258 +1,117 @@
-import {
-  Text,
-  Section,
-  Img,
-  Row,
-  Column,
-  Hr,
-  Button,
-} from "@react-email/components";
+import { Text, Section, Img, Row, Column, Hr, Link } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
+import { firstName, money } from "../../components/klaviyo";
+import { PAGES, image, tagged } from "../../components/links";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const tag = (url: string) => tagged(url, "klaviyo", "browse-abandon-1");
 
-const IMAGES = {
-  hero: `${CDN}/fitness-sprint-motion/public`,
-};
+const GOOD_TO_KNOW: { title: string; text: string; link?: string; linkText?: string }[] = [
+  { title: "Free Shipping on Qualifying Orders", text: "See what qualifies where you are.", link: PAGES.shipping, linkText: "Shipping details" },
+  { title: "30-Day Returns", text: "Changed your mind? You have 30 days from delivery.", link: PAGES.shipping, linkText: "How returns work" },
+  { title: "1-Year Limited Warranty", text: "Every device is covered for a year from purchase.", link: PAGES.warranty, linkText: "Warranty details" },
+  { title: "Quick to Set Up", text: "Unbox it, pair it with the SeeMyHealth app and you're away." },
+];
 
 export default function BrowseAbandonReminder() {
   return (
-    <EmailLayout preview="Still interested? The product you were looking at is still available.">
+    <EmailLayout marketing preview="Still curious? The device you were looking at is one tap away.">
 
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="Still looking at SeeMyHealth"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>STILL LOOKING?</Text>
-          <Text style={heroTitle}>Take another look.</Text>
-        </Section>
-      </Section>
+      <Img
+        src={image("fitness-sprint-motion")}
+        width="480"
+        height="270"
+        alt="A runner mid-sprint"
+        style={heroImage}
+      />
 
-      {/* ── Greeting ── */}
       <Section style={greetingSection}>
-        <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, you were checking this out.
-        </Text>
+        <Text style={heading}>Take Another Look</Text>
         <Text style={paragraph}>
-          We noticed you were browsing one of our devices. It is still available
-          and waiting for you.
+          Hi {firstName()}, you were having a look at one of our devices. Here it is again, whenever you&rsquo;re ready.
         </Text>
       </Section>
 
-      {/* ── Dynamic Product Card ── */}
+      {/* The product they viewed, from Klaviyo's Viewed Product event */}
       <Section style={productCard}>
         <Img
           src={"{{ event.extra.ImageURL }}"}
           width="480"
+          height="480"
+          loading="lazy"
           alt={"{{ event.extra.ProductName }}"}
           style={productImage}
         />
         <Section style={productBody}>
           <Text style={productCategory}>{"{{ event.extra.Categories }}"}</Text>
           <Text style={productName}>{"{{ event.extra.ProductName }}"}</Text>
-          <Text style={productPrice}>{"${{ event.extra.Price|floatformat:2 }}"}</Text>
+          <Text style={productPrice}>{money("event.extra.Price")}</Text>
           <Section style={{ marginTop: "16px" }}>
-            <PrimaryButton href="{{ event.extra.URL }}">
-              View Product
-            </PrimaryButton>
+            <PrimaryButton href="{{ event.extra.URL }}">View Product</PrimaryButton>
           </Section>
         </Section>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Benefits Checklist ── */}
-      <Text style={sectionLabel}>WHY SEEMYHEALTH</Text>
-      <Text style={sectionHeading}>Everything you need to feel confident.</Text>
+      <Text style={sectionLabel}>Good to Know</Text>
 
       <Section style={checklistCard}>
-        <Section style={checklistItem}>
-          <Row>
-            <Column style={checkNumCol}>
-              <Text style={checkNum}>1</Text>
-            </Column>
-            <Column>
-              <Text style={checkTitle}>Free Shipping</Text>
-              <Text style={checkDesc}>
-                On every order, no minimum. We cover delivery worldwide.
-              </Text>
-            </Column>
-          </Row>
-        </Section>
-
-        <Section style={checklistItem}>
-          <Row>
-            <Column style={checkNumCol}>
-              <Text style={checkNum}>2</Text>
-            </Column>
-            <Column>
-              <Text style={checkTitle}>30-Day Returns</Text>
-              <Text style={checkDesc}>
-                Try it risk-free. If it is not for you, send it back for free.
-              </Text>
-            </Column>
-          </Row>
-        </Section>
-
-        <Section style={checklistItem}>
-          <Row>
-            <Column style={checkNumCol}>
-              <Text style={checkNum}>3</Text>
-            </Column>
-            <Column>
-              <Text style={checkTitle}>1-Year Warranty</Text>
-              <Text style={checkDesc}>
-                Every device is covered. Hardware issues? We replace it.
-              </Text>
-            </Column>
-          </Row>
-        </Section>
-
-        <Section style={checklistItem}>
-          <Row>
-            <Column style={checkNumCol}>
-              <Text style={checkNum}>4</Text>
-            </Column>
-            <Column>
-              <Text style={checkTitle}>5-Minute Setup</Text>
-              <Text style={checkDesc}>
-                Unbox, pair, and start tracking. No complicated setup.
-              </Text>
-            </Column>
-          </Row>
-        </Section>
+        {GOOD_TO_KNOW.map((item, i) => (
+          <Section key={item.title} style={checklistItem}>
+            <Row>
+              <Column style={checkNumCol}>
+                <Text style={checkNum}>{i + 1}</Text>
+              </Column>
+              <Column>
+                <Text style={checkTitle}>{item.title}</Text>
+                <Text style={checkDesc}>
+                  {item.text}
+                  {item.link && (
+                    <>
+                      {" "}
+                      <Link href={tag(item.link)} style={link}>
+                        {item.linkText}
+                      </Link>
+                    </>
+                  )}
+                </Text>
+              </Column>
+            </Row>
+          </Section>
+        ))}
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Social Proof ── */}
-      <Section style={socialProofSection}>
-        <Text style={socialProofNumber}>10,000+</Text>
-        <Text style={socialProofText}>
-          people tracking their health with SeeMyHealth
-        </Text>
-      </Section>
-
-      <Hr style={divider} />
-
-      {/* ── Double CTA ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href="{{ event.extra.URL }}">
-          Take Another Look
-        </PrimaryButton>
+        <PrimaryButton href="{{ event.extra.URL }}">Take Another Look</PrimaryButton>
       </Section>
       <Section style={{ textAlign: "center" as const, marginTop: "12px" }}>
-        <SecondaryButton href={`${BASE_URL}/shop`}>
-          Browse All Products
-        </SecondaryButton>
+        <SecondaryButton href={tag(PAGES.shop)}>Browse All Devices</SecondaryButton>
       </Section>
-
-      {/* ── Footer Note ── */}
-      <Text style={footerNote}>
-        You received this email because you recently browsed seemyhealth.ai.
-        If this does not interest you, no worries — we will not send another.
-      </Text>
-
     </EmailLayout>
   );
 }
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
+const heroImage = {
+  width: "100%",
+  height: "auto",
+  display: "block" as const,
   borderRadius: "12px",
-  overflow: "hidden" as const,
+  backgroundColor: "#141414",
   marginBottom: "32px",
 };
 
-const heroImage = {
-  width: "100%",
-  display: "block" as const,
-  borderRadius: "12px",
-};
+const greetingSection = { marginBottom: "8px" };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
+const heading = { fontSize: "26px", fontWeight: "700" as const, color: "#f5f5f5", margin: "0 0 12px 0" };
 
-const heroTagline = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#b3b3b3",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
-const greetingSection = {
-  marginBottom: "8px",
-};
-
-const heading = {
-  fontSize: "26px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0 0 12px 0",
-};
-
-const paragraph = {
-  fontSize: "16px",
-  lineHeight: "26px",
-  color: "#a3a3a3",
-  margin: "0 0 8px 0",
-};
-
-const sectionLabel = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#5e5e5e",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 8px 0",
-};
-
-const sectionHeading = {
-  fontSize: "22px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0 0 24px 0",
-  letterSpacing: "-0.3px",
-};
-
-const divider = {
-  borderColor: "#1a1a1a",
-  margin: "36px 0",
-};
-
-const ctaCenter = {
-  textAlign: "center" as const,
-  margin: "0",
-};
-
-// ── Product Card ──
+const paragraph = { fontSize: "16px", lineHeight: "26px", color: "#a3a3a3", margin: "0 0 24px 0" };
 
 const productCard = {
   borderRadius: "12px",
@@ -264,12 +123,13 @@ const productCard = {
 
 const productImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
+  borderRadius: "12px 12px 0 0",
+  backgroundColor: "#141414",
 };
 
-const productBody = {
-  padding: "20px 24px 24px",
-};
+const productBody = { padding: "20px 24px 24px" };
 
 const productCategory = {
   fontSize: "10px",
@@ -280,21 +140,20 @@ const productCategory = {
   textTransform: "uppercase" as const,
 };
 
-const productName = {
-  fontSize: "20px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0 0 8px 0",
-};
+const productName = { fontSize: "20px", fontWeight: "700" as const, color: "#f5f5f5", margin: "0 0 8px 0" };
 
-const productPrice = {
-  fontSize: "18px",
-  fontWeight: "700" as const,
-  color: "#22c55e",
-  margin: "0",
-};
+const productPrice = { fontSize: "18px", fontWeight: "700" as const, color: "#22c55e", margin: "0" };
 
-// ── Checklist ──
+const divider = { borderColor: "#1a1a1a", margin: "36px 0" };
+
+const sectionLabel = {
+  fontSize: "11px",
+  fontWeight: "600" as const,
+  color: "#5e5e5e",
+  letterSpacing: "3px",
+  textTransform: "uppercase" as const,
+  margin: "0 0 16px 0",
+};
 
 const checklistCard = {
   backgroundColor: "#141414",
@@ -303,64 +162,16 @@ const checklistCard = {
   border: "1px solid #1a1a1a",
 };
 
-const checklistItem = {
-  marginBottom: "16px",
-};
+const checklistItem = { marginBottom: "16px" };
 
-const checkNumCol = {
-  width: "32px",
-  verticalAlign: "top" as const,
-};
+const checkNumCol = { width: "32px", verticalAlign: "top" as const };
 
-const checkNum = {
-  fontSize: "16px",
-  fontWeight: "700" as const,
-  color: "#252525",
-  margin: "0",
-  lineHeight: "1",
-};
+const checkNum = { fontSize: "16px", fontWeight: "700" as const, color: "#3a3a3a", margin: "0", lineHeight: "1" };
 
-const checkTitle = {
-  fontSize: "15px",
-  fontWeight: "600" as const,
-  color: "#f5f5f5",
-  margin: "0 0 2px 0",
-};
+const checkTitle = { fontSize: "15px", fontWeight: "600" as const, color: "#f5f5f5", margin: "0 0 2px 0" };
 
-const checkDesc = {
-  fontSize: "13px",
-  color: "#6b6b6b",
-  lineHeight: "20px",
-  margin: "0",
-};
+const checkDesc = { fontSize: "13px", lineHeight: "20px", color: "#8a8a8a", margin: "0" };
 
-// ── Social Proof ──
+const link = { color: "#d4d4d4", textDecoration: "underline" };
 
-const socialProofSection = {
-  textAlign: "center" as const,
-  padding: "8px 0",
-};
-
-const socialProofNumber = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
-const socialProofText = {
-  fontSize: "14px",
-  color: "#6b6b6b",
-  margin: "4px 0 0 0",
-};
-
-// ── Footer ──
-
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "32px 0 0 0",
-  lineHeight: "20px",
-};
+const ctaCenter = { textAlign: "center" as const, margin: "0" };

@@ -19,7 +19,7 @@ export default function ShopAccountConnectEmail() {
   return (
     <TransactionalLayout preview="Connect the SeeMyHealth shop to your app in one tap.">
       <Eyebrow>Your shop account</Eyebrow>
-      <Heading>Let's join the dots.</Heading>
+      <Heading>Let's Join the Dots</Heading>
       <Body>
         You signed in with Apple and kept your email private (good call). It does mean we can't tell
         which shop account is yours, so tap below, sign in to the shop with the email you use there,

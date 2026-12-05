@@ -17,7 +17,7 @@ export default function PackageRefundedEmail() {
   return (
     <TransactionalLayout preview="Your unused credits have been refunded.">
       <Eyebrow>Credits refunded</Eyebrow>
-      <Heading>Your unused credits are coming home.</Heading>
+      <Heading>Your Unused Credits Are Coming Home</Heading>
       <Body>
         We've refunded the credits you didn't use. Banks can take a few working days to show it, so
         don't worry if it isn't there straight away.
@@ -27,7 +27,7 @@ export default function PackageRefundedEmail() {
         rows={[
           ["Credits", field("credits")],
           ["Refunded", `${field("amount")} ${field("currency")}`],
-          ["Provider", field("provider_name")],
+          ["Expert", field("expert_name")],
         ]}
       />
 

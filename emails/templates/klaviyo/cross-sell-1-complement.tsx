@@ -2,23 +2,20 @@ import {
   Text,
   Section,
   Img,
-  Row,
-  Column,
   Hr,
   Button,
 } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { firstName } from "../../components/klaviyo";
+import { DEVICES, PAGES, image, tagged } from "../../components/links";
 
 const IMAGES = {
-  hero: `${CDN}/og-ecosystem/public`,
-  ring: `${CDN}/ring-gold-portrait-email/public`,
-  scale: `${CDN}/scale-bathroom-stepon-v3/public`,
-  hydra: `${CDN}/bottle-black-gym-v2/public`,
+  hero: image("og-ecosystem"),
+  ring: image("ring-gold-portrait-email"),
+  scale: image("scale-bathroom-stepon-v3"),
+  hydra: image("bottle-black-gym-v2"),
 };
 
 const DEVICE_COLORS = {
@@ -27,53 +24,48 @@ const DEVICE_COLORS = {
   hydra: "#06B6D4",
 };
 
+const link = (url: string) => tagged(url, "klaviyo", "cross-sell-1");
+
 export default function CrossSellComplement() {
   return (
-    <EmailLayout preview="Your device works even better with a partner — see what pairs perfectly.">
+    <EmailLayout marketing preview="One device sees part of your day. Here's what pairs well with it.">
 
       {/* ── Hero Image ── */}
       <Section style={heroSection}>
         <Img
           src={IMAGES.hero}
-          width="560"
-          alt="SeeMyHealth ecosystem devices"
-          style={heroImage}
+          width="480"
+          height="252"
+          alt="The SeeMyHealth devices together"
+          style={img}
         />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>BETTER TOGETHER</Text>
-          <Text style={heroTitle}>Complete the picture.</Text>
-        </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
-        <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, your health picture is incomplete.
-        </Text>
+        <Text style={heroTagline}>Better together</Text>
+        <Text style={heading}>Complete the Picture</Text>
         <Text style={paragraph}>
-          Your device is tracking one part of your health. Add another device to
-          unlock cross-metric insights — like how sleep affects body composition,
-          or how hydration impacts energy.
+          Hi {firstName()}, your device is looking after one part of your day. Add
+          another and the app puts them side by side, so you can see how your sleep,
+          your body and your water line up.
         </Text>
       </Section>
 
       <Hr style={divider} />
 
       {/* ── Recommended Devices ── */}
-      <Text style={sectionLabel}>RECOMMENDED FOR YOU</Text>
+      <Text style={sectionLabel}>Pairs well with yours</Text>
 
       {/* Ring One */}
       <Section style={deviceCard}>
-        <Img src={IMAGES.ring} width="480" alt="Ring One on hand" style={deviceImage} />
+        <Img src={IMAGES.ring} width="480" height="600" alt="Ring One in Aurora Gold, worn on a finger" style={img} />
         <Section style={deviceBody}>
           <Text style={deviceBadge(DEVICE_COLORS.ring)}>WEARABLE</Text>
           <Text style={deviceName}>Ring One</Text>
-          <Text style={deviceDesc}>
-            Sleep, heart rate, HRV, SpO2, and activity tracking. The
-            cornerstone of the ecosystem.
-          </Text>
+          <Text style={deviceDesc}>{DEVICES.ring.line}</Text>
           <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/ring-one`} style={deviceButton(DEVICE_COLORS.ring)}>
+            <Button href={link(DEVICES.ring.url)} style={deviceButton(DEVICE_COLORS.ring)}>
               Shop Ring One
             </Button>
           </Section>
@@ -82,16 +74,16 @@ export default function CrossSellComplement() {
 
       {/* The Scale */}
       <Section style={deviceCard}>
-        <Img src={IMAGES.scale} width="480" alt="The Scale in bathroom" style={deviceImage} />
+        <Img src={IMAGES.scale} width="480" height="397" alt="Stepping on The Scale in the bathroom" style={img} />
         <Section style={deviceBody}>
           <Text style={deviceBadge(DEVICE_COLORS.scale)}>BODY COMPOSITION</Text>
           <Text style={deviceName}>The Scale</Text>
           <Text style={deviceDesc}>
-            Full body composition analysis. Weight, body fat, muscle mass,
-            and 50+ metrics. Step on, and your data syncs instantly.
+            Body fat, muscle mass, visceral fat and more. 14 numbers from one step,
+            in the app before you've stepped off.
           </Text>
           <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/scale`} style={deviceButton(DEVICE_COLORS.scale)}>
+            <Button href={link(DEVICES.scale.url)} style={deviceButton(DEVICE_COLORS.scale)}>
               Shop The Scale
             </Button>
           </Section>
@@ -100,16 +92,16 @@ export default function CrossSellComplement() {
 
       {/* Hydra One */}
       <Section style={deviceCard}>
-        <Img src={IMAGES.hydra} width="480" alt="Hydra One at the gym" style={deviceImage} />
+        <Img src={IMAGES.hydra} width="480" height="612" alt="Hydra One at the gym" style={img} />
         <Section style={deviceBody}>
           <Text style={deviceBadge(DEVICE_COLORS.hydra)}>HYDRATION</Text>
           <Text style={deviceName}>Hydra One</Text>
           <Text style={deviceDesc}>
-            Smart bottle that tracks every sip. Stay hydrated with real-time
-            tracking, smart reminders, and daily goals.
+            The sensor picks up each sip and the app updates on its own. A soft glow
+            on the bottle when it's been a while.
           </Text>
           <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/hydra-one`} style={deviceButton(DEVICE_COLORS.hydra)}>
+            <Button href={link(DEVICES.hydra.url)} style={deviceButton(DEVICE_COLORS.hydra)}>
               Shop Hydra One
             </Button>
           </Section>
@@ -120,16 +112,15 @@ export default function CrossSellComplement() {
 
       {/* ── Ecosystem Benefit ── */}
       <Section style={ecosystemCard}>
-        <Text style={ecosystemTitle}>More devices = deeper insights</Text>
+        <Text style={ecosystemTitle}>More Devices, a Fuller Picture</Text>
         <Text style={ecosystemDesc}>
-          Each device you add unlocks new correlations in the app. See how
-          every part of your health connects — sleep, activity, body
-          composition, hydration, and vitals in one unified dashboard.
+          Sleep, activity, body composition, water and blood pressure, side by side
+          in one app. Each device you add fills in a little more.
         </Text>
       </Section>
 
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
+        <PrimaryButton href={link(PAGES.shop)}>
           Explore All Devices
         </PrimaryButton>
       </Section>
@@ -137,6 +128,14 @@ export default function CrossSellComplement() {
     </EmailLayout>
   );
 }
+
+const img = {
+  width: "100%",
+  height: "auto",
+  display: "block" as const,
+  borderRadius: "12px",
+  backgroundColor: "#141414",
+};
 
 // ── Styles ──
 
@@ -147,21 +146,6 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
-  width: "100%",
-  display: "block" as const,
-  borderRadius: "12px",
-};
-
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
 const heroTagline = {
   fontSize: "11px",
   fontWeight: "600" as const,
@@ -169,14 +153,6 @@ const heroTagline = {
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
   margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
 };
 
 const greetingSection = {
@@ -224,11 +200,6 @@ const deviceCard = {
   marginBottom: "16px",
   border: "1px solid #1a1a1a",
   backgroundColor: "#141414",
-};
-
-const deviceImage = {
-  width: "100%",
-  display: "block" as const,
 };
 
 const deviceBody = {

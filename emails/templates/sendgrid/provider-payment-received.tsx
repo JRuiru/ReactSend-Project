@@ -12,12 +12,12 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_PAYMENT_RECEIVED: a client's payment to the practice has come through. */
+/** PROVIDER_PAYMENT_RECEIVED: a client's payment to the expert has come through. */
 export default function ProviderPaymentReceivedEmail() {
   return (
-    <TransactionalLayout preview={`Payment received from ${field("client_name")}`} title="For Providers">
+    <TransactionalLayout preview={`Payment received from ${field("client_name")}`} title="For Experts">
       <Eyebrow>Payment received</Eyebrow>
-      <Heading>Ka-ching. {field("client_name")} has paid.</Heading>
+      <Heading>Ka-ching. {field("client_name")} Has Paid.</Heading>
       <Body>A payment has come through for one of your bookings. Here's the receipt.</Body>
 
       <DetailCard

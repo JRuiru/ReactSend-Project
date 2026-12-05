@@ -16,7 +16,9 @@ export default function EmailVerificationEmail() {
   return (
     <TransactionalLayout preview="One tap and you're verified.">
       <Eyebrow>Verify your email</Eyebrow>
-      <Heading>Hey {field("name")}, is this you?</Heading>
+      <Heading>
+        {"{{#if name}}"}Hey {field("name")}, Is This You?{"{{else}}"}Is This You?{"{{/if}}"}
+      </Heading>
       <Body>
         Just checking this inbox belongs to you before we hand over the keys. One tap below and
         you're verified. That's it, no forms, no quiz.

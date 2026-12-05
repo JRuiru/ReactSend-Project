@@ -1,85 +1,77 @@
-import {
-  Text,
-  Section,
-  Img,
-  Row,
-  Column,
-  Hr,
-  Button,
-} from "@react-email/components";
+import { Text, Section, Img, Row, Column, Hr, Button, Link } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
+import { firstName } from "../../components/klaviyo";
+import {
+  APP_STORE_URL,
+  DEVICES,
+  type DeviceKey,
+  GOOGLE_PLAY_URL,
+  IMAGES as LIBRARY,
+  PAGES,
+  image,
+  tagged,
+} from "../../components/links";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const SOURCE = "welcome-1";
 
 const IMAGES = {
-  hero: `${CDN}/lifestyle-celebration-toast/public`,
-  ecosystem: `${CDN}/og-ecosystem/public`,
-  ring: `${CDN}/ring-gold-portrait-email/public`,
-  scale: `${CDN}/scale-bathroom-stepon-v3/public`,
-  bp: `${CDN}/bp-breakfast-reading/public`,
-  hydra: `${CDN}/bottle-black-gym-v2/public`,
-  app: `${CDN}/app-couch-download/public`,
+  hero: { src: image("lifestyle-celebration-toast"), width: 480, height: 480 },
+  ecosystem: { src: image("og-ecosystem"), width: 480, height: 252 },
+  app: { src: image("app-couch-download"), width: 480, height: 270 },
 };
 
-const DEVICE_COLORS = {
+const DEVICE_COLORS: Record<DeviceKey, string> = {
   ring: "#F97316",
   scale: "#3B82F6",
   bp: "#EF4444",
   hydra: "#06B6D4",
+  hema: "#A855F7",
 };
+
+const SHOWN: DeviceKey[] = ["ring", "scale", "bp", "hydra", "hema"];
 
 export default function WelcomeBrandIntro() {
   return (
-    <EmailLayout preview="Welcome to SeeMyHealth — your health journey starts here.">
-
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="Welcome to the SeeMyHealth community"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WELCOME TO</Text>
-          <Text style={heroTitle}>SeeMyHealth</Text>
-        </Section>
-      </Section>
+    <EmailLayout marketing preview="Welcome to SeeMyHealth. Here's a quick look at what we make.">
+      {/* ── Hero ── */}
+      <Img
+        src={IMAGES.hero.src}
+        width={IMAGES.hero.width}
+        height={IMAGES.hero.height}
+        alt="Friends raising a toast together outdoors"
+        style={heroImage}
+      />
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
-        <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, welcome aboard.
-        </Text>
+        <Text style={eyebrow}>Welcome to SeeMyHealth</Text>
+        <Text style={heading}>Glad You're Here</Text>
         <Text style={paragraph}>
-          You just joined a community of people who take their health seriously.
-          SeeMyHealth gives you the devices and data to understand your body
-          like never before.
+          Hi {firstName()}, thanks for joining us. We make devices that each look after one part of
+          your day, and an app that puts them side by side. Here's a quick look.
         </Text>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── The Ecosystem ── */}
-      <Section style={ecosystemCard}>
+      {/* ── The range ── */}
+      <Section style={card}>
         <Img
-          src={IMAGES.ecosystem}
-          width="560"
-          alt="SeeMyHealth ecosystem of connected devices"
+          src={IMAGES.ecosystem.src}
+          width={IMAGES.ecosystem.width}
+          height={IMAGES.ecosystem.height}
+          alt="The SeeMyHealth devices together"
           style={cardImage}
         />
         <Section style={cardBody}>
-          <Text style={sectionLabel}>THE ECOSYSTEM</Text>
-          <Text style={cardTitle}>
-            Six devices. One app. Your complete health picture.
-          </Text>
+          <Text style={sectionLabel}>The Range</Text>
+          <Text style={cardTitle}>Six Devices, One App</Text>
           <Text style={cardDesc}>
-            We build smart health devices that work together. A ring for sleep.
-            A scale for body composition. A bottle for hydration. A monitor for
-            blood pressure. One app connects it all.
+            A ring for sleep and heart rate, two scales for body composition, a cuff for blood
+            pressure, a bottle for water and a small device for a few blood markers. The app keeps
+            everything in one place.
           </Text>
         </Section>
       </Section>
@@ -87,122 +79,62 @@ export default function WelcomeBrandIntro() {
       <Hr style={divider} />
 
       {/* ── Devices ── */}
-      <Text style={sectionLabel}>MEET THE DEVICES</Text>
-
-      {/* Ring One */}
-      <Section style={deviceCard}>
-        <Img src={IMAGES.ring} width="480" alt="Ring One in Aurora Gold" style={cardImage} />
-        <Section style={deviceBody}>
-          <Text style={deviceBadge(DEVICE_COLORS.ring)}>WEARABLE</Text>
-          <Text style={deviceName}>Ring One</Text>
-          <Text style={deviceDesc}>
-            Sleep, heart rate, HRV, SpO2, and activity tracking. 24/7 on your
-            finger.
-          </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/ring-one`} style={deviceButton(DEVICE_COLORS.ring)}>
-              Shop Ring One
-            </Button>
+      <Text style={sectionLabel}>Meet the Devices</Text>
+      {SHOWN.map((key) => {
+        const d = DEVICES[key];
+        const img = LIBRARY[key];
+        const href = tagged(d.url, "klaviyo", SOURCE);
+        return (
+          <Section key={key} style={deviceCard}>
+            <Row>
+              <Column style={deviceImageCol}>
+                <Link href={href}>
+                  <Img src={img.src} width="140" height="175" alt={img.alt} style={deviceImage} />
+                </Link>
+              </Column>
+              <Column style={deviceBody}>
+                <Text style={deviceName}>{d.name}</Text>
+                <Text style={deviceDesc}>{d.line}</Text>
+                <Button href={href} style={deviceButton(DEVICE_COLORS[key])}>
+                  Have a Look
+                </Button>
+              </Column>
+            </Row>
           </Section>
-        </Section>
-      </Section>
-
-      {/* The Scale */}
-      <Section style={deviceCard}>
-        <Img src={IMAGES.scale} width="480" alt="The Scale in bathroom" style={cardImage} />
-        <Section style={deviceBody}>
-          <Text style={deviceBadge(DEVICE_COLORS.scale)}>BODY COMPOSITION</Text>
-          <Text style={deviceName}>The Scale</Text>
-          <Text style={deviceDesc}>
-            Full body composition analysis. Weight, body fat, muscle mass, and
-            50+ metrics.
-          </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/scale`} style={deviceButton(DEVICE_COLORS.scale)}>
-              Shop The Scale
-            </Button>
-          </Section>
-        </Section>
-      </Section>
-
-      {/* BP Monitor */}
-      <Section style={deviceCard}>
-        <Img src={IMAGES.bp} width="480" alt="BP Monitor morning reading" style={cardImage} />
-        <Section style={deviceBody}>
-          <Text style={deviceBadge(DEVICE_COLORS.bp)}>VITAL SIGNS</Text>
-          <Text style={deviceName}>BP Monitor</Text>
-          <Text style={deviceDesc}>
-            Accurate blood pressure readings that sync directly to your health
-            dashboard.
-          </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/bp-monitor`} style={deviceButton(DEVICE_COLORS.bp)}>
-              Shop BP Monitor
-            </Button>
-          </Section>
-        </Section>
-      </Section>
-
-      {/* Hydra One */}
-      <Section style={deviceCard}>
-        <Img src={IMAGES.hydra} width="480" alt="Hydra One at the gym" style={cardImage} />
-        <Section style={deviceBody}>
-          <Text style={deviceBadge(DEVICE_COLORS.hydra)}>HYDRATION</Text>
-          <Text style={deviceName}>Hydra One</Text>
-          <Text style={deviceDesc}>
-            Smart bottle that tracks every sip. Real-time hydration tracking and
-            daily goals.
-          </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/hydra-one`} style={deviceButton(DEVICE_COLORS.hydra)}>
-              Shop Hydra One
-            </Button>
-          </Section>
-        </Section>
-      </Section>
-
-      <Hr style={divider} />
-
-      {/* ── Stats Row ── */}
-      <Section style={statsSection}>
-        <Row>
-          <Column style={statsCol}>
-            <Text style={statsNumber}>10,000+</Text>
-            <Text style={statsLabel}>Active Users</Text>
-          </Column>
-          <Column style={statsCol}>
-            <Text style={statsNumber}>4.8/5</Text>
-            <Text style={statsLabel}>Avg. Rating</Text>
-          </Column>
-          <Column style={statsCol}>
-            <Text style={statsNumber}>6</Text>
-            <Text style={statsLabel}>Devices</Text>
-          </Column>
-        </Row>
-      </Section>
+        );
+      })}
 
       <Hr style={divider} />
 
       {/* ── The App ── */}
-      <Section style={appCard}>
+      <Section style={card}>
         <Img
-          src={IMAGES.app}
-          width="480"
-          alt="SeeMyHealth app on phone"
+          src={IMAGES.app.src}
+          width={IMAGES.app.width}
+          height={IMAGES.app.height}
+          alt="Someone opening the SeeMyHealth app on the sofa"
           style={cardImage}
         />
         <Section style={cardBody}>
-          <Text style={appLabel}>THE APP</Text>
-          <Text style={cardTitle}>Your health dashboard.</Text>
+          <Text style={appLabel}>The App</Text>
+          <Text style={cardTitle}>Everything in One Place</Text>
           <Text style={cardDesc}>
-            All your devices, all your data, all your insights — in one place.
-            Download it now so it is ready when you get your first device.
+            Readings, sleep, meals and mood, side by side. Get the app now so it's ready when your
+            first device arrives.
           </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <PrimaryButton href={`${BASE_URL}/app`}>
-              Download the App
-            </PrimaryButton>
-          </Section>
+          <Text style={storeLine}>
+            <Link href={APP_STORE_URL} style={storeLink}>
+              App Store
+            </Link>{" "}
+            ·{" "}
+            <Link href={GOOGLE_PLAY_URL} style={storeLink}>
+              Google Play
+            </Link>{" "}
+            ·{" "}
+            <Link href={tagged(PAGES.app, "klaviyo", SOURCE)} style={storeLink}>
+              About the app
+            </Link>
+          </Text>
         </Section>
       </Section>
 
@@ -210,65 +142,34 @@ export default function WelcomeBrandIntro() {
 
       {/* ── Final CTA ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
-          Explore the Shop
-        </PrimaryButton>
+        <PrimaryButton href={tagged(PAGES.shop, "klaviyo", SOURCE)}>Explore the Shop</PrimaryButton>
       </Section>
-
-      {/* ── Footer Note ── */}
-      <Text style={footerNote}>
-        You received this email because you created an account at
-        seemyhealth.ai. We will send you a few more emails to help you get
-        started.
-      </Text>
-
     </EmailLayout>
   );
 }
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
-};
-
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#b3b3b3",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
+  backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
 const greetingSection = {
   marginBottom: "8px",
+};
+
+const eyebrow = {
+  fontSize: "11px",
+  fontWeight: "600" as const,
+  color: "#8a8a8a",
+  letterSpacing: "3px",
+  textTransform: "uppercase" as const,
+  margin: "0 0 6px 0",
 };
 
 const heading = {
@@ -304,9 +205,7 @@ const ctaCenter = {
   margin: "0 0 16px 0",
 };
 
-// ── Ecosystem card ──
-
-const ecosystemCard = {
+const card = {
   borderRadius: "12px",
   overflow: "hidden" as const,
   border: "1px solid #1a1a1a",
@@ -315,7 +214,10 @@ const ecosystemCard = {
 
 const cardImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
+  borderRadius: "12px 12px 0 0",
+  backgroundColor: "#141414",
 };
 
 const cardBody = {
@@ -340,91 +242,55 @@ const cardDesc = {
 
 const deviceCard = {
   borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "16px",
   border: "1px solid #1a1a1a",
   backgroundColor: "#141414",
+  padding: "12px",
+  marginBottom: "12px",
+};
+
+const deviceImageCol = {
+  width: "152px",
+  verticalAlign: "top" as const,
+};
+
+const deviceImage = {
+  display: "block" as const,
+  borderRadius: "8px",
+  backgroundColor: "#1f1f1f",
 };
 
 const deviceBody = {
-  padding: "20px 24px 24px",
+  verticalAlign: "top" as const,
+  paddingLeft: "8px",
 };
 
-const deviceBadge = (color: string) => ({
-  fontSize: "10px",
-  fontWeight: "700" as const,
-  color: color,
-  letterSpacing: "2px",
-  margin: "0 0 8px 0",
-  textTransform: "uppercase" as const,
-});
-
 const deviceName = {
-  fontSize: "20px",
+  fontSize: "18px",
   fontWeight: "700" as const,
   color: "#f5f5f5",
-  margin: "0 0 8px 0",
+  margin: "4px 0 6px 0",
 };
 
 const deviceDesc = {
   fontSize: "14px",
-  lineHeight: "22px",
+  lineHeight: "21px",
   color: "#8a8a8a",
-  margin: "0",
+  margin: "0 0 12px 0",
 };
 
 const deviceButton = (color: string) => ({
   backgroundColor: color,
   color: "#ffffff",
-  padding: "10px 22px",
-  borderRadius: "50px",
+  padding: "8px 18px",
+  borderRadius: "12px",
   fontSize: "12px",
   fontWeight: "600" as const,
   textDecoration: "none",
   display: "inline-block",
   letterSpacing: "0.5px",
-  textTransform: "uppercase" as const,
 });
 
-// ── Stats row ──
-
-const statsSection = {
-  backgroundColor: "#141414",
-  border: "1px solid #1a4d30",
-  borderRadius: "12px",
-  padding: "20px 16px",
-};
-
-const statsCol = {
-  width: "33.33%",
-  textAlign: "center" as const,
-  verticalAlign: "top" as const,
-};
-
-const statsNumber = {
-  fontSize: "22px",
-  fontWeight: "700" as const,
-  color: "#22c55e",
-  margin: "0 0 2px 0",
-};
-
-const statsLabel = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#6b6b6b",
-  letterSpacing: "1px",
-  textTransform: "uppercase" as const,
-  margin: "0",
-};
-
 // ── App card ──
-
-const appCard = {
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  border: "1px solid #1a1a1a",
-  backgroundColor: "#141414",
-};
 
 const appLabel = {
   fontSize: "10px",
@@ -435,12 +301,13 @@ const appLabel = {
   margin: "0 0 8px 0",
 };
 
-// ── Footer ──
+const storeLine = {
+  fontSize: "14px",
+  color: "#8a8a8a",
+  margin: "16px 0 0 0",
+};
 
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "0",
-  lineHeight: "20px",
+const storeLink = {
+  color: "#f5f5f5",
+  textDecoration: "underline",
 };

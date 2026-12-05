@@ -1,6 +1,9 @@
 /**
  * Renders SendGrid templates to dist-preview/ with sample merge data filled in, to read them before a
- * deploy, and fails on a template that does not render or uses a field its type is never sent.
+ * deploy, and fails on a template that does not render or uses a field its type is never sent. It
+ * also renders each one with EVERY field blank (the backend sends "" for a value it could not
+ * resolve) to dist-preview/<key>.blank.html, and fails on text that reads broken that way: a space
+ * before a full stop or comma, or empty brackets.
  *
  *   npx tsx scripts/preview.ts                 # every template with a backend type
  *   npx tsx scripts/preview.ts welcome         # just these
@@ -8,6 +11,7 @@
 import { render } from "@react-email/render";
 import * as fs from "fs";
 import * as path from "path";
+import { assertNoEscapedTags, unescapeTemplateTags } from "./klaviyo-tags";
 
 const MAP_PATH = path.resolve(__dirname, "../template-map.json");
 const DOC_PATH = path.resolve(__dirname, "../../cmh-golang/Docs/sendgrid-templates.md");
@@ -26,6 +30,37 @@ function contract(): Record<string, Set<string>> {
   return out;
 }
 
+/**
+ * The handful of Handlebars forms the templates use ({{#if}}…{{else}}…{{/if}}, {{#unless}},
+ * {{#equals a "b"}}, {{#each}}, {{x}}, {{{x}}}), evaluated with every field blank: enough to see what
+ * a person reads when nothing resolved. Not a general Handlebars.
+ */
+function renderBlank(tmpl: string): string {
+  const block = /\{\{#(if|unless|equals|each)\b[^}]*\}\}((?:(?!\{\{#(?:if|unless|equals|each)\b)[\s\S])*?)\{\{\/\1\}\}/;
+  let out = tmpl;
+  for (let m = out.match(block); m; m = out.match(block)) {
+    const [whole, kind, body] = m;
+    const [yes, no = ""] = body.split("{{else}}");
+    out = out.replace(whole, kind === "unless" ? yes : kind === "if" ? no : kind === "equals" ? no : "");
+  }
+  return out.replace(/\{\{\{?\s*\w+\s*\}?\}\}/g, "");
+}
+
+function visibleText(html: string): string {
+  return html
+    .replace(/<head[\s\S]*?<\/head>/i, " ")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#x27;|&quot;|&amp;/g, (e) => ({ "&nbsp;": " ", "&#x27;": "'", "&quot;": '"', "&amp;": "&" })[e] ?? e)
+    .replace(/[\u200b-\u200f\u034f\ufeff\u00ad\u2060]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+const BROKEN = [
+  { re: /\w \s*[.,](?!\w)/, why: "a space before a full stop or comma" },
+  { re: /\(\s*\)/, why: "empty brackets" },
+];
+
 async function main() {
   const map = JSON.parse(fs.readFileSync(MAP_PATH, "utf-8"));
   const fields = contract();
@@ -38,7 +73,8 @@ async function main() {
     const entry = map[key];
     try {
       const mod = await import(path.resolve(__dirname, `../emails/templates/sendgrid/${entry.module}.tsx`));
-      const html: string = await render(mod.default());
+      const html: string = unescapeTemplateTags(await render(mod.default()));
+      assertNoEscapedTags(html, key);
       const used = new Set(
         [...html.matchAll(/\{\{\{?\s*(?:#if |#unless |\/if|\/unless|else)?\s*(\w+)?/g)]
           .map((m) => m[1])
@@ -50,6 +86,16 @@ async function main() {
       if (unsent.length) throw new Error(`uses fields ${entry.type} never sends: ${unsent.join(", ")}`);
       const sample = html.replace(/\{\{\{?(\w+)\}?\}\}/g, (_, f) => `[${f}]`);
       fs.writeFileSync(path.join(OUT, `${key}.html`), sample);
+      const blank = renderBlank(html);
+      fs.writeFileSync(path.join(OUT, `${key}.blank.html`), blank);
+      const text = visibleText(blank);
+      for (const { re, why } of BROKEN) {
+        const hit = text.match(re);
+        if (hit) {
+          const at = hit.index ?? 0;
+          throw new Error(`with every field blank, ${why}: "…${text.slice(Math.max(0, at - 40), at + 20).trim()}…"`);
+        }
+      }
       console.log(`  ✓ ${key} (${entry.type})`);
     } catch (err: any) {
       failed++;

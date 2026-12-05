@@ -15,7 +15,7 @@
   },
   "challenge-won": {
     "name": "Challenge Won",
-    "subject": "You won the {{challenge_name}} challenge!",
+    "subject": "You won the {{challenge_name}} challenge",
     "module": "challenge-won",
     "sendgrid_template_id": "d-3ecc64bdcd4c4e879866828321f3c8a4"
   },
@@ -53,13 +53,13 @@
   },
   "streak-milestone": {
     "name": "Streak Milestone",
-    "subject": "You hit a {{streak_count}}-day streak!",
+    "subject": "You hit a {{streak_count}}-day streak",
     "module": "streak-milestone",
     "sendgrid_template_id": "d-f3596feddc7540529c8249983f8b09df"
   },
   "re-engagement": {
     "name": "Re-engagement",
-    "subject": "We miss you, {{first_name}} — here's what's new",
+    "subject": "We miss you, {{first_name}}. Here's what's new",
     "module": "re-engagement",
     "sendgrid_template_id": "d-64fcd751993b47afa5e36d51872aae84"
   },
@@ -130,7 +130,7 @@
   },
   "provider-welcome": {
     "name": "Provider Welcome",
-    "subject": "Welcome to SeeMyHealth for Providers, {{display_name}}",
+    "subject": "Welcome to SeeMyHealth for Experts, {{display_name}}",
     "module": "provider-welcome",
     "sendgrid_template_id": "d-7932d119ea1742038dac83c309d22532"
   },
@@ -287,5 +287,208 @@
     "module": "client-shop-account-connect",
     "type": "CLIENT_SHOP_ACCOUNT_CONNECT",
     "sendgrid_template_id": "d-257a331c7e384a99a62c09970247b0a2"
+  },
+  "client-appointment-soon": {
+    "name": "Client: Appointment Soon",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-appointment-soon",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_APPOINTMENT_SOON"
+  },
+  "client-booking-now-virtual": {
+    "name": "Client: Booking Now Virtual",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-booking-now-virtual",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_BOOKING_NOW_VIRTUAL"
+  },
+  "client-centre-terms-updated": {
+    "name": "Client: Centre Terms Updated",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-centre-terms-updated",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_CENTRE_TERMS_UPDATED"
+  },
+  "client-dispute-updated": {
+    "name": "Client: Dispute Updated",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-dispute-updated",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_DISPUTE_UPDATED"
+  },
+  "client-expert-cancelled": {
+    "name": "Client: Expert Cancelled",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-expert-cancelled",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_EXPERT_CANCELLED"
+  },
+  "client-form-requested": {
+    "name": "Client: Form Requested",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-form-requested",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_FORM_REQUESTED"
+  },
+  "client-group-email-invite": {
+    "name": "Client: Group Email Invite",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-group-email-invite",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_GROUP_EMAIL_INVITE"
+  },
+  "client-group-invited": {
+    "name": "Client: Group Invited",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-group-invited",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_GROUP_INVITED"
+  },
+  "client-group-session-changed": {
+    "name": "Client: Group Session Changed",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-group-session-changed",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_GROUP_SESSION_CHANGED"
+  },
+  "client-group-updated": {
+    "name": "Client: Group Updated",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-group-updated",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_GROUP_UPDATED"
+  },
+  "client-package-expiring": {
+    "name": "Client: Package Expiring",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-package-expiring",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_PACKAGE_EXPIRING"
+  },
+  "client-package-extension-answered": {
+    "name": "Client: Package Extension Answered",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-package-extension-answered",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_PACKAGE_EXTENSION_ANSWERED"
+  },
+  "client-queue-called": {
+    "name": "Client: Queue Called",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-queue-called",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_QUEUE_CALLED"
+  },
+  "client-queue-nearly": {
+    "name": "Client: Queue Nearly",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-queue-nearly",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_QUEUE_NEARLY"
+  },
+  "client-review-prompt": {
+    "name": "Client: Review Prompt",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-review-prompt",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_REVIEW_PROMPT"
+  },
+  "client-review-reminder": {
+    "name": "Client: Review Reminder",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-review-reminder",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_REVIEW_REMINDER"
+  },
+  "client-service-back": {
+    "name": "Client: Service Back",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-service-back",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_SERVICE_BACK"
+  },
+  "client-team-item-shared": {
+    "name": "Client: Team Item Shared",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-team-item-shared",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_TEAM_ITEM_SHARED"
+  },
+  "client-video-room-open": {
+    "name": "Client: Video Room Open",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-video-room-open",
+    "sendgrid_template_id": null,
+    "type": "CLIENT_VIDEO_ROOM_OPEN"
+  },
+  "provider-booking-handed-over": {
+    "name": "Provider: Booking Handed Over",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-booking-handed-over",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_BOOKING_HANDED_OVER"
+  },
+  "provider-booking-moved": {
+    "name": "Provider: Booking Moved",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-booking-moved",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_BOOKING_MOVED"
+  },
+  "provider-booking-now-virtual": {
+    "name": "Provider: Booking Now Virtual",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-booking-now-virtual",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_BOOKING_NOW_VIRTUAL"
+  },
+  "provider-booking-rebooked": {
+    "name": "Provider: Booking Rebooked",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-booking-rebooked",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_BOOKING_REBOOKED"
+  },
+  "provider-client-risk": {
+    "name": "Provider: Client Risk",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-client-risk",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_CLIENT_RISK"
+  },
+  "provider-client-waiting": {
+    "name": "Provider: Client Waiting",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-client-waiting",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_CLIENT_WAITING"
+  },
+  "provider-dispute-updated": {
+    "name": "Provider: Dispute Updated",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-dispute-updated",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_DISPUTE_UPDATED"
+  },
+  "provider-form-completed": {
+    "name": "Provider: Form Completed",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-form-completed",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_FORM_COMPLETED"
+  },
+  "provider-package-extension-requested": {
+    "name": "Provider: Package Extension Requested",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-package-extension-requested",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_PACKAGE_EXTENSION_REQUESTED"
+  },
+  "provider-session-missed": {
+    "name": "Provider: Session Missed",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "provider-session-missed",
+    "sendgrid_template_id": null,
+    "type": "PROVIDER_SESSION_MISSED"
   }
 }

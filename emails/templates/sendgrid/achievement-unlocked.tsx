@@ -9,11 +9,13 @@ import {
   Button,
 } from "@react-email/components";
 import * as React from "react";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../components/links";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
 const BASE_URL = "https://seemyhealth.ai";
+const LINKS = "https://links.seemyhealth.ai";
 
 const IMAGES = {
   hero: `${CDN}/app-goals-achieved/public`,
@@ -29,7 +31,8 @@ export default function AchievementUnlockedEmail() {
         <Img
           src={IMAGES.hero}
           width="560"
-          alt="Achievement unlocked"
+          height="700"
+          alt="Goals achieved, shown in the SeeMyHealth app"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
@@ -40,7 +43,7 @@ export default function AchievementUnlockedEmail() {
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        Way to go, {"{{first_name}}"}.
+        {"Way to Go{{#if first_name}}, {{first_name}}{{/if}}"}
       </Text>
       <Text style={paragraph}>
         You just earned a new achievement. This badge is now on your profile
@@ -96,7 +99,7 @@ export default function AchievementUnlockedEmail() {
 
       {/* ── Share ── */}
       <Section style={shareSection} className="force-white">
-        <Text style={shareHeading}>Show it off</Text>
+        <Text style={shareHeading}>Show It Off</Text>
         <Text style={shareText}>
           Let your friends know about your latest achievement.
         </Text>
@@ -137,10 +140,11 @@ export default function AchievementUnlockedEmail() {
         <Img
           src={IMAGES.community}
           width="560"
-          alt="Community challenges"
+          height="420"
+          alt="The Challenges screen in the SeeMyHealth app"
           style={inviteCardImage}
         />
-        <Text style={inviteHeading}>Invite friends to compete</Text>
+        <Text style={inviteHeading}>Invite Friends to Compete</Text>
         <Text style={inviteText}>
           Achievements are better with friends. Invite someone to join
           SeeMyHealth and start earning badges together.
@@ -160,22 +164,14 @@ export default function AchievementUnlockedEmail() {
           See all your badges and find your next challenge in the app.
         </Text>
         <Section style={ctaCenter}>
-          <PrimaryButton href={`${BASE_URL}/app`}>
-            Open the App
+          <PrimaryButton href={`${LINKS}/awards`}>
+            See Your Awards
           </PrimaryButton>
         </Section>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Testimonial ── */}
-      <Section style={testimonialSection}>
-        <Text style={testimonialQuoteMark}>"</Text>
-        <Text style={testimonialText}>
-          Earning the 30-day streak badge was my turning point. Now I am chasing the 100-day one.
-        </Text>
-        <Text style={testimonialAuthor}>Marcus J., badge collector</Text>
-      </Section>
 
       {/* ── App Store Buttons ── */}
       <Section style={{ textAlign: "center" as const, marginTop: "28px" }}>
@@ -183,12 +179,12 @@ export default function AchievementUnlockedEmail() {
         <Section style={{ textAlign: "center" as const, marginTop: "12px" }}>
           <Row>
             <Column align="center" style={storeCol}>
-              <Button href="https://apps.apple.com/app/seemyhealth" style={storeButton}>
+              <Button href={APP_STORE_URL} style={storeButton}>
                 App Store
               </Button>
             </Column>
             <Column align="center" style={storeCol}>
-              <Button href="https://play.google.com/store/apps/details?id=ai.seemyhealth" style={storeButton}>
+              <Button href={GOOGLE_PLAY_URL} style={storeButton}>
                 Google Play
               </Button>
             </Column>
@@ -209,7 +205,7 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -458,7 +454,7 @@ const ctaCenter = {
 
 // ── Invite card image ──
 
-const inviteCardImage = {
+const inviteCardImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px 12px 0 0",

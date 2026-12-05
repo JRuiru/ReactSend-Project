@@ -8,15 +8,13 @@ import {
   Button,
 } from "@react-email/components";
 import * as React from "react";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../components/links";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
 const BASE_URL = "https://seemyhealth.ai";
 
-// Hardcoded Shopify affiliate referral link (backend does not supply it).
-// TODO: replace with the real provider referral URL before deploy.
-const SHOPIFY_REFERRAL_URL = "https://shop.seemyhealth.ai/?ref=provider";
 
 /**
  * Emits raw, unescaped text (used for Handlebars block helpers). react-email
@@ -28,7 +26,7 @@ const Raw = ({ html }: { html: string }) => (
 );
 
 /**
- * Provider welcome email.
+ * Expert welcome email (internal name: provider welcome).
  *
  * Role-aware: the value-props section switches on the {{profession}} field
  * using SendGrid's Handlebars `equals` helper. The backend maps profession to
@@ -39,23 +37,23 @@ const Raw = ({ html }: { html: string }) => (
  * Fields received: {{display_name}}, {{profession}}, {{action_url}}.
  * Auto-filled by the catalog: {{action_text}}, {{app_name}}, {{year}},
  *   {{support_email}}.
- * The Shopify referral CTA is hardcoded (see SHOPIFY_REFERRAL_URL).
  */
 export default function ProviderWelcomeEmail() {
   return (
-    <EmailLayout preview="Welcome to SeeMyHealth for Providers — your practice starts here.">
+    <EmailLayout preview="Welcome to SeeMyHealth for Experts. Your account is ready.">
 
       {/* ── Hero ── */}
       <Section style={heroSection}>
         <Img
           src={`${CDN}/app-video-consultation/public`}
           width="560"
-          alt="Welcome to SeeMyHealth for Providers"
+          height="370"
+          alt="A video session in the SeeMyHealth app"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroLabel}>WELCOME TO</Text>
-          <Text style={heroTitle}>SeeMyHealth for Providers</Text>
+          <Text style={heroTitle}>SeeMyHealth for Experts</Text>
         </Section>
       </Section>
 
@@ -68,13 +66,13 @@ export default function ProviderWelcomeEmail() {
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        Welcome aboard, {"{{display_name}}"}.
+        {"Welcome Aboard{{#if display_name}}, {{display_name}}{{/if}}"}
       </Text>
 
       <Text style={paragraph}>
-        Your provider account is live. SeeMyHealth connects you with clients and
-        the continuous health data from their devices, so you can deliver care
-        that is informed by what actually happens between visits.
+        Your expert account is live. SeeMyHealth brings you your clients and the
+        readings they choose to share from their devices, so you can see what
+        happens between visits.
       </Text>
 
       <Hr style={divider} />
@@ -87,24 +85,24 @@ export default function ProviderWelcomeEmail() {
       {/* ── Nutritionist ── */}
       <Raw html={'{{#equals profession "Nutritionist"}}'} />
       <Section style={valueCard}>
-        <Text style={valueTitle}>See the full nutrition picture</Text>
+        <Text style={valueTitle}>See the Full Nutrition Picture</Text>
         <Text style={valueDesc}>
-          Review clients' logged meals, macros, and hydration in real time. No
-          more relying on recall from the last appointment.
+          Review the meals, macros and hydration clients log between
+          appointments.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Track body composition trends</Text>
+        <Text style={valueTitle}>Follow Body Composition</Text>
         <Text style={valueDesc}>
-          Weight, body fat, and muscle mass from The Scale sync automatically, so
-          you can measure whether a plan is working.
+          Weight, body fat and muscle mass from The Scale arrive in the client's
+          history, so you can see how a plan is going.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Share plans that stick</Text>
+        <Text style={valueTitle}>Share Plans</Text>
         <Text style={valueDesc}>
           Send meal guidance and hydration goals straight to the client's app and
-          watch adherence between sessions.
+          see how they get on between sessions.
         </Text>
       </Section>
       <Raw html="{{/equals}}" />
@@ -112,24 +110,24 @@ export default function ProviderWelcomeEmail() {
       {/* ── Physiotherapist ── */}
       <Raw html={'{{#equals profession "Physiotherapist"}}'} />
       <Section style={valueCard}>
-        <Text style={valueTitle}>Monitor recovery between sessions</Text>
+        <Text style={valueTitle}>Follow Recovery Between Sessions</Text>
         <Text style={valueDesc}>
-          Activity, sleep, and HRV data show you how a client is recovering long
-          after they leave the clinic.
+          Activity, sleep and HRV give you a picture of a client's week after
+          they leave the centre.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Track adherence to home programs</Text>
+        <Text style={valueTitle}>Follow Home Programmes</Text>
         <Text style={valueDesc}>
-          See whether prescribed movement and activity targets are being met, and
-          adjust the plan with real evidence.
+          See whether movement and activity targets are being met, and adjust the
+          plan with what you see.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Catch setbacks early</Text>
+        <Text style={valueTitle}>Notice Changes</Text>
         <Text style={valueDesc}>
-          Spot drops in activity or resting heart rate trends before they become a
-          missed milestone.
+          Spot a drop in activity or a change in resting heart rate between
+          appointments.
         </Text>
       </Section>
       <Raw html="{{/equals}}" />
@@ -137,24 +135,24 @@ export default function ProviderWelcomeEmail() {
       {/* ── Fitness instructor ── */}
       <Raw html={'{{#equals profession "Fitness Instructor"}}'} />
       <Section style={valueCard}>
-        <Text style={valueTitle}>Coach with real training data</Text>
+        <Text style={valueTitle}>Coach with Training Data</Text>
         <Text style={valueDesc}>
-          Heart rate, workouts, and recovery from the Ring let you tune intensity
-          to each client instead of guessing.
+          Heart rate, workouts and recovery from Ring One help you tune intensity
+          to each client.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Keep clients accountable</Text>
+        <Text style={valueTitle}>Keep Clients Accountable</Text>
         <Text style={valueDesc}>
-          Set goals and challenges, then track streaks and activity so motivation
-          does not fade between sessions.
+          Set goals and challenges, then follow streaks and activity between
+          sessions.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Show progress that motivates</Text>
+        <Text style={valueTitle}>Show Progress</Text>
         <Text style={valueDesc}>
-          Body composition and performance trends give clients proof their work is
-          paying off.
+          Body composition and performance trends show clients how their work is
+          going.
         </Text>
       </Section>
       <Raw html="{{/equals}}" />
@@ -162,24 +160,24 @@ export default function ProviderWelcomeEmail() {
       {/* ── General practitioner ── */}
       <Raw html={'{{#equals profession "General Practitioner"}}'} />
       <Section style={valueCard}>
-        <Text style={valueTitle}>Access vitals that matter</Text>
+        <Text style={valueTitle}>See Shared Readings</Text>
         <Text style={valueDesc}>
-          Blood pressure, SpO2, HRV, and weight sync from your patients' devices
-          into one secure view.
+          Blood pressure, SpO2, HRV and weight from your clients' devices, in
+          one place.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Review health reports at a glance</Text>
+        <Text style={valueTitle}>Review Health Reports</Text>
         <Text style={valueDesc}>
-          Patient trends are summarized into clear reports, so prep for each visit
-          takes minutes.
+          Client trends are summarised into reports you can read before each
+          visit.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Monitor remotely between visits</Text>
+        <Text style={valueTitle}>Follow Along Between Visits</Text>
         <Text style={valueDesc}>
-          Continuous data helps you follow chronic conditions without waiting for
-          the next appointment.
+          Readings clients share arrive as they take them, so you see more than
+          one appointment's worth.
         </Text>
       </Section>
       <Raw html="{{/equals}}" />
@@ -187,21 +185,21 @@ export default function ProviderWelcomeEmail() {
       {/* ── Therapist / mental health ── */}
       <Raw html={'{{#equals profession "Therapist"}}'} />
       <Section style={valueCard}>
-        <Text style={valueTitle}>Follow mood between sessions</Text>
+        <Text style={valueTitle}>Follow Mood Between Sessions</Text>
         <Text style={valueDesc}>
           Daily mood check-ins and journaling trends give you context on how a
           client has really been since you last spoke.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>See the physical signs of stress</Text>
+        <Text style={valueTitle}>See Sleep Beside Mood</Text>
         <Text style={valueDesc}>
-          Sleep quality, HRV, and resting heart rate often shift before a client
-          puts it into words. Spot the pattern early.
+          Sleep, HRV and resting heart rate sit beside mood check-ins, so you
+          can see the whole week.
         </Text>
       </Section>
       <Section style={valueCard}>
-        <Text style={valueTitle}>Support care that continues at home</Text>
+        <Text style={valueTitle}>Support Care at Home</Text>
         <Text style={valueDesc}>
           Share check-in prompts and track engagement, so the work continues
           gently between appointments.
@@ -222,9 +220,9 @@ export default function ProviderWelcomeEmail() {
             <Text style={stepNumber}>1</Text>
           </Column>
           <Column>
-            <Text style={stepTitle}>Complete your profile</Text>
+            <Text style={stepTitle}>Complete Your Profile</Text>
             <Text style={stepDesc}>
-              Add your credentials, specializations, and a short bio so clients
+              Add your credentials, specialisms and a short bio so clients
               know who they are working with.
             </Text>
           </Column>
@@ -237,7 +235,7 @@ export default function ProviderWelcomeEmail() {
             <Text style={stepNumber}>2</Text>
           </Column>
           <Column>
-            <Text style={stepTitle}>Set your services and availability</Text>
+            <Text style={stepTitle}>Set Your Services and Availability</Text>
             <Text style={stepDesc}>
               List what you offer, set your rates, and open the times you are
               available for bookings.
@@ -252,10 +250,10 @@ export default function ProviderWelcomeEmail() {
             <Text style={stepNumber}>3</Text>
           </Column>
           <Column>
-            <Text style={stepTitle}>Start seeing clients</Text>
+            <Text style={stepTitle}>Start Seeing Clients</Text>
             <Text style={stepDesc}>
-              Accept bookings, review shared health data, and get paid securely,
-              all from your provider dashboard.
+              Accept bookings, review shared health data and get paid, all from
+              your expert dashboard.
             </Text>
           </Column>
         </Row>
@@ -268,21 +266,21 @@ export default function ProviderWelcomeEmail() {
 
       <Hr style={divider} />
 
-      {/* ── Provider app ── */}
+      {/* ── The app ── */}
       <Text style={sectionLabel}>TAKE IT WITH YOU</Text>
       <Section style={appCard}>
-        <Text style={appTitle}>Manage your practice from your phone</Text>
+        <Text style={appTitle}>Take SeeMyHealth with You</Text>
         <Text style={appDesc}>
-          Review bookings, check client data, and respond between sessions.
-          Download the SeeMyHealth Provider app for iOS and Android.
+          Review bookings, check client data and reply between sessions with the
+          SeeMyHealth app for iPhone and Android.
         </Text>
         <Section style={{ textAlign: "center" as const, marginTop: "16px" }}>
           <Row>
             <Column align="center" style={storeCol}>
-              <Button href={`${BASE_URL}/providers/app`} style={storeButton}>App Store</Button>
+              <Button href={APP_STORE_URL} style={storeButton}>App Store</Button>
             </Column>
             <Column align="center" style={storeCol}>
-              <Button href={`${BASE_URL}/providers/app`} style={storeButton}>Google Play</Button>
+              <Button href={GOOGLE_PLAY_URL} style={storeButton}>Google Play</Button>
             </Column>
           </Row>
         </Section>
@@ -293,42 +291,33 @@ export default function ProviderWelcomeEmail() {
       {/* ── Collaboration / affiliate (extended care) ── */}
       <Text style={sectionLabel}>EXTEND YOUR CARE</Text>
       <Section style={partnerCard}>
-        <Text style={partnerTitle}>Care that continues after the appointment</Text>
+        <Text style={partnerTitle}>Care That Continues After the Appointment</Text>
         <Text style={partnerDesc}>
-          The clients who see the best results are the ones still tracking at home.
-          When you recommend a SeeMyHealth device, you give them that continuity,
-          and richer data to bring back to you.
+          When you recommend a SeeMyHealth device, clients can keep tracking at
+          home between appointments, and share what they record with you.
         </Text>
-        <Text style={partnerDesc}>
-          Through our provider partner program, you also earn a commission on every
-          device a client buys through your link. You care for them, and we take
-          care of you.
-        </Text>
-        <Section style={{ textAlign: "center" as const, marginTop: "16px" }}>
-          <Button href={SHOPIFY_REFERRAL_URL} style={partnerButton}>Join the Partner Program</Button>
-        </Section>
       </Section>
 
       <Hr style={divider} />
 
       {/* ── Device advertising ── */}
-      <Text style={ecosystemHeading}>Devices worth recommending</Text>
+      <Text style={ecosystemHeading}>Devices Worth Recommending</Text>
       <Text style={ecosystemSubtext}>
-        The tools your clients can take home. Recommend them through your partner link and earn on every purchase.
+        The devices your clients can take home.
       </Text>
       <Section style={ecosystemStrip}>
         <Row>
           <Column style={deviceCol}>
             <Section style={deviceCard}>
-              <Img src={`${CDN}/ring-gold-hands-portrait/public`} width="160" alt="SeeMyHealth Ring" style={deviceImage} />
+              <Img src={`${CDN}/ring-gold-hands-portrait/public`} width="160" height="200" alt="Ring One in Aurora Gold, held in two hands" style={deviceImage} />
               <Text style={deviceBadgeOrange}>WEARABLE</Text>
-              <Text style={deviceName}>The Ring</Text>
-              <Button href={`${BASE_URL}/products/ring`} style={exploreBtnOrange}>Explore</Button>
+              <Text style={deviceName}>Ring One</Text>
+              <Button href={`${BASE_URL}/products/ring-one`} style={exploreBtnOrange}>Explore</Button>
             </Section>
           </Column>
           <Column style={deviceCol}>
             <Section style={deviceCard}>
-              <Img src={`${CDN}/scale-black-nutritionist/public`} width="160" alt="SeeMyHealth Scale" style={deviceImage} />
+              <Img src={`${CDN}/scale-black-nutritionist/public`} width="160" height="200" alt="The Scale on a wooden floor" style={deviceImage} />
               <Text style={deviceBadgeBlue}>BODY COMP</Text>
               <Text style={deviceName}>The Scale</Text>
               <Button href={`${BASE_URL}/products/scale`} style={exploreBtnBlue}>Explore</Button>
@@ -336,7 +325,7 @@ export default function ProviderWelcomeEmail() {
           </Column>
           <Column style={deviceCol}>
             <Section style={deviceCard}>
-              <Img src={`${CDN}/bp-black-poster/public`} width="160" alt="SeeMyHealth BP Monitor" style={deviceImage} />
+              <Img src={`${CDN}/bp-black-poster/public`} width="160" height="200" alt="The BP Monitor" style={deviceImage} />
               <Text style={deviceBadgeRed}>VITALS</Text>
               <Text style={deviceName}>BP Monitor</Text>
               <Button href={`${BASE_URL}/products/bp-monitor`} style={exploreBtnRed}>Explore</Button>
@@ -350,8 +339,8 @@ export default function ProviderWelcomeEmail() {
       {/* ── Support note ── */}
       <Section style={supportCard}>
         <Text style={supportText}>
-          Questions about getting started? Reach our provider team any time at{" "}
-          {"{{support_email}}"}. We are here to help you build your practice.
+          Questions about getting started? Reach our team any time at{" "}
+          {"{{support_email}}"}. We're here to help you grow.
         </Text>
       </Section>
 
@@ -368,7 +357,7 @@ const heroSection = {
   marginBottom: "8px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -619,7 +608,7 @@ const ecosystemSubtext = { fontSize: "14px", color: "#6b6b6b", lineHeight: "22px
 const ecosystemStrip = { marginBottom: "0" };
 const deviceCol = { width: "33.33%", verticalAlign: "top" as const, padding: "0 4px" };
 const deviceCard = { backgroundColor: "#141414", borderRadius: "12px", padding: "0 0 16px 0", textAlign: "center" as const, border: "1px solid #1a1a1a", overflow: "hidden" as const };
-const deviceImage = { width: "100%", display: "block" as const, borderRadius: "12px 12px 0 0" };
+const deviceImage = { backgroundColor: "#141414", height: "auto", width: "100%", display: "block" as const, borderRadius: "12px 12px 0 0" };
 const deviceBadgeBase = { fontSize: "9px", fontWeight: "700" as const, letterSpacing: "1.5px", textTransform: "uppercase" as const, margin: "12px 0 4px 0", lineHeight: "1" };
 const deviceBadgeOrange = { ...deviceBadgeBase, color: "#F97316" };
 const deviceBadgeBlue = { ...deviceBadgeBase, color: "#3B82F6" };

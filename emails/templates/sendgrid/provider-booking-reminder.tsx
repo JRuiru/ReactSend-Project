@@ -15,9 +15,9 @@ import {
 /** PROVIDER_BOOKING_REMINDER: a client's booking is coming up soon. */
 export default function ProviderBookingReminderEmail() {
   return (
-    <TransactionalLayout preview={`Coming up: ${field("client_name")} in ${field("time_until")}`} title="For Providers">
+    <TransactionalLayout preview={`Coming up: ${field("client_name")} in ${field("time_until")}`} title="For Experts">
       <Eyebrow>Coming up</Eyebrow>
-      <Heading>{field("client_name")} is in {field("time_until")}.</Heading>
+      <Heading>{field("client_name")} Is in {field("time_until")}</Heading>
       <Body>A quick heads-up so nothing sneaks up on you. Here's who and what.</Body>
 
       <DetailCard

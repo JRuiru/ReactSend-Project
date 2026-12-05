@@ -1,4 +1,5 @@
 import * as React from "react";
+import { CompleteYourSet } from "../../components/CompleteYourSet";
 import {
   Body,
   Cta,
@@ -16,7 +17,7 @@ export default function DeviceWelcomeRingEmail() {
   return (
     <TransactionalLayout preview="Your ring is in. Here's how to get the most from your first week.">
       <Eyebrow>Ring One</Eyebrow>
-      <Heading>Your ring is in.</Heading>
+      <Heading>Your Ring Is In</Heading>
       <Body>
         Nice one. Your ring is paired and already talking to the app. A few small habits make the
         first week's numbers the best they can be.
@@ -36,6 +37,8 @@ export default function DeviceWelcomeRingEmail() {
       <Small>The more days it sees, the sharper your insights get.</Small>
 
       <SignOff />
+
+      <CompleteYourSet source="sendgrid" exclude={["ring"]} />
     </TransactionalLayout>
   );
 }

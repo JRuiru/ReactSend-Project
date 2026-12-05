@@ -9,14 +9,14 @@ export default function AccountDataDeletedEmail() {
   return (
     <TransactionalLayout preview="Your SeeMyHealth account and everything in it has been deleted.">
       <Eyebrow>Account deleted</Eyebrow>
-      <Heading>Your data has been deleted</Heading>
+      <Heading>Your Data Has Been Deleted</Heading>
       <Body>
         As you asked, we've permanently deleted your SeeMyHealth account and everything in it: your
         profile, health data, journal and history. This can't be undone, and there's nothing more you
         need to do.
       </Body>
       <Body>
-        A few things we're required to keep, such as records of payments you made to a practice, are
+        A few things we're required to keep, such as records of payments you made to a centre, are
         held without your name or contact details.
       </Body>
       <Body>

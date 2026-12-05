@@ -15,9 +15,11 @@ import {
 /** PROVIDER_BOOKING_CONFIRMED: the client has paid and the booking is confirmed. */
 export default function ProviderBookingConfirmedEmail() {
   return (
-    <TransactionalLayout preview={`${field("client_name")} has paid. Booking confirmed.`} title="For Providers">
+    <TransactionalLayout preview={`${field("client_name")} has paid. Booking confirmed.`} title="For Experts">
       <Eyebrow>Booking confirmed</Eyebrow>
-      <Heading>Paid and confirmed: {field("client_name")}.</Heading>
+      <Heading>
+        Paid and Confirmed{"{{#if client_name}}"}: {field("client_name")}{"{{/if}}"}
+      </Heading>
       <Body>
         Payment is in, so this booking is confirmed. Nothing for you to chase, just see you there.
       </Body>

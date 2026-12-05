@@ -17,7 +17,7 @@ export default function PaymentSuccessfulEmail() {
   return (
     <TransactionalLayout preview="Paid and sorted. Here's your receipt.">
       <Eyebrow>Payment receipt</Eyebrow>
-      <Heading>Paid and sorted.</Heading>
+      <Heading>Paid and Sorted</Heading>
       <Body>
         Your payment went through. Here's your receipt, for your records (or that folder you swear
         you'll organise one day).
@@ -26,7 +26,7 @@ export default function PaymentSuccessfulEmail() {
       <DetailCard
         rows={[
           ["Amount", `${field("amount")} ${field("currency")}`],
-          ["Provider", field("provider_name")],
+          ["Expert", field("expert_name")],
           ["Service", field("service_name")],
           ["Payment ID", field("payment_id")],
           ["Booking ID", field("booking_id")],

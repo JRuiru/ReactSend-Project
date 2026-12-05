@@ -1,4 +1,5 @@
 import * as React from "react";
+import { CompleteYourSet } from "../../components/CompleteYourSet";
 import {
   BigValue,
   Body,
@@ -17,7 +18,7 @@ export default function StoreDiscountIssuedEmail() {
   return (
     <TransactionalLayout preview="Psst. A little something for the store.">
       <Eyebrow>Store discount</Eyebrow>
-      <Heading>Psst. This one's for you.</Heading>
+      <Heading>Psst. This One's for You.</Heading>
       <Body>
         A little thank you for being here. Use the code below at checkout in the SeeMyHealth store.
         We're not pushy. Okay, maybe a little.
@@ -36,6 +37,8 @@ export default function StoreDiscountIssuedEmail() {
 
       <Small>One code, one checkout. It's yours, so maybe don't post it in the group chat.</Small>
       <SignOff />
+
+      <CompleteYourSet source="sendgrid" heading="Where to Spend It" line="A few ideas, if you're browsing. Each one adds its own part of the picture in the app." />
     </TransactionalLayout>
   );
 }

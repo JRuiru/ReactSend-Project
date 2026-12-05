@@ -9,10 +9,11 @@
  *
  * Every merge field may arrive blank, so no sentence leans on one to make sense.
  */
-import { Hr, Section, Text, Row, Column } from "@react-email/components";
+import { Hr, Img, Section, Text, Row, Column } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "./EmailLayout";
 import { PrimaryButton } from "./PrimaryButton";
+import { SUPPORT_EMAIL } from "./links";
 
 /** A merge field, written as SendGrid's handlebars. */
 export const field = (name: string) => `{{${name}}}`;
@@ -20,13 +21,25 @@ export const field = (name: string) => `{{${name}}}`;
 export const TransactionalLayout = ({
   preview,
   title,
+  sendsFooterFields = true,
   children,
 }: {
   preview: string;
   title?: string;
+  /**
+   * Whether the sender sends `year` and `support_email` (the notification emails do). The backend's
+   * feedback emails send neither, and their test fails a template that reads a field they don't
+   * send, so they print the support address as it is and leave the year out.
+   */
+  sendsFooterFields?: boolean;
   children: React.ReactNode;
 }) => (
-  <EmailLayout preview={preview} title={title} year={field("year")} supportEmail={field("support_email")}>
+  <EmailLayout
+    preview={preview}
+    title={title}
+    year={sendsFooterFields ? field("year") : ""}
+    supportEmail={sendsFooterFields ? field("support_email") : SUPPORT_EMAIL}
+  >
     {children}
   </EmailLayout>
 );
@@ -97,6 +110,33 @@ export const IfField = ({ name, children }: { name: string; children: React.Reac
 );
 
 export const Divider = () => <Hr style={divider} />;
+
+/** Preformatted text, such as an app log, in a team email. */
+export const Pre = ({ children }: { children: React.ReactNode }) => (
+  <Section style={preCard}>
+    <Text style={preText}>{children}</Text>
+  </Section>
+);
+
+/**
+ * A full-width picture at the top of an email. `width`/`height` are the image's real pixel size, so
+ * the 560-wide render keeps its ratio; a dark ground shows while it loads and in dark mode.
+ */
+export const HeroImage = ({
+  src,
+  alt,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}) => (
+  <Section style={heroSection}>
+    <Img src={src} width="560" height={String(Math.round((560 * height) / width))} alt={alt} style={heroImage} />
+  </Section>
+);
 
 export const SignOff = ({ children = "The SeeMyHealth team" }: { children?: React.ReactNode }) => (
   <Text style={signOff}>{children}</Text>
@@ -181,5 +221,25 @@ const bigValue = {
 const ctaCenter = { textAlign: "center" as const, margin: "8px 0 24px 0" };
 
 const divider = { borderColor: "#1a1a1a", margin: "28px 0" };
+
+const preCard = { ...card, padding: "16px" };
+const preText = {
+  fontSize: "12px",
+  lineHeight: "18px",
+  color: "#d4d4d4",
+  margin: "0",
+  whiteSpace: "pre-wrap" as const,
+  wordBreak: "break-word" as const,
+  fontFamily: '"SF Mono", Menlo, Consolas, monospace',
+};
+
+const heroSection = { marginBottom: "28px" };
+const heroImage = {
+  width: "100%",
+  height: "auto",
+  display: "block" as const,
+  borderRadius: "12px",
+  backgroundColor: "#141414",
+};
 
 const signOff = { fontSize: "15px", color: "#a3a3a3", margin: "24px 0 0 0" };
