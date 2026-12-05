@@ -16,7 +16,11 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_WELCOME: a new account, the first email anybody gets from us. No name is sent. */
+/**
+ * CLIENT_WELCOME: the first email anybody gets from us, sent once they have typed their name on
+ * onboarding's first screen (accounts' PersonNamed). client_name is that first name; blank, the
+ * greeting is a plain "Welcome".
+ */
 export default function WelcomeEmail() {
   return (
     <TransactionalLayout preview="Hey. Your body's talking. Now you can listen.">
@@ -27,7 +31,9 @@ export default function WelcomeEmail() {
         alt="Someone smiling in the morning sun"
       />
 
-      <Eyebrow>Welcome to SeeMyHealth</Eyebrow>
+      <Eyebrow>
+        {"{{#if client_name}}"}Welcome, {field("client_name")}{"{{else}}"}Welcome to SeeMyHealth{"{{/if}}"}
+      </Eyebrow>
       <Heading>Hey. Your Body's Talking.</Heading>
       <Body>
         Sleep, steps, meals and water keep dropping hints. SeeMyHealth puts them side by side so

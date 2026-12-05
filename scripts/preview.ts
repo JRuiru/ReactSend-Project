@@ -14,7 +14,9 @@ import * as path from "path";
 import { assertNoEscapedTags, unescapeTemplateTags } from "./klaviyo-tags";
 
 const MAP_PATH = path.resolve(__dirname, "../template-map.json");
-const DOC_PATH = path.resolve(__dirname, "../../cmh-golang/Docs/sendgrid-templates.md");
+// The backend checkout whose generated contract is read: ../../cmh-golang, or CMH_GOLANG_DIR (a
+// worktree carrying a contract change not yet merged).
+const DOC_PATH = path.resolve(process.env.CMH_GOLANG_DIR ?? path.resolve(__dirname, "../../cmh-golang"), "Docs/sendgrid-templates.md");
 const OUT = path.resolve(__dirname, "../dist-preview");
 
 /** The fields the backend sends per type, read from its generated contract. */
