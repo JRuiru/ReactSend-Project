@@ -4,8 +4,8 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
-  IfField,
   SignOff,
   Small,
   TransactionalLayout,
@@ -18,6 +18,7 @@ export default function ProviderTeamInviteEmail() {
     <TransactionalLayout preview={`You're invited to join ${field("practice_name")}`} title="For Experts">
       <Eyebrow>Team invitation</Eyebrow>
       <Heading>You're Invited to Join {field("practice_name")}</Heading>
+      <Greeting />
       <Body>
         {"{{#if invited_by}}"}{field("invited_by")} would like you{"{{else}}"}You're invited{"{{/if}}"} to join
         the team at {field("practice_name")} on SeeMyHealth{"{{#if role_name}}"}, as {field("role_name")}{"{{/if}}"}.

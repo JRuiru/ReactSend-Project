@@ -1,29 +1,37 @@
 import * as React from "react";
-import { Body, Eyebrow, Heading, SignOff, Small, TransactionalLayout } from "../../components/Transactional";
+import {
+  Body,
+  Eyebrow,
+  Greeting,
+  Heading,
+  SignOff,
+  Small,
+  TransactionalLayout,
+} from "../../components/Transactional";
 
 /**
- * CLIENT_ACCOUNT_DATA_DELETED: sent at the purge, when the account and everything in it is gone. No link and
- * no name, because the account no longer exists. Calm: this is a deletion, not a moment for jokes.
+ * CLIENT_ACCOUNT_DATA_DELETED: sent at the purge, when the account and everything in it is gone. No link, and the
+ * greeting has no name (the account no longer exists). Calm: this is a deletion, not a moment for jokes.
  */
 export default function AccountDataDeletedEmail() {
   return (
     <TransactionalLayout preview="Your SeeMyHealth account and everything in it has been deleted.">
       <Eyebrow>Account deleted</Eyebrow>
-      <Heading>Your Data Has Been Deleted</Heading>
+      <Heading>Your Account Is Deleted</Heading>
+      <Greeting />
       <Body>
         As you asked, we've permanently deleted your SeeMyHealth account and everything in it: your
-        profile, health data, journal and history. This can't be undone, and there's nothing more you
-        need to do.
+        profile, health data, journal and history. There's nothing more you need to do.
       </Body>
       <Body>
-        A few things we're required to keep, such as records of payments you made to a centre, are
-        held without your name or contact details.
+        A few records we're required to keep, such as payments you made to a centre, are held without
+        your name or contact details.
       </Body>
       <Body>
-        If you had a subscription through the App Store or Google Play, it's managed by them, so do
-        check it's cancelled there.
+        Had a subscription through the App Store or Google Play? They manage it, so do check it's
+        cancelled there too.
       </Body>
-      <Small>If you'd ever like to come back, you're always welcome to make a new account.</Small>
+      <Small>You're always welcome back. A new account takes a minute whenever you'd like one.</Small>
       <SignOff />
     </TransactionalLayout>
   );

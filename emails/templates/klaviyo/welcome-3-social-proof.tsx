@@ -2,7 +2,7 @@ import { Text, Section, Img, Row, Column, Hr, Link } from "@react-email/componen
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { DEVICES, PAGES, image, tagged } from "../../components/links";
 
 const SOURCE = "welcome-3";
@@ -48,7 +48,7 @@ export default function WelcomeSocialProof() {
         <Text style={eyebrow}>A Day With SeeMyHealth</Text>
         <Text style={heading}>What Each Device Does</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, here's how the devices fit into an ordinary day, from the moment you wake
+          {hiFirstName()} here's how the devices fit into an ordinary day, from the moment you wake
           up to the moment you switch off.
         </Text>
       </Section>

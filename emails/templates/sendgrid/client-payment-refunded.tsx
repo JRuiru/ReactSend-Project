@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,10 @@ export default function PaymentRefundedEmail() {
     <TransactionalLayout preview="Your refund is on its way.">
       <Eyebrow>Refund processed</Eyebrow>
       <Heading>Your Refund Is on Its Way</Heading>
+      <Greeting />
       <Body>
-        We've sent your money back. Banks can take a few working days to show it, so don't worry
-        if it isn't there straight away.
+        We've sent your money back. Banks can take a few working days to show it, so don't worry if
+        it isn't there straight away.
       </Body>
 
       <DetailCard

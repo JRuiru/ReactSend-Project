@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,10 @@ export default function FormRequestedEmail() {
     <TransactionalLayout preview="Your expert has a form for you to fill in.">
       <Eyebrow>A form for you</Eyebrow>
       <Heading>A Form to Fill In</Heading>
+      <Greeting />
       <Body>
-        You've been asked to fill in a form<IfField name="expert_name"> by {field("expert_name")}</IfField>.
-        Your answers go straight to your expert, so they're ready for your next session.
+        {"{{#if expert_name}}"}{field("expert_name")} has{"{{else}}"}Your expert has{"{{/if}}"} asked you
+        to fill in a form, so they're ready for your next session. It only takes a few minutes.
       </Body>
 
       <DetailCard

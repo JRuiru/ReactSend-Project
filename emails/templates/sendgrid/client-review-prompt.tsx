@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,10 @@ export default function ReviewPromptEmail() {
     <TransactionalLayout preview="How was your session? A quick review helps others choose.">
       <Eyebrow>How did it go?</Eyebrow>
       <Heading>How Was Your Session?</Heading>
+      <Greeting />
       <Body>
         We hope your session<IfField name="expert_name"> with {field("expert_name")}</IfField> went well. A
-        quick review helps other people choose the right expert, and it only takes a minute.
+        quick review helps others choose the right expert, and it only takes a minute.
       </Body>
 
       <DetailCard

@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,10 +19,8 @@ export default function AppointmentRescheduledEmail() {
     <TransactionalLayout preview="Your booking has moved. Here's the new time.">
       <Eyebrow>Booking moved</Eyebrow>
       <Heading>New Time, Same Session</Heading>
-      <Body>
-        Your booking has moved. Pop the new time in your calendar (and maybe set an alarm, we
-        won't judge).
-      </Body>
+      <Greeting />
+      <Body>Your booking has moved to a new time. Pop it in your calendar so it doesn't slip by.</Body>
 
       <DetailCard
         rows={[
@@ -35,7 +34,7 @@ export default function AppointmentRescheduledEmail() {
 
       <Cta href={field("action_url")}>View Booking</Cta>
 
-      <Small>Doesn't work for you? You can change or cancel it from the app.</Small>
+      <Small>Doesn't suit you? You can change or cancel it from the app.</Small>
 
       <SignOff />
     </TransactionalLayout>

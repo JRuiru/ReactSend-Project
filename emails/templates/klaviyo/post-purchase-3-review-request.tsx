@@ -9,7 +9,7 @@ import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { CompleteYourSet } from "../../components/CompleteYourSet";
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { PAGES, image, tagged } from "../../components/links";
 
 const IMAGES = {
@@ -29,7 +29,7 @@ export default function PostPurchaseReviewRequest() {
       <Text style={heroTagline}>Your feedback</Text>
       <Text style={heading}>How&rsquo;s It Going?</Text>
       <Text style={paragraph}>
-        Hi {firstName()}, you&rsquo;ve had your devices for a couple of weeks now. We&rsquo;d love to hear how
+        {hiFirstName()} you&rsquo;ve had your devices for a couple of weeks now. We&rsquo;d love to hear how
         you&rsquo;re getting on, and your review helps other people choose.
       </Text>
 

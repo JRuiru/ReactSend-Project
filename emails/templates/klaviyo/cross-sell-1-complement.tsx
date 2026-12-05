@@ -8,7 +8,7 @@ import {
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { DEVICES, PAGES, image, tagged } from "../../components/links";
 
 const IMAGES = {
@@ -46,7 +46,7 @@ export default function CrossSellComplement() {
         <Text style={heroTagline}>Better together</Text>
         <Text style={heading}>Complete the Picture</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, your device is looking after one part of your day. Add
+          {hiFirstName()} your device is looking after one part of your day. Add
           another and the app puts them side by side, so you can see how your sleep,
           your body and your water line up.
         </Text>

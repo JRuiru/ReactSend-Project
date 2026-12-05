@@ -2,7 +2,7 @@ import { Text, Section, Img, Row, Column, Hr, Button, Link } from "@react-email/
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import {
   APP_STORE_URL,
   DEVICES,
@@ -49,7 +49,7 @@ export default function WelcomeBrandIntro() {
         <Text style={eyebrow}>Welcome to SeeMyHealth</Text>
         <Text style={heading}>Glad You're Here</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, thanks for joining us. We make devices that each look after one part of
+          {hiFirstName()} thanks for joining us. We make devices that each look after one part of
           your day, and an app that puts them side by side. Here's a quick look.
         </Text>
       </Section>

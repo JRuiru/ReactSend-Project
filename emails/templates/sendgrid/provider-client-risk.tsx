@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,6 +18,7 @@ export default function ProviderClientRiskEmail() {
     <TransactionalLayout preview={`${field("client_name")}'s check-in needs you now`} title="For Experts">
       <Eyebrow>Urgent</Eyebrow>
       <Heading>Please Reach Out Now</Heading>
+      <Greeting />
       <Body>
         {field("client_name")}'s check-in answers suggest they may be at risk. They were shown where to
         find urgent help.

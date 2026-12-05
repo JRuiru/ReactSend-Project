@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,11 +19,12 @@ export default function GroupInvitedEmail() {
     <TransactionalLayout preview="You're invited to a group session, and your place is paid for.">
       <Eyebrow>You're invited</Eyebrow>
       <Heading>You're Invited to a Group Session</Heading>
+      <Greeting />
       <Body>
-        {"{{#if booker_name}}"}{field("booker_name")} has{"{{else}}"}Someone has{"{{/if}}"} invited you to
-        join them<IfField name="service_name"> for {field("service_name")}</IfField>
-        <IfField name="expert_name"> with {field("expert_name")}</IfField>. Your place is paid for, so all
-        that's left is to say yes.
+        {"{{#if booker_name}}"}{field("booker_name")} would{"{{else}}"}Someone would{"{{/if}}"} like you
+        to join them<IfField name="service_name"> for {field("service_name")}</IfField>
+        <IfField name="expert_name"> with {field("expert_name")}</IfField>, and your place is already
+        paid for. All that's left is to say yes.
       </Body>
 
       <DetailCard
@@ -37,7 +39,7 @@ export default function GroupInvitedEmail() {
         <Cta href={field("action_url")}>See the Invitation</Cta>
       </IfField>
 
-      <Small>Can't make it? You can say no from the invitation, so they can ask someone else.</Small>
+      <Small>Can't make it? Say no from the invitation, so they can ask someone else.</Small>
       <SignOff />
     </TransactionalLayout>
   );

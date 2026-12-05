@@ -11,7 +11,7 @@ import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { SecondaryButton } from "../../components/SecondaryButton";
 import { CompleteYourSet } from "../../components/CompleteYourSet";
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { APP_STORE_URL, GOOGLE_PLAY_URL, PAGES, image, tagged } from "../../components/links";
 
 const IMAGES = {
@@ -34,7 +34,7 @@ export default function PostPurchaseThankYou() {
       <Text style={heroTagline}>Order confirmed</Text>
       <Text style={heading}>Thanks for Your Order</Text>
       <Text style={paragraph}>
-        Hi {firstName()}, we&rsquo;ve got your order and we&rsquo;re getting it ready.
+        {hiFirstName()} we&rsquo;ve got your order and we&rsquo;re getting it ready.
         Here&rsquo;s what happens while you wait.
       </Text>
 

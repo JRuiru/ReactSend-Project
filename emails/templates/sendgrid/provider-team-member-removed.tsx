@@ -2,12 +2,10 @@ import * as React from "react";
 import {
   Body,
   Cta,
-  DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
-  IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
@@ -18,6 +16,7 @@ export default function ProviderMemberRemovedEmail() {
     <TransactionalLayout preview={`Your access to ${field("practice_name")} has ended`} title="For Experts">
       <Eyebrow>Team update</Eyebrow>
       <Heading>You're No Longer Part of {field("practice_name")}</Heading>
+      <Greeting />
       <Body>
         Your access to {field("practice_name")} on SeeMyHealth has ended, so its
         bookings, clients and messages are no longer available to you.

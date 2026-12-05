@@ -4,10 +4,9 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
-  IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
@@ -18,6 +17,7 @@ export default function ProviderPaymentReceivedEmail() {
     <TransactionalLayout preview={`Payment received from ${field("client_name")}`} title="For Experts">
       <Eyebrow>Payment received</Eyebrow>
       <Heading>Ka-ching. {field("client_name")} Has Paid.</Heading>
+      <Greeting />
       <Body>A payment has come through for one of your bookings. Here's the receipt.</Body>
 
       <DetailCard

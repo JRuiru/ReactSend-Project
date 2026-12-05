@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,10 +19,8 @@ export default function PaymentSuccessfulEmail() {
     <TransactionalLayout preview="Paid and sorted. Here's your receipt.">
       <Eyebrow>Payment receipt</Eyebrow>
       <Heading>Paid and Sorted</Heading>
-      <Body>
-        Your payment went through. Here's your receipt, for your records (or that folder you swear
-        you'll organise one day).
-      </Body>
+      <Greeting />
+      <Body>Your payment went through and your booking is all set. Here's your receipt to keep.</Body>
 
       <DetailCard
         rows={[

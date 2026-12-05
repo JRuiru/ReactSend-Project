@@ -3,6 +3,7 @@ import {
   Body,
   Cta,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -16,6 +17,7 @@ export default function ProviderDisputeUpdatedEmail() {
     <TransactionalLayout preview="There's news on a dispute" title="For Experts">
       <Eyebrow>Dispute</Eyebrow>
       <Heading>Dispute Update</Heading>
+      <Greeting />
       <IfField name="headline">
         <Body>{field("headline")}.</Body>
       </IfField>

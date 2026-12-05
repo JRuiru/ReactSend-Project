@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,10 @@ export default function PackageExpiringEmail() {
     <TransactionalLayout preview="You still have sessions left on your package. Book them before it expires.">
       <Eyebrow>Package expiring</Eyebrow>
       <Heading>Your Sessions Expire Soon</Heading>
+      <Greeting />
       <Body>
         You still have sessions left on your package<IfField name="expert_name"> with{" "}
-        {field("expert_name")}</IfField>, and it would be a shame to let them go.
+        {field("expert_name")}</IfField>. Book them in so none go to waste.
       </Body>
 
       <DetailCard
@@ -32,15 +34,12 @@ export default function PackageExpiringEmail() {
         ]}
       />
 
-      <IfField name="expires_on">
-        <Body>Book them before {field("expires_on")} so none go to waste.</Body>
-      </IfField>
 
       <IfField name="action_url">
         <Cta href={field("action_url")}>Book a Session</Cta>
       </IfField>
 
-      <Small>Need a little longer? You can ask your expert for more time from the package in the app.</Small>
+      <Small>Need a little longer? Ask your expert for more time from the package in the app.</Small>
       <SignOff />
     </TransactionalLayout>
   );

@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,7 +18,8 @@ export default function PackageRefundedEmail() {
   return (
     <TransactionalLayout preview="Your unused credits have been refunded.">
       <Eyebrow>Credits refunded</Eyebrow>
-      <Heading>Your Unused Credits Are Coming Home</Heading>
+      <Heading>Your Refund Is on Its Way</Heading>
+      <Greeting />
       <Body>
         We've refunded the credits you didn't use. Banks can take a few working days to show it, so
         don't worry if it isn't there straight away.
@@ -35,7 +37,7 @@ export default function PackageRefundedEmail() {
         <Body>Reason: {field("refund_reason")}</Body>
       </IfField>
 
-      <Cta href={field("action_url")}>Open the App</Cta>
+      <Cta href={field("action_url")}>See the Details</Cta>
 
       <SignOff />
     </TransactionalLayout>

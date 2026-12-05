@@ -2,8 +2,8 @@ import * as React from "react";
 import {
   Body,
   Cta,
-  DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,12 +17,12 @@ export default function ServiceBackEmail() {
   return (
     <TransactionalLayout preview="A service you asked about is back.">
       <Eyebrow>It's back</Eyebrow>
-      <Heading>A Service You Wanted Is Back</Heading>
+      <Heading>It's Back</Heading>
+      <Greeting />
       <Body>
-        Good news.{" "}
-        {"{{#if service_name}}"}{field("service_name")} is{"{{else}}"}A service you asked about is{"{{/if}}"}{" "}
-        offered again<IfField name="centre_name"> at {field("centre_name")}</IfField>. You asked us to tell
-        you, so here we are.
+        Good news: {"{{#if service_name}}"}{field("service_name")} is{"{{else}}"}a service you asked
+        about is{"{{/if}}"} offered again<IfField name="centre_name"> at {field("centre_name")}</IfField>.
+        Book while there's room.
       </Body>
 
       <IfField name="action_url">

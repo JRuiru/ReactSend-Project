@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,11 @@ export default function AppointmentRescheduleProposedEmail() {
     <TransactionalLayout preview="Your expert suggested a new time. Your call.">
       <Eyebrow>New time suggested</Eyebrow>
       <Heading>How Does This Time Look?</Heading>
+      <Greeting />
       <Body>
-        {field("expert_name")} has suggested moving your booking. Nothing changes until you say so, so have
-        a look and accept or decline in the app.
+        {"{{#if expert_name}}"}{field("expert_name")} has{"{{else}}"}Your expert has{"{{/if}}"} suggested a
+        new time for your booking. Nothing changes until you say so, so have a look and accept or
+        decline in the app.
       </Body>
 
       <DetailCard

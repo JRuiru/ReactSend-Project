@@ -10,7 +10,7 @@ import {
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { CompleteYourSet } from "../../components/CompleteYourSet";
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { PAGES, image } from "../../components/links";
 
 const IMAGES = {
@@ -37,7 +37,7 @@ export default function ReviewRequestAsk() {
           We'd Love Your Review
         </Text>
         <Text style={paragraph}>
-          Hi {firstName()}, by now you've had time to settle in. We'd love your honest thoughts,
+          {hiFirstName()} by now you've had time to settle in. We'd love your honest thoughts,
           good, bad or somewhere in between.
         </Text>
       </Section>

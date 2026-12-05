@@ -4,10 +4,10 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
@@ -18,9 +18,10 @@ export default function TeamItemSharedEmail() {
     <TransactionalLayout preview="Your expert shared something with you.">
       <Eyebrow>From My team</Eyebrow>
       <Heading>Something New From Your Expert</Heading>
+      <Greeting />
       <Body>
-        There's something new waiting for you in My team
-        <IfField name="expert_name">, from {field("expert_name")}</IfField>. Open it whenever suits you.
+        {"{{#if expert_name}}"}{field("expert_name")} has{"{{else}}"}Your expert has{"{{/if}}"} shared
+        something with you in My team. Open it whenever suits you.
       </Body>
 
       <IfField name="item_title">

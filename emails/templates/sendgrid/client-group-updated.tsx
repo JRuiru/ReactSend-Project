@@ -2,12 +2,11 @@ import * as React from "react";
 import {
   Body,
   Cta,
-  DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
@@ -18,6 +17,7 @@ export default function GroupUpdatedEmail() {
     <TransactionalLayout preview="One of your guests has answered.">
       <Eyebrow>Who's coming</Eyebrow>
       <Heading>A Guest Has Answered</Heading>
+      <Greeting />
 
       <IfField name="headline">
         <Body>{field("headline")}.</Body>

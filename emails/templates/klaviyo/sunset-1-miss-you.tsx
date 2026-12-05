@@ -12,7 +12,7 @@ import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
 
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { PAGES, image, tagged } from "../../components/links";
 
 export default function SunsetMissYou() {
@@ -41,7 +41,7 @@ export default function SunsetMissYou() {
           We Want to Respect Your Inbox
         </Text>
         <Text style={paragraph}>
-          Hi {firstName()}, you haven't opened our emails in a while, and we
+          {hiFirstName()} you haven't opened our emails in a while, and we
           only want to send what you'd like to read. Let us know if you'd like
           to stay connected.
         </Text>

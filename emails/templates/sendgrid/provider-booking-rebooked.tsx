@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,6 +18,7 @@ export default function ProviderBookingRebookedEmail() {
     <TransactionalLayout preview={`${field("client_name")} has rebooked`} title="For Experts">
       <Eyebrow>Rebooked</Eyebrow>
       <Heading>Back in Your Calendar</Heading>
+      <Greeting />
       <Body>
         {field("client_name")} has rebooked after their cancelled session. Here's the new one.
       </Body>

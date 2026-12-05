@@ -3,7 +3,7 @@ import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { GetTheApp } from "../../components/CompleteYourSet";
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { PAGES, image, tagged } from "../../components/links";
 
 const SOURCE = "welcome-2";
@@ -54,7 +54,7 @@ export default function WelcomeProductEducation() {
         <Text style={eyebrow}>How It Works</Text>
         <Text style={heading}>Four Simple Steps</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, each SeeMyHealth device looks after a different part of your day.
+          {hiFirstName()} each SeeMyHealth device looks after a different part of your day.
           Together they build one picture, all in one app. Here's how.
         </Text>
       </Section>

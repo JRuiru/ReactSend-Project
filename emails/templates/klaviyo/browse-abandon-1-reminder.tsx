@@ -3,7 +3,7 @@ import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
-import { firstName, money } from "../../components/klaviyo";
+import { hiFirstName, money } from "../../components/klaviyo";
 import { PAGES, image, tagged } from "../../components/links";
 
 const tag = (url: string) => tagged(url, "klaviyo", "browse-abandon-1");
@@ -30,7 +30,7 @@ export default function BrowseAbandonReminder() {
       <Section style={greetingSection}>
         <Text style={heading}>Take Another Look</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, you were having a look at one of our devices. Here it is again, whenever you&rsquo;re ready.
+          {hiFirstName()} you were having a look at one of our devices. Here it is again, whenever you&rsquo;re ready.
         </Text>
       </Section>
 

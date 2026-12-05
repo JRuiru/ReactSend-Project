@@ -4,6 +4,7 @@ import {
   Body,
   Cta,
   Eyebrow,
+  Greeting,
   Heading,
   HeroImage,
   SignOff,
@@ -15,7 +16,7 @@ import {
 /** CLIENT_FAMILY_REQUEST: someone asks this person to join their family circle. */
 export default function FamilyInviteEmail() {
   return (
-    <TransactionalLayout preview="Somebody wants you in their family circle.">
+    <TransactionalLayout preview="Somebody would like you in their family circle.">
       <HeroImage
         src={image("app-family-sharing")}
         width={1024}
@@ -24,19 +25,19 @@ export default function FamilyInviteEmail() {
       />
 
       <Eyebrow>Family request</Eyebrow>
-      <Heading>
-        {"{{#if inviter_name}}"}{field("inviter_name")} Wants{"{{else}}"}Someone Wants{"{{/if}}"} You in
-        Their Family Circle
-      </Heading>
+      <Heading>A Family Request for You</Heading>
+      <Greeting />
       <Body>
-        Family on SeeMyHealth means keeping an eye on each other, nicely. Spot the untouched water
-        bottle, cheer the good nights, and finally win the "I'm fine, honestly" argument.
+        {"{{#if inviter_name}}"}{field("inviter_name")} would{"{{else}}"}Someone would{"{{/if}}"} like
+        you in their family circle, so you can look out for each other. Have a look and decide what
+        you're happy to share.
       </Body>
-      <Body>Everyone decides what they share, and you can change your mind whenever you like.</Body>
 
       <Cta href={field("action_url")}>See the Request</Cta>
 
-      <Small>Not sure who this is? Just leave it. Nothing is shared unless you say yes.</Small>
+      <Small>
+        Nothing is shared unless you say yes, and you can change what you share any time in Family.
+      </Small>
       <SignOff />
     </TransactionalLayout>
   );

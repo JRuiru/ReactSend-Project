@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,6 +18,7 @@ export default function ProviderFormCompletedEmail() {
     <TransactionalLayout preview={`${field("client_name")} sent their answers`} title="For Experts">
       <Eyebrow>Answers in</Eyebrow>
       <Heading>New Answers In</Heading>
+      <Greeting />
       <Body>{field("client_name")} has sent their answers. They're ready for you to read in the app.</Body>
 
       <DetailCard

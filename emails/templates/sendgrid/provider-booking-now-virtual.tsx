@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,6 +18,7 @@ export default function ProviderBookingNowVirtualEmail() {
     <TransactionalLayout preview={`${field("client_name")} made their session a video call`} title="For Experts">
       <Eyebrow>Now a video call</Eyebrow>
       <Heading>Now a Video Call</Heading>
+      <Greeting />
       <Body>
         {field("client_name")} has switched their in-person session to a video call. You'll join it from
         the app when it's time.

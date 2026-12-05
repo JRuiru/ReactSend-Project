@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,6 +18,7 @@ export default function ProviderBookingHandedOverEmail() {
     <TransactionalLayout preview={`${field("client_name")} moved their session to ${field("colleague_name")}`} title="For Experts">
       <Eyebrow>Session moved</Eyebrow>
       <Heading>Handed to a Colleague</Heading>
+      <Greeting />
       <Body>
         {field("client_name")} moved their session to {field("colleague_name")} at your centre, at the same
         time. It's off your schedule now.

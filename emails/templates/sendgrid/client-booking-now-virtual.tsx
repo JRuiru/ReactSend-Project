@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,10 @@ export default function BookingNowVirtualEmail() {
     <TransactionalLayout preview="Your session is now a video call. Join from the app.">
       <Eyebrow>Now a Video visit</Eyebrow>
       <Heading>Your Session Is Now a Video Call</Heading>
+      <Greeting />
       <Body>
         All changed. Your session<IfField name="expert_name"> with {field("expert_name")}</IfField> is now
-        a Video visit, so you can join from wherever you are.
+        a video call, so you can join from wherever you are.
       </Body>
 
       <DetailCard
@@ -39,7 +41,7 @@ export default function BookingNowVirtualEmail() {
         <Cta href={field("action_url")}>View Appointment</Cta>
       </IfField>
 
-      <Small>A quiet spot and a good connection help. Pyjamas are allowed. We won't tell.</Small>
+      <Small>A quiet spot and a good connection make all the difference.</Small>
       <SignOff />
     </TransactionalLayout>
   );

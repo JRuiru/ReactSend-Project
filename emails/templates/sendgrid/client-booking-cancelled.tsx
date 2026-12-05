@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,8 @@ export default function BookingCancelledEmail() {
     <TransactionalLayout preview="Your booking is cancelled. Here are the details.">
       <Eyebrow>Booking cancelled</Eyebrow>
       <Heading>Your Booking Is Cancelled</Heading>
-      <Body>
-        This one's off the calendar. Here's what was cancelled, so nothing catches you by surprise.
-      </Body>
+      <Greeting />
+      <Body>Your session is off the calendar. Here's what was cancelled.</Body>
 
       <DetailCard
         rows={[
@@ -36,8 +36,8 @@ export default function BookingCancelledEmail() {
       </IfField>
 
       <Body>
-        Still want that session? Book another time whenever suits you. If you'd paid, any refund
-        follows on its own.
+        Still want to go? Book another time whenever suits you. If you'd paid, any refund follows on
+        its own.
       </Body>
 
       <Cta href={field("action_url")}>Book Again</Cta>

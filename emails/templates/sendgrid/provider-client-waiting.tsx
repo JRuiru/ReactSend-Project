@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,6 +18,7 @@ export default function ProviderClientWaitingEmail() {
     <TransactionalLayout preview={`${field("client_name")} is waiting for you`} title="For Experts">
       <Eyebrow>Waiting for you</Eyebrow>
       <Heading>Your Client Is Waiting</Heading>
+      <Greeting />
       <Body>
         {field("client_name")} is waiting for your video session, which has already started. Join the call
         and admit them.

@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,10 @@ export default function AppointmentSoonEmail() {
     <TransactionalLayout preview="Your session starts in about an hour.">
       <Eyebrow>Starting soon</Eyebrow>
       <Heading>Your Session Starts Soon</Heading>
+      <Greeting />
       <Body>
         Your session<IfField name="expert_name"> with {field("expert_name")}</IfField> starts in about an
-        hour, so now's a good time to get ready (or set off, if you're going in).
+        hour. Now's a good time to get ready, or to set off if you're going in.
       </Body>
 
       <DetailCard
@@ -36,7 +38,7 @@ export default function AppointmentSoonEmail() {
         <Cta href={field("action_url")}>View Appointment</Cta>
       </IfField>
 
-      <Small>Plans changed? You'll find your options on the appointment in the app.</Small>
+      <Small>Plans changed? Your options are on the appointment in the app.</Small>
       <SignOff />
     </TransactionalLayout>
   );

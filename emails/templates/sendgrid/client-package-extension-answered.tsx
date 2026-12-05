@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,7 +19,8 @@ export default function PackageExtensionAnsweredEmail() {
     <TransactionalLayout preview="Your expert has answered your request for more time.">
       <Eyebrow>Your package</Eyebrow>
       <Heading>Your Expert Has Answered</Heading>
-      <Body>You asked for more time on your package, and here's the answer.</Body>
+      <Greeting />
+      <Body>You asked for more time on your package, and your expert has answered.</Body>
 
       <IfField name="headline">
         <Body>{field("headline")}.</Body>

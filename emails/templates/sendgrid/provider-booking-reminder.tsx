@@ -4,10 +4,9 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
-  IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
@@ -18,6 +17,7 @@ export default function ProviderBookingReminderEmail() {
     <TransactionalLayout preview={`Coming up: ${field("client_name")} in ${field("time_until")}`} title="For Experts">
       <Eyebrow>Coming up</Eyebrow>
       <Heading>{field("client_name")} Is in {field("time_until")}</Heading>
+      <Greeting />
       <Body>A quick heads-up so nothing sneaks up on you. Here's who and what.</Body>
 
       <DetailCard

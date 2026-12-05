@@ -2,7 +2,7 @@ import { Section, Text, Img, Row, Column, Hr, Link } from "@react-email/componen
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { GetTheApp } from "../../components/CompleteYourSet";
-import { firstName, coupon, COUPONS, money } from "../../components/klaviyo";
+import { hiFirstName, coupon, COUPONS, money } from "../../components/klaviyo";
 import { PAGES, image, tagged } from "../../components/links";
 import * as React from "react";
 
@@ -26,7 +26,7 @@ export default function AbandonedCartLastChance() {
 
       <Text style={styles.heading}>Your Cart Is Still Here</Text>
       <Text style={styles.subtext}>
-        Hi {firstName()}, this is our last reminder about your cart. After this we&rsquo;ll leave you to it.
+        {hiFirstName()} this is our last reminder about your cart. After this we&rsquo;ll leave you to it.
       </Text>
 
       <Section style={{ height: "16px" }} />

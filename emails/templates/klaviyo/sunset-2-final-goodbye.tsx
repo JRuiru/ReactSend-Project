@@ -12,7 +12,7 @@ import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
 
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { PAGES, tagged } from "../../components/links";
 
 export default function SunsetFinalGoodbye() {
@@ -30,7 +30,7 @@ export default function SunsetFinalGoodbye() {
       <Section style={greetingSection}>
         <Text style={heading}>This Is Our Last Email</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, we asked a few days ago whether you'd like to stay
+          {hiFirstName()} we asked a few days ago whether you'd like to stay
           subscribed. We haven't heard back, so we'll take you off our list.
         </Text>
       </Section>

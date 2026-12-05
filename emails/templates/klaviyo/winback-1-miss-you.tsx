@@ -12,7 +12,7 @@ import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
 
-import { firstName } from "../../components/klaviyo";
+import { hiFirstName } from "../../components/klaviyo";
 import { PAGES, SITE, image, tagged } from "../../components/links";
 
 const IMAGES = {
@@ -41,7 +41,7 @@ export default function WinbackMissYou() {
           It's Been a While
         </Text>
         <Text style={paragraph}>
-          Hi {firstName()}, a lot has happened since you last checked in: new
+          {hiFirstName()} a lot has happened since you last checked in: new
           devices, new things in the app and people to take on a challenge
           with. Here's the short version.
         </Text>

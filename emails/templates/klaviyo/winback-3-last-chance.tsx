@@ -11,7 +11,7 @@ import {
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { COUPONS, coupon, firstName } from "../../components/klaviyo";
+import { COUPONS, coupon, hiFirstName } from "../../components/klaviyo";
 import { DEVICES, PAGES, image, tagged } from "../../components/links";
 
 const IMAGES = {
@@ -39,7 +39,7 @@ export default function WinbackLastChance() {
           We'd Love to Have You Back
         </Text>
         <Text style={paragraph}>
-          Hi {firstName()}, it's been a while since you visited SeeMyHealth. As
+          {hiFirstName()} it's been a while since you visited SeeMyHealth. As
           a thank you for being part of it, here's an offer just for you.
         </Text>
       </Section>

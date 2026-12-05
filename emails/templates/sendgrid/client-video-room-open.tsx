@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,10 @@ export default function VideoRoomOpenEmail() {
     <TransactionalLayout preview="Your video room is open. Join when you're ready.">
       <Eyebrow>Room open</Eyebrow>
       <Heading>Your Video Room Is Open</Heading>
+      <Greeting />
       <Body>
         The room for your session<IfField name="expert_name"> with {field("expert_name")}</IfField> is
-        open, so join whenever you're ready.
+        open. Join whenever you're ready.
       </Body>
 
       <DetailCard
@@ -36,7 +38,7 @@ export default function VideoRoomOpenEmail() {
         <Cta href={field("action_url")}>Join Session</Cta>
       </IfField>
 
-      <Small>A quiet spot and a good connection help. Pyjamas are allowed. We won't tell.</Small>
+      <Small>A quiet spot and a good connection make all the difference.</Small>
       <SignOff />
     </TransactionalLayout>
   );

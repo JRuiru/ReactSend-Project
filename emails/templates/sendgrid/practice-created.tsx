@@ -19,7 +19,7 @@ const BASE_URL = "https://seemyhealth.ai";
  * Centre created confirmation: sent to the owner when they create a new
  * centre on SeeMyHealth for Experts. (Internal name: practice.)
  *
- * Fields received: {{practice_name}}, {{owner_name}} (best-effort, may be empty),
+ * Fields received: {{practice_name}}, {{first_name}} (the owner's, best-effort, may be empty),
  *   {{action_url}} (deep link to the new practice).
  * Auto-filled by the catalog: {{action_text}}, {{app_name}}, {{year}},
  *   {{support_email}}.
@@ -42,7 +42,7 @@ export default function PracticeCreatedEmail() {
       </Text>
 
       <Text style={paragraph}>
-        Nice work{"{{#if owner_name}}"}, {"{{owner_name}}"}{"{{/if}}"}. Your
+        Nice work{"{{#if first_name}}"}, {"{{first_name}}"}{"{{/if}}"}. Your
         centre is set up and you're the owner. Here's everything you need to
         get your team and your clients on board.
       </Text>

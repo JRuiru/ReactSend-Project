@@ -3,38 +3,45 @@ import { CompleteYourSet } from "../../components/CompleteYourSet";
 import {
   Body,
   Cta,
-  DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   SignOff,
   Small,
+  Tips,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_DEVICE_WELCOME_RING: the first time this account paired a ring. Tips for the first week. */
+/**
+ * CLIENT_DEVICE_WELCOME_RING: the first time this account paired a ring. The first week's habits, in
+ * the app's own words (RingWords: the fit, the charge, the sync, the finger it's on).
+ */
 export default function DeviceWelcomeRingEmail() {
   return (
-    <TransactionalLayout preview="Your ring is in. Here's how to get the most from your first week.">
+    <TransactionalLayout preview="Your ring is on. Here's how to get the most from your first week.">
       <Eyebrow>Ring One</Eyebrow>
-      <Heading>Your Ring Is In</Heading>
+      <Heading>Your Ring Is On</Heading>
+      <Greeting />
       <Body>
-        Nice one. Your ring is paired and already talking to the app. A few small habits make the
-        first week's numbers the best they can be.
+        Your ring is paired and already talking to the app. Wear it tonight and your sleep, heart rate
+        and movement start showing up, with your trends taking shape over the first week.
       </Body>
 
-      <DetailCard
-        rows={[
-          ["Wear it snug", "Index or middle finger, snug but comfy. Loose rings miss beats."],
-          ["Sleep in it", "Wear it tonight and your first sleep score is waiting in the morning."],
-          ["Keep it charged", "A full charge lasts up to 7 days, and the app tells you when it's low."],
-          ["Open the app", "Your ring syncs whenever the app is open nearby."],
+      <Tips
+        title="For your first week"
+        tips={[
+          "Wear it snug but comfy: it should still turn with a gentle push.",
+          "Keep it on overnight, so every night's sleep is tracked.",
+          "Charge it while you shower or have breakfast, so no night is missed. A full charge takes about an hour.",
+          "It syncs by itself whenever the app is open and your ring is close by. Open the app every couple of days so nothing on your ring gets overwritten.",
+          "Moved it to another finger? Update it in Ring details so readings stay accurate.",
         ]}
       />
 
       <Cta href={field("action_url")}>See Your Ring</Cta>
 
-      <Small>The more days it sees, the sharper your insights get.</Small>
+      <Small>We'll let you know when it's getting low, and remind you in the evening if it needs a charge.</Small>
 
       <SignOff />
 

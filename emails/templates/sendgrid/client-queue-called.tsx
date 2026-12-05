@@ -2,12 +2,11 @@ import * as React from "react";
 import {
   Body,
   Cta,
-  DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
@@ -18,9 +17,10 @@ export default function QueueCalledEmail() {
     <TransactionalLayout preview="It's your turn. Head over now.">
       <Eyebrow>Your turn</Eyebrow>
       <Heading>It's Your Turn</Heading>
+      <Greeting />
       <Body>
         {"{{#if queue_sentence}}"}<IfField name="ticket_number">{field("ticket_number")}: </IfField>
-        {field("queue_sentence")}.{"{{else}}"}Head over now, they're ready for you.{"{{/if}}"}
+        {field("queue_sentence")}.{"{{else}}"}They're ready for you, so head over now.{"{{/if}}"}
       </Body>
 
       <IfField name="action_url">

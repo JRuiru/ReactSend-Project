@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,19 +18,20 @@ export default function DisputeUpdatedEmail() {
   return (
     <TransactionalLayout preview="There's an update on your dispute.">
       <Eyebrow>Dispute update</Eyebrow>
-      <Heading>There's News on Your Dispute</Heading>
+      <Heading>An Update on Your Dispute</Heading>
+      <Greeting />
 
       <IfField name="headline">
         <Body>{field("headline")}.</Body>
       </IfField>
 
-      <Body>Open it in the app to see the details and what happens next.</Body>
+      <Body>The details, and what happens next, are waiting for you in the app.</Body>
 
       <IfField name="action_url">
         <Cta href={field("action_url")}>View the Dispute</Cta>
       </IfField>
 
-      <Small>Questions along the way? Drop us a line at the address below and we'll help.</Small>
+      <Small>Questions along the way? Write to us at the address below and we'll help.</Small>
       <SignOff />
     </TransactionalLayout>
   );

@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,6 +18,7 @@ export default function ProviderPackageExtensionRequestedEmail() {
     <TransactionalLayout preview={`${field("client_name")} asked for more time on their package`} title="For Experts">
       <Eyebrow>Package</Eyebrow>
       <Heading>A Request for More Time</Heading>
+      <Greeting />
       <Body>
         {field("client_name")} would like a little longer to use their package. Say yes or no in the app,
         and they'll hear your answer.

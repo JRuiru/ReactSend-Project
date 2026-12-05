@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,6 +19,7 @@ export default function ProviderBookingMovedEmail() {
     <TransactionalLayout preview={`${field("client_name")} moved their session`} title="For Experts">
       <Eyebrow>Session moved</Eyebrow>
       <Heading>Session Moved</Heading>
+      <Greeting />
       <Body>{field("client_name")} has moved their session. Here's the new time.</Body>
 
       <DetailCard

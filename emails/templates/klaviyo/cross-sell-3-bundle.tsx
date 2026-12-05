@@ -11,7 +11,7 @@ import {
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { COUPONS, coupon, firstName } from "../../components/klaviyo";
+import { COUPONS, coupon, hiFirstName } from "../../components/klaviyo";
 import { DEVICES, PAGES, image, tagged } from "../../components/links";
 
 const IMAGES = {
@@ -49,7 +49,7 @@ export default function CrossSellBundle() {
         <Text style={heroTagline}>Customer offer</Text>
         <Text style={heading}>This One's for You</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, thanks for being with us. Here's 15% off your next
+          {hiFirstName()} thanks for being with us. Here's 15% off your next
           device, so you can add another part of your day to the picture.
         </Text>
       </Section>

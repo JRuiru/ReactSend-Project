@@ -2,7 +2,7 @@ import { Section, Text, Img, Row, Column, Hr, Link } from "@react-email/componen
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
-import { firstName, money } from "../../components/klaviyo";
+import { hiFirstName, money } from "../../components/klaviyo";
 import { PAGES, image, tagged } from "../../components/links";
 import * as React from "react";
 
@@ -33,7 +33,7 @@ export default function AbandonedCartSocialProof() {
 
       <Text style={styles.heading}>Still Thinking It Over?</Text>
       <Text style={styles.subtext}>
-        Hi {firstName()}, your cart is still saved. Here&rsquo;s what comes with every order, so you can decide in your own time.
+        {hiFirstName()} your cart is still saved. Here&rsquo;s what comes with every order, so you can decide in your own time.
       </Text>
 
       <Section style={{ height: "24px" }} />

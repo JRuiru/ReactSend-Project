@@ -2,12 +2,11 @@ import * as React from "react";
 import {
   Body,
   Cta,
-  DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
@@ -18,6 +17,7 @@ export default function GroupSessionChangedEmail() {
     <TransactionalLayout preview="There's a change to your group session.">
       <Eyebrow>Group session</Eyebrow>
       <Heading>Your Group Session Has Changed</Heading>
+      <Greeting />
 
       <IfField name="headline">
         <Body>{field("headline")}.</Body>

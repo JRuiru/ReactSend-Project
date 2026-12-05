@@ -4,8 +4,11 @@
  * before it reaches Klaviyo; without that, a tag with a quoted argument renders blank or errors.
  */
 
-/** The person's first name, or a friendly stand-in when the profile has none. */
-export const firstName = (fallback = "there") => `{{ person.first_name|default:'${fallback}' }}`;
+/**
+ * "Hi Lina," from the profile's first name, or a plain "Hi," when it has none: never a stand-in such
+ * as "there", the same rule as the SendGrid emails' Greeting.
+ */
+export const hiFirstName = () => `Hi{% if person.first_name %} {{ person.first_name }}{% endif %},`;
 
 /**
  * A unique Klaviyo coupon code. `name` must be the name of a coupon set up in Klaviyo (Content >

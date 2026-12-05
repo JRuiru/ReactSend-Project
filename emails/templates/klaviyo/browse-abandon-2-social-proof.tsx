@@ -3,7 +3,7 @@ import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { GetTheApp } from "../../components/CompleteYourSet";
-import { firstName, money } from "../../components/klaviyo";
+import { hiFirstName, money } from "../../components/klaviyo";
 import { PAGES, image, tagged } from "../../components/links";
 
 const tag = (url: string) => tagged(url, "klaviyo", "browse-abandon-2");
@@ -30,7 +30,7 @@ export default function BrowseAbandonSocialProof() {
       <Section style={greetingSection}>
         <Text style={heading}>Still on Your Mind?</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, the {"{{ event.extra.ProductName }}"} is still here. Here&rsquo;s how it fits in with the rest of SeeMyHealth.
+          {hiFirstName()} the {"{{ event.extra.ProductName }}"} is still here. Here&rsquo;s how it fits in with the rest of SeeMyHealth.
         </Text>
       </Section>
 

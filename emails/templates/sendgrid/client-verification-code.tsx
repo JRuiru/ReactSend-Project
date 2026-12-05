@@ -3,6 +3,7 @@ import {
   BigValue,
   Body,
   Eyebrow,
+  Greeting,
   Heading,
   SignOff,
   Small,
@@ -19,14 +20,17 @@ export default function ClientVerificationCodeEmail() {
     <TransactionalLayout preview="Your SeeMyHealth verification code is inside.">
       <Eyebrow>Verification code</Eyebrow>
       <Heading>Here's Your Code</Heading>
-      <Body>Read this code to the team at {field("centre_name")} to confirm it's really you.</Body>
+      <Greeting />
+      <Body>
+        Read this code to the team at {field("centre_name")} so they know it's really you.
+      </Body>
 
       <BigValue>{field("verification_code")}</BigValue>
 
       <Body>It works for {field("expires_in_minutes")} minutes.</Body>
       <Small>
-        If you're not at {field("centre_name")} right now, don't share it with anyone. Nobody from
-        SeeMyHealth will ever ask you for it.
+        Not at {field("centre_name")} right now? Keep it to yourself. Nobody from SeeMyHealth will
+        ever ask you for it.
       </Small>
       <SignOff />
     </TransactionalLayout>

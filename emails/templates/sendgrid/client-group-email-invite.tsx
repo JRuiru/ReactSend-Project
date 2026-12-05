@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,10 +19,12 @@ export default function GroupEmailInviteEmail() {
     <TransactionalLayout preview="You're invited to a group session on SeeMyHealth.">
       <Eyebrow>You're invited</Eyebrow>
       <Heading>You're Invited to a Group Session</Heading>
+      <Greeting />
       <Body>
-        {"{{#if booker_name}}"}{field("booker_name")} has{"{{else}}"}Someone has{"{{/if}}"} invited you to
-        join them<IfField name="service_name"> for {field("service_name")}</IfField>
-        <IfField name="expert_name"> with {field("expert_name")}</IfField>.
+        {"{{#if booker_name}}"}{field("booker_name")} would{"{{else}}"}Someone would{"{{/if}}"} like you
+        to join them<IfField name="service_name"> for {field("service_name")}</IfField>
+        <IfField name="expert_name"> with {field("expert_name")}</IfField>. Open the invitation to say
+        yes or no.
       </Body>
 
       <DetailCard
@@ -32,16 +35,14 @@ export default function GroupEmailInviteEmail() {
         ]}
       />
 
-      <Body>
-        SeeMyHealth is an app for looking after your health, where you can book sessions with experts and
-        keep the people you care about close.
-      </Body>
-      <Body>The button below opens your invitation. It's made just for you, so please don't forward it.</Body>
-
       <IfField name="action_url">
         <Cta href={field("action_url")}>See the Invitation</Cta>
       </IfField>
 
+      <Small>
+        SeeMyHealth is an app for looking after your health, booking experts and keeping your people
+        close. This invitation is made just for you, so please don't forward it.
+      </Small>
       <Small>Not expecting this? You can safely ignore it. Nothing happens unless you say yes.</Small>
       <SignOff />
     </TransactionalLayout>

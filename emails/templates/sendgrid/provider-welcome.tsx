@@ -34,7 +34,7 @@ const Raw = ({ html }: { html: string }) => (
  *   "Nutritionist" | "Physiotherapist" | "Fitness Instructor" |
  *   "General Practitioner" | "Therapist"
  *
- * Fields received: {{display_name}}, {{profession}}, {{action_url}}.
+ * Fields received: {{first_name}}, {{profession}}, {{action_url}}.
  * Auto-filled by the catalog: {{action_text}}, {{app_name}}, {{year}},
  *   {{support_email}}.
  */
@@ -66,7 +66,7 @@ export default function ProviderWelcomeEmail() {
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        {"Welcome Aboard{{#if display_name}}, {{display_name}}{{/if}}"}
+        {"Welcome Aboard{{#if first_name}}, {{first_name}}{{/if}}"}
       </Text>
 
       <Text style={paragraph}>

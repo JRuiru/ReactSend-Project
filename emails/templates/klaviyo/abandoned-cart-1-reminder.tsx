@@ -2,7 +2,7 @@ import { Section, Text, Img, Row, Column, Hr } from "@react-email/components";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { CompleteYourSet } from "../../components/CompleteYourSet";
-import { firstName, money } from "../../components/klaviyo";
+import { hiFirstName, money } from "../../components/klaviyo";
 import * as React from "react";
 
 export default function AbandonedCartReminder() {
@@ -19,7 +19,7 @@ export default function AbandonedCartReminder() {
 
       <Text style={styles.heading}>You Left Something Behind</Text>
       <Text style={styles.subtext}>
-        Hi {firstName()}, everything you picked is still in your cart. Pick up where you left off whenever you&rsquo;re ready.
+        {hiFirstName()} everything you picked is still in your cart. Pick up where you left off whenever you&rsquo;re ready.
       </Text>
 
       <Section style={{ height: "16px" }} />

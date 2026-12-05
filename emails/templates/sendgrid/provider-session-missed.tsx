@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,6 +18,7 @@ export default function ProviderSessionMissedEmail() {
     <TransactionalLayout preview={`Missed: ${field("client_name")}'s session`} title="For Experts">
       <Eyebrow>Missed session</Eyebrow>
       <Heading>A Missed Session</Heading>
+      <Greeting />
       <IfField name="missed_sentence">
         <Body>{field("missed_sentence")}.</Body>
       </IfField>

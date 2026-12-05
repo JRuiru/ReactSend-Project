@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,8 +19,9 @@ export default function ReviewReminderEmail() {
     <TransactionalLayout preview="Got a minute? Your review helps others choose.">
       <Eyebrow>A quick favour</Eyebrow>
       <Heading>Got a Minute for a Review?</Heading>
+      <Greeting />
       <Body>
-        If you have a moment, tell others how your session<IfField name="expert_name"> with{" "}
+        Got a moment? Tell others how your session<IfField name="expert_name"> with{" "}
         {field("expert_name")}</IfField> went. Your review helps people choose the right expert.
       </Body>
 

@@ -4,10 +4,9 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
-  IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
@@ -20,6 +19,7 @@ export default function ProviderBookingConfirmedEmail() {
       <Heading>
         Paid and Confirmed{"{{#if client_name}}"}: {field("client_name")}{"{{/if}}"}
       </Heading>
+      <Greeting />
       <Body>
         Payment is in, so this booking is confirmed. Nothing for you to chase, just see you there.
       </Body>

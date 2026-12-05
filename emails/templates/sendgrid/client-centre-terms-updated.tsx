@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -17,10 +18,11 @@ export default function CentreTermsUpdatedEmail() {
   return (
     <TransactionalLayout preview="A centre you've visited has updated a document you signed.">
       <Eyebrow>Updated terms</Eyebrow>
-      <Heading>A Centre Has Updated Its Terms</Heading>
+      <Heading>Updated Terms to Read</Heading>
+      <Greeting />
       <Body>
         {"{{#if centre_name}}"}{field("centre_name")} has{"{{else}}"}A centre you've visited has{"{{/if}}"}{" "}
-        updated a document you signed.
+        updated a document you signed. Have a read when you get a moment.
       </Body>
 
       <IfField name="document_title">
@@ -35,7 +37,7 @@ export default function CentreTermsUpdatedEmail() {
         <Cta href={field("action_url")}>Read It</Cta>
       </IfField>
 
-      <Small>Every form and set of terms you've signed is in the app, so you can read your copy any time.</Small>
+      <Small>Everything you've signed is kept in the app, so your copy is there any time.</Small>
       <SignOff />
     </TransactionalLayout>
   );

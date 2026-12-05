@@ -2,7 +2,7 @@ import { Text, Section, Img, Row, Column, Hr, Button, Link } from "@react-email/
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { COUPONS, coupon, firstName } from "../../components/klaviyo";
+import { COUPONS, coupon, hiFirstName } from "../../components/klaviyo";
 import {
   APP_STORE_URL,
   DEVICES,
@@ -51,7 +51,7 @@ export default function WelcomeFirstPurchase() {
         <Text style={eyebrow}>Welcome Offer</Text>
         <Text style={heading}>Ready When You Are</Text>
         <Text style={paragraph}>
-          Hi {firstName()}, here's {OFFER} off your first SeeMyHealth order, whenever you're ready to
+          {hiFirstName()} here's {OFFER} off your first SeeMyHealth order, whenever you're ready to
           start.
         </Text>
       </Section>

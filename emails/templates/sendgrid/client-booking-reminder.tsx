@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,8 @@ export default function AppointmentReminderEmail() {
     <TransactionalLayout preview="Your session is coming up. A quick reminder.">
       <Eyebrow>Coming up {field("time_until")}</Eyebrow>
       <Heading>Your Session Is Nearly Here</Heading>
-      <Body>
-        A friendly nudge, so it doesn't sneak up on you. Here's who, when and where.
-      </Body>
+      <Greeting />
+      <Body>A quick reminder, so it doesn't sneak up on you. Here's who, when and where.</Body>
 
       <DetailCard
         rows={[
@@ -36,8 +36,8 @@ export default function AppointmentReminderEmail() {
       <Cta href={field("action_url")}>View Booking</Cta>
 
       <Body>
-        Got questions? Write them down now, while you remember them. Video visit? Find a quiet
-        corner and a decent signal (pyjamas still fine).
+        Got questions? Jot them down now, while they're fresh. Joining by video? Find a quiet spot
+        with a good connection.
       </Body>
       <Small>Can't make it? You can reschedule or cancel from the app.</Small>
 

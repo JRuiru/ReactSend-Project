@@ -6,6 +6,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -26,9 +27,10 @@ export default function DeviceCompleteSetEmail() {
     <TransactionalLayout preview="One device sees part of the picture. Here's what fills in the rest.">
       <Eyebrow>Complete your set</Eyebrow>
       <Heading>See the Whole Picture</Heading>
+      <Greeting />
       <Body>
-        A week in, and your device is doing its thing. Each one sees a different part of your
-        health, and the app joins them up, so the more it can see, the more it can tell you.
+        A week in, and your device is settling into your days. Each one sees a different part of the
+        picture, and the app puts them side by side. Here's what would fill in the rest.
       </Body>
 
       <DevicePhoto slot="1" />
@@ -43,8 +45,8 @@ export default function DeviceCompleteSetEmail() {
 
       <IfField name="discount_code">
         <Body>
-          Your Premium store discount still works: use {field("discount_code")} at checkout, or
-          follow the link and it's already on your cart.
+          Your Premium store discount is still waiting: use {field("discount_code")} at checkout, or follow
+          the link and it's already on your cart.
         </Body>
         <Cta href={field("discount_url")}>Shop With Your Discount</Cta>
       </IfField>

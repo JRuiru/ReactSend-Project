@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -18,9 +19,11 @@ export default function PaymentFailedEmail() {
     <TransactionalLayout preview="Your payment didn't go through. Here's how to sort it.">
       <Eyebrow>Payment didn't go through</Eyebrow>
       <Heading>Your Payment Didn't Go Through</Heading>
+      <Greeting />
       <Body>
         We couldn't take the payment for your booking, so nothing has been charged. It's usually a
-        quick fix, like an expired card or a bank check.
+        quick fix, like an expired card or a check from your bank. Give it another go when you're
+        ready.
       </Body>
 
       <DetailCard
@@ -39,7 +42,7 @@ export default function PaymentFailedEmail() {
       <Cta href={field("action_url")}>Try Again</Cta>
 
       <Small>
-        If it keeps happening, your bank can tell you more, or drop us a line at the address below and we'll help.
+        If it keeps happening, your bank can tell you more, or write to us at the address below and we'll help.
       </Small>
 
       <SignOff />
