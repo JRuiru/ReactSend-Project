@@ -20,19 +20,13 @@ export default function SunsetMissYou() {
     <EmailLayout marketing preview="We haven't heard from you in a while. Want to keep getting our emails?">
 
       {/* ── Hero ── */}
-      <Section style={heroSection}>
-        <Img
-          src={image("ring-sleeping")}
-          width="480"
-          height="480"
-          alt="Someone asleep wearing Ring One"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WE MISS YOU</Text>
-          <Text style={heroTitle}>Still There?</Text>
-        </Section>
-      </Section>
+      <Img
+        src={image("ring-sleeping")}
+        width="480"
+        height="480"
+        alt="Someone asleep wearing Ring One"
+        style={heroImage}
+      />
 
       {/* ── Badge ── */}
       <Section style={badgeWrapper}>
@@ -139,19 +133,11 @@ export default function SunsetMissYou() {
         you from our list to keep things clean. No hard feelings.
       </Text>
 
-
     </EmailLayout>
   );
 }
 
 // ── Styles ──
-
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
 
 const heroImage = {
   width: "100%",
@@ -159,32 +145,7 @@ const heroImage = {
   display: "block" as const,
   borderRadius: "12px",
   backgroundColor: "#141414",
-};
-
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#b3b3b3",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "28px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.3px",
+  marginBottom: "28px",
 };
 
 const badgeWrapper = {

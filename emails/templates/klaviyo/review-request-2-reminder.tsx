@@ -17,19 +17,13 @@ export default function ReviewRequestReminder() {
     <EmailLayout marketing preview="A quick reminder: your review helps other people choose.">
 
       {/* ── Hero ── */}
-      <Section style={heroSection}>
-        <Img
-          src={image("ring-gold-hands-portrait")}
-          width="480"
-          height="600"
-          alt="Hands wearing Ring One in Aurora Gold"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>REVIEW REMINDER</Text>
-          <Text style={heroTitle}>One Minute Matters</Text>
-        </Section>
-      </Section>
+      <Img
+        src={image("ring-gold-hands-portrait")}
+        width="480"
+        height="600"
+        alt="Hands wearing Ring One in Aurora Gold"
+        style={heroImage}
+      />
 
       {/* ── Badge ── */}
       <Section style={{ textAlign: "center" as const, marginBottom: "24px", marginTop: "8px" }}>
@@ -99,45 +93,13 @@ const badge = {
   border: "1px solid #1a3a5c",
 };
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
   height: "auto",
   display: "block" as const,
   borderRadius: "12px",
   backgroundColor: "#141414",
-};
-
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#b3b3b3",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "28px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.3px",
+  marginBottom: "28px",
 };
 
 const heading = {
@@ -154,20 +116,12 @@ const paragraph = {
   margin: "0 0 8px 0",
 };
 
-
-
 const divider = {
   borderColor: "#1a1a1a",
   margin: "36px 0",
 };
 
 // ── Stats Card ──
-
-
-
-
-
-
 
 // ── Review Card ──
 

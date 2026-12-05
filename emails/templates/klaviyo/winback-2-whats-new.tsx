@@ -26,23 +26,18 @@ export default function WinbackWhatsNew() {
   return (
     <EmailLayout marketing preview="New devices, new things in the app, and a good reason to come back.">
 
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="480"
-          height="360"
-          alt="The SeeMyHealth app on three phones"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WHAT'S NEW</Text>
-          <Text style={heroTitle}>A Lot Has Changed</Text>
-        </Section>
-      </Section>
+      {/* ── Hero ── */}
+      <Img
+        src={IMAGES.hero}
+        width="480"
+        height="360"
+        alt="The SeeMyHealth app on three phones"
+        style={heroImage}
+      />
 
       {/* ── Heading ── */}
       <Section style={greetingSection}>
+        <Text style={eyebrow}>What's New</Text>
         <Text style={heading}>
           Here's What's New
         </Text>
@@ -160,45 +155,22 @@ export default function WinbackWhatsNew() {
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
   height: "auto",
   display: "block" as const,
   borderRadius: "12px",
   backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
+const eyebrow = {
   fontSize: "11px",
   fontWeight: "600" as const,
-  color: "#b3b3b3",
+  color: "#8a8a8a",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
+  margin: "0 0 6px 0",
 };
 
 const greetingSection = {
@@ -346,6 +318,4 @@ const checkText = {
 };
 
 // ── Social proof ──
-
-
 

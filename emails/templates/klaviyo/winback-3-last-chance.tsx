@@ -23,23 +23,18 @@ export default function WinbackLastChance() {
   return (
     <EmailLayout marketing preview="15% off your next order, to welcome you back.">
 
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="480"
-          height="600"
-          alt="Ring One in Aurora Gold, worn with a finger to the lips"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WELCOME BACK OFFER</Text>
-          <Text style={heroTitle}>One More Chance</Text>
-        </Section>
-      </Section>
+      {/* ── Hero ── */}
+      <Img
+        src={IMAGES.hero}
+        width="480"
+        height="600"
+        alt="Ring One in Aurora Gold, worn with a finger to the lips"
+        style={heroImage}
+      />
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
+        <Text style={eyebrow}>Welcome Back Offer</Text>
         <Text style={heading}>
           We'd Love to Have You Back
         </Text>
@@ -142,45 +137,22 @@ export default function WinbackLastChance() {
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
   height: "auto",
   display: "block" as const,
   borderRadius: "12px",
   backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
+const eyebrow = {
   fontSize: "11px",
   fontWeight: "600" as const,
-  color: "#b3b3b3",
+  color: "#8a8a8a",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
+  margin: "0 0 6px 0",
 };
 
 const greetingSection = {
@@ -387,9 +359,6 @@ const guaranteeDesc = {
   color: "#6b6b6b",
   textAlign: "center" as const,
 };
-
-
-
 
 // ── Footer ──
 

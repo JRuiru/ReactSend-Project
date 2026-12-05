@@ -25,23 +25,18 @@ export default function WinbackMissYou() {
   return (
     <EmailLayout marketing preview="It's been a while. Here's what's new at SeeMyHealth.">
 
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="480"
-          height="480"
-          alt="Friends raising a toast together"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WE MISS YOU</Text>
-          <Text style={heroTitle}>Come On Back</Text>
-        </Section>
-      </Section>
+      {/* ── Hero ── */}
+      <Img
+        src={IMAGES.hero}
+        width="480"
+        height="480"
+        alt="Friends raising a toast together"
+        style={heroImage}
+      />
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
+        <Text style={eyebrow}>We Miss You</Text>
         <Text style={heading}>
           It's Been a While
         </Text>
@@ -153,51 +148,28 @@ export default function WinbackMissYou() {
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
   height: "auto",
   display: "block" as const,
   borderRadius: "12px",
   backgroundColor: "#141414",
+  marginBottom: "28px",
+};
+
+const eyebrow = {
+  fontSize: "11px",
+  fontWeight: "600" as const,
+  color: "#8a8a8a",
+  letterSpacing: "3px",
+  textTransform: "uppercase" as const,
+  margin: "0 0 6px 0",
 };
 
 const bulletLink = {
   color: "#f5f5f5",
   fontWeight: "700" as const,
   textDecoration: "underline",
-};
-
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#b3b3b3",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
 };
 
 const greetingSection = {
@@ -326,7 +298,4 @@ const featureDesc = {
 };
 
 // ── Stats ──
-
-
-
 
