@@ -49,19 +49,17 @@ export default function ReviewRequestAsk() {
           One tap takes you straight to the review form with your rating
           pre-filled. It takes less than a minute.
         </Text>
+        {/* Inline blocks in a centred line, so the five wrap onto a second line on a phone (no media query needed). */}
         <Section style={{ textAlign: "center" as const }}>
-          <Row style={{ display: "inline-block" as const }}>
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Column key={star} style={{ padding: "0 4px" }}>
-                <Button
-                  href={`${PAGES.reviews}?rating=${star}&product={{ event.ProductHandle|default:'' }}`}
-                  style={starButton}
-                >
-                  {"★".repeat(star)}{"☆".repeat(5 - star)}
-                </Button>
-              </Column>
-            ))}
-          </Row>
+          {[1, 2, 3, 4, 5].map((star) => (
+            <Button
+              key={star}
+              href={`${PAGES.reviews}?rating=${star}&product={{ event.ProductHandle|default:'' }}`}
+              style={starButton}
+            >
+              {"★".repeat(star)}{"☆".repeat(5 - star)}
+            </Button>
+          ))}
         </Section>
         <Text style={starHint}>
           ← 1 star &nbsp;&nbsp;&nbsp; 5 stars →
@@ -326,6 +324,7 @@ const starButton = {
   fontSize: "16px",
   textDecoration: "none",
   display: "inline-block",
+  margin: "0 4px 8px 4px",
   border: "1px solid #2a2a2a",
   letterSpacing: "2px",
   lineHeight: "1",

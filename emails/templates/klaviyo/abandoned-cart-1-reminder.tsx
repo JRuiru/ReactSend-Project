@@ -55,7 +55,7 @@ export default function AbandonedCartReminder() {
           </Row>
         </Section>
         <Text style={styles.klaviyoBlock}>{"{% if not forloop.last %}"}</Text>
-        <Hr style={{ borderColor: "#171717", margin: "0 24px" }} />
+        <Hr style={{ borderColor: "#171717", margin: "0 24px", width: "auto" }} />
         <Text style={styles.klaviyoBlock}>{"{% endif %}"}</Text>
         <Text style={styles.klaviyoBlock}>{"{% endfor %}"}</Text>
 
