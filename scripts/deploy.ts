@@ -17,7 +17,8 @@ import sgClient from "@sendgrid/client";
 import { render } from "@react-email/render";
 import * as fs from "fs";
 import * as path from "path";
-import { assertNoEscapedTags, unescapeTemplateTags } from "./klaviyo-tags";
+import { assertNoEscapedTags } from "./klaviyo-tags";
+import { finishEmailHtml } from "./email-html";
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
 if (!SENDGRID_API_KEY) {
@@ -55,7 +56,7 @@ async function deployTemplate(key: string, entry: TemplateEntry) {
   );
   const Component = mod.default;
   // React escapes quotes inside {{ … }} (an {{#equals x "y"}}); undo it, or SendGrid cannot parse it.
-  const html = unescapeTemplateTags(await render(Component()));
+  const html = finishEmailHtml(await render(Component()));
   assertNoEscapedTags(html, key);
   const text = await render(Component(), { plainText: true });
 

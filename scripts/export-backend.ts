@@ -14,7 +14,7 @@
 import { render } from "@react-email/render";
 import * as fs from "fs";
 import * as path from "path";
-import { unescapeTemplateTags } from "./klaviyo-tags";
+import { finishEmailHtml } from "./email-html";
 
 const SRC = path.resolve(__dirname, "../emails/templates/backend");
 const repo = path.resolve(process.argv[2] ?? path.resolve(__dirname, "../../cmh-golang"));
@@ -25,7 +25,7 @@ async function main() {
   for (const file of fs.readdirSync(SRC).filter((f) => f.endsWith(".tsx"))) {
     const name = file.replace(/\.tsx$/, "");
     const mod = await import(path.join(SRC, file));
-    const html = unescapeTemplateTags(await render(mod.default()));
+    const html = finishEmailHtml(await render(mod.default()));
     const text = await render(mod.default(), { plainText: true });
     const htmlPath = path.join(OUT, `${name}.html`);
     const note = fs.existsSync(htmlPath)

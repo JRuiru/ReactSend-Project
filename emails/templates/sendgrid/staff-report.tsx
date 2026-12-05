@@ -45,7 +45,10 @@ export default function StaffReportEmail() {
         footnote={<>Report ID: {field("report_id")}</>}
       />
 
-      <Cta href={field("action_url")}>Open Report</Cta>
+      {/* The backend sends no link yet (there is no staff tool), and a button with an empty link goes nowhere. */}
+      <IfField name="action_url">
+        <Cta href={field("action_url")}>Open Report</Cta>
+      </IfField>
     </TransactionalLayout>
   );
 }

@@ -2,6 +2,7 @@ import { Html, Head, Body, Container, Preview, Section } from "@react-email/comp
 import * as React from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { GMAIL_DARK_MODE_CSS } from "./gmailDarkMode";
 
 interface EmailLayoutProps {
   preview: string;
@@ -17,32 +18,37 @@ interface EmailLayoutProps {
 export const EmailLayout = ({ preview, title, year, supportEmail, marketing, children }: EmailLayoutProps) => (
   <Html>
     <Head>
-      <meta name="color-scheme" content="dark" />
-      <meta name="supported-color-schemes" content="dark" />
+      {/* Dark by design in every scheme: a client that honours these draws it as it is, never inverted. */}
+      <meta name="color-scheme" content="light dark" />
+      <meta name="supported-color-schemes" content="light dark" />
       <link
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
       />
+      {/*
+        Gmail's apps (iOS, Android) ignore color-scheme and invert every inline colour in dark mode.
+        `u + .body` matches only inside Gmail; scripts/gmail-dark-mode.ts puts these two layers round
+        everything grey (they invert Gmail's invert back) and gives the dark ground under them an
+        image of its own colour, which Gmail never inverts. Kept in a <style> of its own, so a rule
+        another client chokes on cannot take it down.
+      */}
+      <style dangerouslySetInnerHTML={{ __html: GMAIL_DARK_MODE_CSS }} />
       <style dangerouslySetInnerHTML={{ __html: `
-        :root { color-scheme: light dark; }
+        :root { color-scheme: light dark; supported-color-schemes: light dark; }
         .force-white p, .force-white span, .force-white td,
         .force-white h1, .force-white h2, .force-white h3 {
           color: #ffffff !important;
         }
-        /* Force dark mode, so email clients do not invert it */
+        /* Apple Mail, iOS Mail, Outlook apps: the same dark design, never a lightened one. */
         @media (prefers-color-scheme: dark) {
-          body, .email-bg, .outer-bg { background-color: #0a0a0a !important; }
-          .email-container { background-color: #0a0a0a !important; }
-          h1, h2, h3, p, td, span { color: inherit !important; }
-          a { color: #ffffff !important; }
+          body, .body, .email-bg, .outer-bg, .email-container { background-color: #0a0a0a !important; }
           .primary-btn { color: #0a0a0a !important; background-color: #ffffff !important; }
         }
-        /* Outlook dark mode overrides */
-        [data-ogsc] body, [data-ogsc] .email-bg, [data-ogsc] .outer-bg { background-color: #0a0a0a !important; }
-        [data-ogsc] .email-container { background-color: #0a0a0a !important; }
-        [data-ogsc] h1, [data-ogsc] h2, [data-ogsc] h3, [data-ogsc] p, [data-ogsc] td, [data-ogsc] span { color: inherit !important; }
-        [data-ogsc] .primary-btn { color: #0a0a0a !important; background-color: #ffffff !important; }
-        [data-ogsb] body, [data-ogsb] .email-bg, [data-ogsb] .outer-bg { background-color: #0a0a0a !important; }
+        /* Outlook.com's dark mode marks what it recoloured with data-ogsc (text) and data-ogsb (backgrounds). */
+        [data-ogsb] body, [data-ogsb] .body, [data-ogsb] .email-bg, [data-ogsb] .outer-bg,
+        [data-ogsb] .email-container { background-color: #0a0a0a !important; }
+        [data-ogsc] .primary-btn { color: #0a0a0a !important; }
+        [data-ogsb] .primary-btn { background-color: #ffffff !important; }
         @media only screen and (max-width: 600px) {
           .email-container {
             padding: 24px 16px !important;
@@ -74,7 +80,7 @@ export const EmailLayout = ({ preview, title, year, supportEmail, marketing, chi
       `}} />
     </Head>
     <Preview>{preview}</Preview>
-    <Body style={main}>
+    <Body style={main} className="body">
       <Section style={outerBg} className="email-bg">
         <Container style={container} className="email-container">
           <Header title={title} />

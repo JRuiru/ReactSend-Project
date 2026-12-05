@@ -10,7 +10,7 @@ import "dotenv/config";
 import sgMail from "@sendgrid/mail";
 import { render } from "@react-email/render";
 import * as path from "path";
-import { unescapeTemplateTags } from "./klaviyo-tags";
+import { finishEmailHtml } from "./email-html";
 import * as fs from "fs";
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
@@ -232,7 +232,7 @@ async function main() {
     path.resolve(__dirname, `../emails/templates/${templateMap[templateKey].module}.tsx`)
   );
   const Component = mod.default;
-  let html = unescapeTemplateTags(await render(Component()));
+  let html = finishEmailHtml(await render(Component()));
 
   // Replace SendGrid {{variables}} with test data
   html = replacePlaceholders(html, testData);

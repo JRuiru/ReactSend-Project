@@ -11,7 +11,8 @@
 import { render } from "@react-email/render";
 import * as fs from "fs";
 import * as path from "path";
-import { assertNoEscapedTags, unescapeTemplateTags } from "./klaviyo-tags";
+import { assertNoEscapedTags } from "./klaviyo-tags";
+import { finishEmailHtml } from "./email-html";
 
 const MAP_PATH = path.resolve(__dirname, "../template-map.json");
 // The backend checkout whose generated contract is read: ../../cmh-golang, or CMH_GOLANG_DIR (a
@@ -75,7 +76,7 @@ async function main() {
     const entry = map[key];
     try {
       const mod = await import(path.resolve(__dirname, `../emails/templates/sendgrid/${entry.module}.tsx`));
-      const html: string = unescapeTemplateTags(await render(mod.default()));
+      const html: string = finishEmailHtml(await render(mod.default()));
       assertNoEscapedTags(html, key);
       const used = new Set(
         [...html.matchAll(/\{\{\{?\s*(?:#if |#unless |\/if|\/unless|else)?\s*(\w+)?/g)]
