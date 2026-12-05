@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "email dev --dir emails",
     "build": "email export --dir emails --outDir dist",
+    "links": "tsx scripts/links.ts",
+    "check": "tsc --noEmit && tsx scripts/preview.ts && tsx scripts/links.ts --check",
     "deploy": "tsx scripts/deploy.ts",
     "deploy:klaviyo": "tsx scripts/deploy-klaviyo.ts",
     "test-send": "tsx scripts/test-send.ts"

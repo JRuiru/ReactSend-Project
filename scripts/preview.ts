@@ -85,8 +85,8 @@ async function main() {
       );
       const sent = fields[entry.type] ?? new Set<string>();
       const unsent = [...used].filter((f) => !sent.has(f));
-      if (!fields[entry.type]) throw new Error(`type ${entry.type} is not in the backend contract`);
-      if (unsent.length) throw new Error(`uses fields ${entry.type} never sends: ${unsent.join(", ")}`);
+      if (!fields[entry.type]) throw new Error(`type ${entry.type} is not in the backend contract (${DOC_PATH})`);
+      if (unsent.length) throw new Error(`uses fields ${entry.type} never sends, by ${DOC_PATH}: ${unsent.join(", ")} (set CMH_GOLANG_DIR to the backend checkout this template is written for)`);
       const sample = html.replace(/\{\{\{?(\w+)\}?\}\}/g, (_, f) => `[${f}]`);
       fs.writeFileSync(path.join(OUT, `${key}.html`), sample);
       const blank = renderBlank(html);
