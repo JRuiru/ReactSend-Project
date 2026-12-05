@@ -117,7 +117,7 @@ export const IfField = ({ name, children }: { name: string; children: React.Reac
  */
 export const Greeting = () => (
   <Text style={greeting}>
-    {"{{#if first_name}}"}Hi {field("first_name")},{"{{else}}"}Hi,{"{{/if}}"}
+    {"{{#if first_name}}Hi {{first_name}},{{else}}Hi,{{/if}}"}
   </Text>
 );
 
