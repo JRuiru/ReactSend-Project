@@ -71,6 +71,8 @@ const DevicePhoto = ({ slot }: { slot: "1" | "2" }) => {
     ["Ring One", IMAGES.ring],
     ["The Scale", IMAGES.scale],
     ["BP Monitor", IMAGES.bp],
+    ["Hydra One", IMAGES.hydra],
+    ["Hema One", IMAGES.hema],
   ];
   return (
     <>
