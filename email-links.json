@@ -161,6 +161,24 @@
         "{{discount_url}}"
       ]
     },
+    "sendgrid/client-device-welcome-blood-analyzer": {
+      "type": "CLIENT_DEVICE_WELCOME_BLOOD_ANALYZER",
+      "links": [
+        "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bp-breakfast-reading/public",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/hema-one-web/public",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/ring-gold-portrait-email/public",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/scale-black-nutritionist/public",
+        "https://seemyhealth.ai",
+        "https://seemyhealth.ai/products/bp-monitor?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
+        "https://seemyhealth.ai/products/ring-one?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
+        "https://seemyhealth.ai/products/scale?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
+        "https://seemyhealth.ai/shop?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
+        "mailto:{{support_email}}",
+        "{{action_url}}"
+      ]
+    },
     "sendgrid/client-device-welcome-blood-pressure-monitor": {
       "type": "CLIENT_DEVICE_WELCOME_BLOOD_PRESSURE_MONITOR",
       "links": [
@@ -171,6 +189,24 @@
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/scale-black-nutritionist/public",
         "https://seemyhealth.ai",
         "https://seemyhealth.ai/products/hydra-one?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
+        "https://seemyhealth.ai/products/ring-one?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
+        "https://seemyhealth.ai/products/scale?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
+        "https://seemyhealth.ai/shop?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
+        "mailto:{{support_email}}",
+        "{{action_url}}"
+      ]
+    },
+    "sendgrid/client-device-welcome-bottle": {
+      "type": "CLIENT_DEVICE_WELCOME_BOTTLE",
+      "links": [
+        "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bottle-smart-reminder/public",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bp-breakfast-reading/public",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/ring-gold-portrait-email/public",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/scale-black-nutritionist/public",
+        "https://seemyhealth.ai",
+        "https://seemyhealth.ai/products/bp-monitor?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
         "https://seemyhealth.ai/products/ring-one?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
         "https://seemyhealth.ai/products/scale?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
         "https://seemyhealth.ai/shop?utm_source=sendgrid&utm_medium=email&utm_content=complete-your-set",
