@@ -11,8 +11,8 @@
  *
  *   npx tsx scripts/gmail-dark-mode-files.ts ~/seemyhealth-shopify-emails/snippets/*.liquid
  *   ~/seemyhealth-shopify-emails/scripts/sync-snippets.sh
- *   npx tsx scripts/gmail-dark-mode-files.ts ~/seemyhealth-shopify-emails/*/*.html.liquid
- *   npx tsx scripts/gmail-dark-mode-files.ts --check ~/seemyhealth-shopify-emails/*/*.html.liquid ~/seemyhealth-shopify-emails/snippets/*.liquid
+ *   npx tsx scripts/gmail-dark-mode-files.ts $(find ~/seemyhealth-shopify-emails -name '*.html.liquid')
+ *   npx tsx scripts/gmail-dark-mode-files.ts --check $(find ~/seemyhealth-shopify-emails -name '*.html.liquid') ~/seemyhealth-shopify-emails/snippets/*.liquid
  *
  * Writes files only. Nothing is sent or deployed.
  */
