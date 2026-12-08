@@ -267,6 +267,20 @@
     "type": "CLIENT_DEVICE_WELCOME_BLOOD_PRESSURE_MONITOR",
     "sendgrid_template_id": "d-d7fd8168c6684d14bd9ddc22a8538a7c"
   },
+  "client-device-welcome-bottle": {
+    "name": "Client: Device Welcome Bottle",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-device-welcome-bottle",
+    "type": "CLIENT_DEVICE_WELCOME_BOTTLE",
+    "sendgrid_template_id": null
+  },
+  "client-device-welcome-blood-analyzer": {
+    "name": "Client: Device Welcome Blood Analyzer",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "client-device-welcome-blood-analyzer",
+    "type": "CLIENT_DEVICE_WELCOME_BLOOD_ANALYZER",
+    "sendgrid_template_id": null
+  },
   "client-device-complete-set": {
     "name": "Client: Device Complete Set",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
