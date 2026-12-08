@@ -272,14 +272,14 @@
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-device-welcome-bottle",
     "type": "CLIENT_DEVICE_WELCOME_BOTTLE",
-    "sendgrid_template_id": null
+    "sendgrid_template_id": "d-83bf516f70cf43cb82d650804b366000"
   },
   "client-device-welcome-blood-analyzer": {
     "name": "Client: Device Welcome Blood Analyzer",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-device-welcome-blood-analyzer",
     "type": "CLIENT_DEVICE_WELCOME_BLOOD_ANALYZER",
-    "sendgrid_template_id": null
+    "sendgrid_template_id": "d-e43e2b7ec8924e46b53f25980c1edfb1"
   },
   "client-device-complete-set": {
     "name": "Client: Device Complete Set",
