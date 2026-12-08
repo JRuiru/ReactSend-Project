@@ -5,48 +5,45 @@ import {
   Row,
   Column,
   Hr,
+  Link,
 } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { hiFirstName } from "../../components/klaviyo";
+import { PAGES, SITE, image, tagged } from "../../components/links";
 
 const IMAGES = {
-  hero: `${CDN}/lifestyle-celebration-toast/public`,
-  challenges: `${CDN}/app-community-challenges/public`,
-  journal: `${CDN}/app-mood-journal/public`,
+  hero: image("lifestyle-celebration-toast"),
+  challenges: image("app-community-challenges"),
+  journal: image("app-mood-journal"),
 };
 
 export default function WinbackMissYou() {
   return (
-    <EmailLayout preview="It has been a while — your health dashboard misses you.">
+    <EmailLayout marketing preview="It's been a while. Here's what's new at SeeMyHealth.">
 
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="Welcome back to SeeMyHealth"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WE MISS YOU</Text>
-          <Text style={heroTitle}>Come back.</Text>
-        </Section>
-      </Section>
+      {/* ── Hero ── */}
+      <Img
+        src={IMAGES.hero}
+        width="480"
+        height="480"
+        alt="Friends raising a toast together"
+        style={heroImage}
+      />
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
+        <Text style={eyebrow}>We Miss You</Text>
         <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, it has been a while.
+          It's Been a While
         </Text>
         <Text style={paragraph}>
-          Your health journey does not have to stop. A lot has happened since
-          you last checked in — new devices, new features, and a growing
-          community waiting for you.
+          {hiFirstName()} a lot has happened since you last checked in: new
+          devices, new things in the app and people to take on a challenge
+          with. Here's the short version.
         </Text>
       </Section>
 
@@ -66,9 +63,8 @@ export default function WinbackMissYou() {
               </Column>
               <Column>
                 <Text style={bulletText}>
-                  <strong style={{ color: "#f5f5f5" }}>New App Features</strong> — Weekly
-                  health reports, community challenges, and an improved
-                  insights dashboard
+                  <strong style={{ color: "#f5f5f5" }}>In the App:</strong> community
+                  challenges, groups, and a journal for your mood and your day.
                 </Text>
               </Column>
             </Row>
@@ -81,9 +77,9 @@ export default function WinbackMissYou() {
               </Column>
               <Column>
                 <Text style={bulletText}>
-                  <strong style={{ color: "#f5f5f5" }}>Scale Pro</strong> — Our most
-                  advanced body composition scale with professional-grade
-                  accuracy
+                  <Link href={tagged(`${SITE}/products/scale-pro`, "klaviyo", "winback-1")} style={bulletLink}>The Scale Pro</Link>:
+                  32 body metrics through 8 electrodes, with fat and muscle for
+                  each arm, each leg and your trunk.
                 </Text>
               </Column>
             </Row>
@@ -96,8 +92,9 @@ export default function WinbackMissYou() {
               </Column>
               <Column>
                 <Text style={bulletText}>
-                  <strong style={{ color: "#f5f5f5" }}>Hema One</strong> — At-home blood
-                  analysis is coming soon. Be the first to know.
+                  <Link href={tagged(`${SITE}/products/hema-one`, "klaviyo", "winback-1")} style={bulletLink}>Hema One</Link>:
+                  cholesterol, glucose, haemoglobin and uric acid from a
+                  fingertip drop, at home.
                 </Text>
               </Column>
             </Row>
@@ -111,39 +108,21 @@ export default function WinbackMissYou() {
       <Section style={{ marginTop: "0" }}>
         <Row>
           <Column style={featureCol}>
-            <Img src={IMAGES.challenges} width="220" alt="Community challenges" style={featureImage} />
+            <Img src={IMAGES.challenges} width="220" height="165" alt="A community challenge in the SeeMyHealth app" style={featureImage} />
             <Text style={featureTitle}>Challenges</Text>
             <Text style={featureDesc}>
-              Compete in health challenges and stay motivated with friends
-              and the community.
+              Take on a challenge with friends and the community, and keep
+              each other going.
             </Text>
           </Column>
           <Column style={featureColSpacer} />
           <Column style={featureCol}>
-            <Img src={IMAGES.journal} width="220" alt="Health journal" style={featureImage} />
-            <Text style={featureTitle}>Health Journal</Text>
+            <Img src={IMAGES.journal} width="220" height="165" alt="The mood journal in the SeeMyHealth app" style={featureImage} />
+            <Text style={featureTitle}>Journal</Text>
             <Text style={featureDesc}>
-              Daily check-ins, mood tracking, voice journaling, and mental
-              health trends.
+              Daily check-ins, your mood and voice notes, with your patterns
+              over time.
             </Text>
-          </Column>
-        </Row>
-      </Section>
-
-      {/* ── Stats Row ── */}
-      <Section style={statsSection}>
-        <Row>
-          <Column style={statCol}>
-            <Text style={statNumber}>10K+</Text>
-            <Text style={statLabel}>Active Users</Text>
-          </Column>
-          <Column style={statCol}>
-            <Text style={statNumber}>4.8/5</Text>
-            <Text style={statLabel}>Avg. Rating</Text>
-          </Column>
-          <Column style={statCol}>
-            <Text style={statNumber}>6</Text>
-            <Text style={statLabel}>Devices</Text>
           </Column>
         </Row>
       </Section>
@@ -152,14 +131,14 @@ export default function WinbackMissYou() {
 
       {/* ── Double CTA ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
+        <PrimaryButton href={tagged(PAGES.shop, "klaviyo", "winback-1")}>
           Visit the Shop
         </PrimaryButton>
       </Section>
 
       <Section style={ctaCenterSecondary}>
-        <SecondaryButton href={`${BASE_URL}/app`}>
-          Open the App
+        <SecondaryButton href={tagged(PAGES.app, "klaviyo", "winback-1")}>
+          About the App
         </SecondaryButton>
       </Section>
 
@@ -169,43 +148,28 @@ export default function WinbackMissYou() {
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
+  backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
+const eyebrow = {
   fontSize: "11px",
   fontWeight: "600" as const,
-  color: "#b3b3b3",
+  color: "#8a8a8a",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
+  margin: "0 0 6px 0",
 };
 
-const heroTitle = {
-  fontSize: "32px",
+const bulletLink = {
+  color: "#f5f5f5",
   fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
+  textDecoration: "underline",
 };
 
 const greetingSection = {
@@ -312,8 +276,10 @@ const featureColSpacer = {
 
 const featureImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "10px",
+  backgroundColor: "#141414",
   marginBottom: "12px",
 };
 
@@ -333,34 +299,3 @@ const featureDesc = {
 
 // ── Stats ──
 
-const statsSection = {
-  backgroundColor: "#141414",
-  border: "1px solid #1a4d30",
-  borderRadius: "12px",
-  padding: "20px 16px",
-  marginTop: "32px",
-};
-
-const statCol = {
-  width: "33.33%",
-  textAlign: "center" as const,
-  verticalAlign: "top" as const,
-};
-
-const statNumber = {
-  fontSize: "22px",
-  fontWeight: "700" as const,
-  color: "#22c55e",
-  margin: "0 0 2px 0",
-  textAlign: "center" as const,
-};
-
-const statLabel = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#6b6b6b",
-  letterSpacing: "1px",
-  textTransform: "uppercase" as const,
-  margin: "0",
-  textAlign: "center" as const,
-};

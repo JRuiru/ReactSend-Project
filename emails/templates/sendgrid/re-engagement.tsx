@@ -8,11 +8,13 @@ import {
   Button,
 } from "@react-email/components";
 import * as React from "react";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../components/links";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
 const BASE_URL = "https://seemyhealth.ai";
+const LINKS = "https://links.seemyhealth.ai";
 
 const IMAGES = {
   hero: `${CDN}/lifestyle-sun-portrait/public`,
@@ -31,18 +33,19 @@ export default function ReEngagementEmail() {
         <Img
           src={IMAGES.hero}
           width="560"
-          alt="We miss you"
+          height="560"
+          alt="Someone smiling in the sunshine"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroLabel}>WE MISS YOU</Text>
-          <Text style={heroTitle}>Your journey is waiting.</Text>
+          <Text style={heroTitle}>Your Journey Is Waiting</Text>
         </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        Hey {"{{first_name}}"},
+        {"Hey{{#if first_name}} {{first_name}}{{/if}},"}
       </Text>
       <Text style={paragraph}>
         It has been <strong style={{ color: "#f5f5f5" }}>{"{{days_inactive}}"} days</strong> since
@@ -59,7 +62,8 @@ export default function ReEngagementEmail() {
         <Img
           src={IMAGES.appPhones}
           width="480"
-          alt="SeeMyHealth app dashboard"
+          height="360"
+          alt="The SeeMyHealth app on three phones"
           style={appPreviewImage}
         />
       </Section>
@@ -70,7 +74,7 @@ export default function ReEngagementEmail() {
             <Text style={missedNum}>1</Text>
           </Column>
           <Column>
-            <Text style={missedTitle}>Your health data</Text>
+            <Text style={missedTitle}>Your Health Data</Text>
             <Text style={missedDesc}>
               {"{{unsynced_days}}"} days of health data waiting to be synced
               from your devices.
@@ -85,7 +89,7 @@ export default function ReEngagementEmail() {
             <Text style={missedNum}>2</Text>
           </Column>
           <Column>
-            <Text style={missedTitle}>Your goals</Text>
+            <Text style={missedTitle}>Your Goals</Text>
             <Text style={missedDesc}>
               You were making great progress on {"{{active_goal}}"}. Pick up
               where you left off.
@@ -100,7 +104,7 @@ export default function ReEngagementEmail() {
             <Text style={missedNum}>3</Text>
           </Column>
           <Column>
-            <Text style={missedTitle}>Your streak</Text>
+            <Text style={missedTitle}>Your Streak</Text>
             <Text style={missedDesc}>
               You had a {"{{last_streak}}"}-day streak going. Start a new one
               today.
@@ -115,7 +119,7 @@ export default function ReEngagementEmail() {
             <Text style={missedNum}>4</Text>
           </Column>
           <Column>
-            <Text style={missedTitle}>Your community</Text>
+            <Text style={missedTitle}>Your Community</Text>
             <Text style={missedDesc}>
               {"{{friend_activity}}"} of your friends have been active this
               week. {"{{active_challenges}}"} challenges are running now.
@@ -157,40 +161,28 @@ export default function ReEngagementEmail() {
       <Section style={ecosystemGrid}>
         <Row>
           <Column style={ecoCol}>
-            <Img src={IMAGES.ring} width="160" alt="Ring One" style={ecoImage} />
+            <Img src={IMAGES.ring} width="160" height="200" alt="Ring One in Aurora Gold, held in two hands" style={ecoImage} />
             <Text style={ecoName}>Ring One</Text>
-            <a href={`${BASE_URL}/shop/ring-one`} style={ecoShopLink}>Shop</a>
+            <a href={`${BASE_URL}/products/ring-one`} style={ecoShopLink}>Shop</a>
           </Column>
           <Column style={ecoCol}>
-            <Img src={IMAGES.scale} width="160" alt="The Scale" style={ecoImage} />
+            <Img src={IMAGES.scale} width="160" height="200" alt="The Scale on a wooden floor" style={ecoImage} />
             <Text style={ecoName}>The Scale</Text>
-            <a href={`${BASE_URL}/shop/the-scale`} style={ecoShopLink}>Shop</a>
+            <a href={`${BASE_URL}/products/scale`} style={ecoShopLink}>Shop</a>
           </Column>
           <Column style={ecoCol}>
-            <Img src={IMAGES.bp} width="160" alt="BP Monitor" style={ecoImage} />
+            <Img src={IMAGES.bp} width="160" height="200" alt="The BP Monitor" style={ecoImage} />
             <Text style={ecoName}>BP Monitor</Text>
-            <a href={`${BASE_URL}/shop/bp-monitor`} style={ecoShopLink}>Shop</a>
+            <a href={`${BASE_URL}/products/bp-monitor`} style={ecoShopLink}>Shop</a>
           </Column>
         </Row>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Testimonial ── */}
-      <Section style={testimonialSection}>
-        <Text style={testimonialQuote}>"</Text>
-        <Text style={testimonialText}>
-          I took a two-week break and was surprised how much data was waiting
-          for me when I came back. My health trends picked right up.
-        </Text>
-        <Text style={testimonialAuthor}>David M., member since 2024</Text>
-      </Section>
-
-      <Hr style={divider} />
-
       {/* ── Referral ── */}
       <Section style={referralCard}>
-        <Text style={referralHeading}>Bring a friend, restart together</Text>
+        <Text style={referralHeading}>Bring a Friend, Restart Together</Text>
         <Text style={referralText}>
           Getting back on track is easier with someone by your side. Invite
           a friend and hold each other accountable.
@@ -206,13 +198,13 @@ export default function ReEngagementEmail() {
 
       {/* ── CTA ── */}
       <Section style={ctaSection}>
-        <Text style={ctaHeading}>Jump back in</Text>
+        <Text style={ctaHeading}>Jump Back In</Text>
         <Text style={ctaText}>
           It only takes a minute to get back on track. Open the app,
           sync your devices, and you are good to go.
         </Text>
         <Section style={ctaCenter}>
-          <PrimaryButton href={BASE_URL}>
+          <PrimaryButton href={`${LINKS}/home`}>
             Open SeeMyHealth
           </PrimaryButton>
         </Section>
@@ -222,20 +214,19 @@ export default function ReEngagementEmail() {
 
       {/* ── App download ── */}
       <Section style={downloadSection}>
-        <Text style={downloadHeading}>Download the app</Text>
+        <Text style={downloadHeading}>Download the App</Text>
         <Text style={downloadText}>
-          Available on iOS and Android. Your health data syncs
-          automatically across all your devices.
+          For iPhone and Android.
         </Text>
         <Section style={{ textAlign: "center" as const, marginTop: "16px" }}>
           <Row>
             <Column align="center" style={storeCol}>
-              <Button href="https://apps.apple.com/app/seemyhealth" style={storeButton}>
+              <Button href={APP_STORE_URL} style={storeButton}>
                 App Store
               </Button>
             </Column>
             <Column align="center" style={storeCol}>
-              <Button href="https://play.google.com/store/apps/details?id=ai.seemyhealth" style={storeButton}>
+              <Button href={GOOGLE_PLAY_URL} style={storeButton}>
                 Google Play
               </Button>
             </Column>
@@ -243,14 +234,6 @@ export default function ReEngagementEmail() {
         </Section>
       </Section>
 
-      <Hr style={divider} />
-
-      <Text style={footerNote}>
-        Do not want these reminders?{" "}
-        <a href={`${BASE_URL}/settings/notifications`} style={linkStyle}>
-          Manage notification preferences
-        </a>
-      </Text>
 
     </EmailLayout>
   );
@@ -265,7 +248,7 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -489,7 +472,7 @@ const appPreviewCard = {
   border: "1px solid #1a1a1a",
 };
 
-const appPreviewImage = {
+const appPreviewImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -515,6 +498,7 @@ const ecoCol = {
 };
 
 const ecoImage = {
+  height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "8px",

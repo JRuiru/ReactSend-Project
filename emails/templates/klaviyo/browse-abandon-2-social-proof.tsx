@@ -1,228 +1,141 @@
-import {
-  Text,
-  Section,
-  Img,
-  Row,
-  Column,
-  Hr,
-  Button,
-} from "@react-email/components";
+import { Text, Section, Img, Row, Column, Hr, Link } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
+import { GetTheApp } from "../../components/CompleteYourSet";
+import { hiFirstName, money } from "../../components/klaviyo";
+import { PAGES, image, tagged } from "../../components/links";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const tag = (url: string) => tagged(url, "klaviyo", "browse-abandon-2");
 
-const IMAGES = {
-  hero: `${CDN}/lifestyle-celebration-toast/public`,
-  testimonial1: `${CDN}/ring-gold-hands-portrait/public`,
-  testimonial2: `${CDN}/scale-stepon-body-comp/public`,
-  testimonial3: `${CDN}/bottle-white-cafe-v2/public`,
-};
+const WHY: { title: string; text: string; link?: string; linkText?: string }[] = [
+  { title: "Everything in One App", text: "Sleep, readings, meals and mood land side by side, so you see how they connect." },
+  { title: "Yours to Share, or Not", text: "Share your history with your expert or anyone you choose, and switch them off whenever you like." },
+  { title: "Room for the Whole House", text: "Family profiles stay private, so everyone's readings stay their own." },
+  { title: "30-Day Returns", text: "Changed your mind? You have 30 days from delivery.", link: PAGES.shipping, linkText: "How returns work" },
+];
 
 export default function BrowseAbandonSocialProof() {
   return (
-    <EmailLayout preview="People are loving the product you viewed — see what they are saying.">
+    <EmailLayout marketing preview="Still on your mind? Here's how it fits into your day.">
 
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="Popular choice at SeeMyHealth"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>POPULAR CHOICE</Text>
-          <Text style={heroTitle}>People love this.</Text>
-        </Section>
-      </Section>
+      <Img
+        src={image("lifestyle-celebration-toast")}
+        width="480"
+        height="480"
+        alt="Friends raising a glass together"
+        style={heroImage}
+      />
 
-      {/* ── Heading ── */}
       <Section style={greetingSection}>
-        <Text style={heading}>
-          The {"{{ event.extra.ProductName }}"} is a customer favourite.
-        </Text>
+        <Text style={heading}>Still on Your Mind?</Text>
         <Text style={paragraph}>
-          Here is what people who bought it are saying.
+          {hiFirstName()} the {"{{ event.extra.ProductName }}"} is still here. Here&rsquo;s how it fits in with the rest of SeeMyHealth.
         </Text>
       </Section>
 
-      {/* ── Small Product Reminder Card ── */}
+      {/* The product they viewed, from Klaviyo's Viewed Product event */}
       <Section style={productCard}>
         <Row>
           <Column style={productImageCol}>
             <Img
               src={"{{ event.extra.ImageURL }}"}
               width="120"
+              height="120"
+              loading="lazy"
               alt={"{{ event.extra.ProductName }}"}
               style={productThumb}
             />
           </Column>
           <Column style={productInfoCol}>
             <Text style={productName}>{"{{ event.extra.ProductName }}"}</Text>
-            <Text style={productPrice}>{"${{ event.extra.Price|floatformat:2 }}"}</Text>
+            <Text style={productPrice}>{money("event.extra.Price")}</Text>
+            <Link href="{{ event.extra.URL }}" style={link}>
+              View product
+            </Link>
           </Column>
         </Row>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Testimonials ── */}
-      <Text style={sectionLabel}>CUSTOMER REVIEWS</Text>
-      <Text style={sectionHeading}>Real people. Real results.</Text>
+      <Text style={sectionLabel}>Why SeeMyHealth</Text>
 
-      {/* Testimonial 1 */}
-      <Section style={testimonialCard}>
-        <Img
-          src={IMAGES.testimonial1}
-          width="480"
-          alt="Ring One customer"
-          style={testimonialImage}
-        />
-        <Section style={testimonialBody}>
-          <Text style={stars}>&#9733;&#9733;&#9733;&#9733;&#9733;</Text>
-          <Text style={testimonialText}>
-            "Best health investment I have made. The data is clear, the app
-            is beautiful, and I actually use it every single day."
-          </Text>
-          <Text style={testimonialAuthor}>Alex P. — Verified Buyer</Text>
-        </Section>
-      </Section>
-
-      {/* Testimonial 2 */}
-      <Section style={testimonialCard}>
-        <Img
-          src={IMAGES.testimonial2}
-          width="480"
-          alt="Scale customer"
-          style={testimonialImage}
-        />
-        <Section style={testimonialBody}>
-          <Text style={stars}>&#9733;&#9733;&#9733;&#9733;&#9733;</Text>
-          <Text style={testimonialText}>
-            "Setup took literally 3 minutes. I was tracking within the hour.
-            The build quality is excellent and feels premium."
-          </Text>
-          <Text style={testimonialAuthor}>Nina K. — Verified Buyer</Text>
-        </Section>
-      </Section>
-
-      {/* Testimonial 3 */}
-      <Section style={testimonialCard}>
-        <Img
-          src={IMAGES.testimonial3}
-          width="480"
-          alt="Hydra One customer"
-          style={testimonialImage}
-        />
-        <Section style={testimonialBody}>
-          <Text style={stars}>&#9733;&#9733;&#9733;&#9733;&#9733;</Text>
-          <Text style={testimonialText}>
-            "I have tried other brands. This is the first one where the app
-            actually makes sense of the data instead of just showing numbers."
-          </Text>
-          <Text style={testimonialAuthor}>Tom H. — Verified Buyer</Text>
-        </Section>
+      <Section style={whyCard}>
+        {WHY.map((item) => (
+          <Row key={item.title} style={{ marginBottom: "14px" }}>
+            <Column style={{ width: "24px", verticalAlign: "top" }}>
+              <Text style={checkmark}>&#10003;</Text>
+            </Column>
+            <Column style={{ verticalAlign: "top", paddingLeft: "8px" }}>
+              <Text style={whyTitle}>{item.title}</Text>
+              <Text style={whyText}>
+                {item.text}
+                {item.link && (
+                  <>
+                    {" "}
+                    <Link href={tag(item.link)} style={link}>
+                      {item.linkText}
+                    </Link>
+                  </>
+                )}
+              </Text>
+            </Column>
+          </Row>
+        ))}
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Stats Row ── */}
-      <Section style={statsCard}>
-        <Row>
-          <Column style={statCol}>
-            <Text style={statNumber}>4.8/5</Text>
-            <Text style={statLabel}>RATING</Text>
-          </Column>
-          <Column style={statCol}>
-            <Text style={statNumber}>10K+</Text>
-            <Text style={statLabel}>OWNERS</Text>
-          </Column>
-          <Column style={statCol}>
-            <Text style={statNumber}>30d</Text>
-            <Text style={statLabel}>FREE RETURNS</Text>
-          </Column>
-        </Row>
-      </Section>
-
-      <Hr style={divider} />
-
-      {/* ── CTA ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href="{{ event.extra.URL }}">
-          Shop Now
-        </PrimaryButton>
+        <PrimaryButton href="{{ event.extra.URL }}">Take Another Look</PrimaryButton>
       </Section>
 
-      {/* ── Footer Note ── */}
-      <Text style={footerNote}>
-        You received this email because you recently browsed seemyhealth.ai.
-      </Text>
-
+      <GetTheApp source="klaviyo" />
     </EmailLayout>
   );
 }
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
+const heroImage = {
+  width: "100%",
+  height: "auto",
+  display: "block" as const,
   borderRadius: "12px",
-  overflow: "hidden" as const,
+  backgroundColor: "#141414",
   marginBottom: "32px",
 };
 
-const heroImage = {
-  width: "100%",
-  display: "block" as const,
+const greetingSection = { marginBottom: "8px" };
+
+const heading = { fontSize: "26px", fontWeight: "700" as const, color: "#f5f5f5", margin: "0 0 12px 0" };
+
+const paragraph = { fontSize: "16px", lineHeight: "26px", color: "#a3a3a3", margin: "0 0 24px 0" };
+
+const productCard = {
+  backgroundColor: "#141414",
   borderRadius: "12px",
+  padding: "16px",
+  border: "1px solid #1a1a1a",
 };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
+const productImageCol = { width: "136px", verticalAlign: "top" as const };
+
+const productThumb = {
+  borderRadius: "8px",
+  display: "block" as const,
+  backgroundColor: "#1f1f1f",
+  objectFit: "cover" as const,
 };
 
-const heroTagline = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#b3b3b3",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
+const productInfoCol = { verticalAlign: "middle" as const, paddingLeft: "8px" };
 
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
+const productName = { fontSize: "17px", fontWeight: "700" as const, color: "#f5f5f5", margin: "0 0 4px 0" };
 
-const greetingSection = {
-  marginBottom: "8px",
-};
+const productPrice = { fontSize: "16px", fontWeight: "700" as const, color: "#22c55e", margin: "0 0 8px 0" };
 
-const heading = {
-  fontSize: "26px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0 0 12px 0",
-};
-
-const paragraph = {
-  fontSize: "16px",
-  lineHeight: "26px",
-  color: "#a3a3a3",
-  margin: "0 0 8px 0",
-};
+const divider = { borderColor: "#1a1a1a", margin: "36px 0" };
 
 const sectionLabel = {
   fontSize: "11px",
@@ -230,146 +143,22 @@ const sectionLabel = {
   color: "#5e5e5e",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
-  margin: "0 0 8px 0",
+  margin: "0 0 16px 0",
 };
 
-const sectionHeading = {
-  fontSize: "22px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0 0 24px 0",
-  letterSpacing: "-0.3px",
-};
-
-const divider = {
-  borderColor: "#1a1a1a",
-  margin: "36px 0",
-};
-
-const ctaCenter = {
-  textAlign: "center" as const,
-  margin: "0",
-};
-
-// ── Product Reminder Card ──
-
-const productCard = {
+const whyCard = {
   backgroundColor: "#141414",
   borderRadius: "12px",
-  padding: "16px 20px",
+  padding: "20px 24px 8px",
   border: "1px solid #1a1a1a",
-  marginBottom: "16px",
 };
 
-const productImageCol = {
-  width: "120px",
-  verticalAlign: "middle" as const,
-};
+const checkmark = { margin: "0", fontSize: "14px", color: "#22c55e", fontWeight: "700" as const };
 
-const productThumb = {
-  width: "100%",
-  display: "block" as const,
-  borderRadius: "8px",
-};
+const whyTitle = { margin: "0 0 2px 0", fontSize: "14px", fontWeight: "600" as const, color: "#f5f5f5", lineHeight: "22px" };
 
-const productInfoCol = {
-  verticalAlign: "middle" as const,
-  paddingLeft: "16px",
-};
+const whyText = { margin: "0", fontSize: "14px", lineHeight: "22px", color: "#8a8a8a" };
 
-const productName = {
-  fontSize: "18px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0 0 4px 0",
-};
+const link = { fontSize: "13px", color: "#d4d4d4", textDecoration: "underline" };
 
-const productPrice = {
-  fontSize: "16px",
-  fontWeight: "700" as const,
-  color: "#22c55e",
-  margin: "0",
-};
-
-// ── Testimonial Cards ──
-
-const testimonialCard = {
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "16px",
-  border: "1px solid #1a1a1a",
-  backgroundColor: "#141414",
-};
-
-const testimonialImage = {
-  width: "100%",
-  display: "block" as const,
-};
-
-const testimonialBody = {
-  padding: "20px 24px 24px",
-};
-
-const stars = {
-  fontSize: "16px",
-  color: "#F97316",
-  letterSpacing: "2px",
-  margin: "0 0 8px 0",
-};
-
-const testimonialText = {
-  fontSize: "15px",
-  fontStyle: "italic" as const,
-  color: "#a3a3a3",
-  lineHeight: "24px",
-  margin: "0 0 12px 0",
-};
-
-const testimonialAuthor = {
-  fontSize: "13px",
-  color: "#525252",
-  fontWeight: "600" as const,
-  margin: "0",
-};
-
-// ── Stats ──
-
-const statsCard = {
-  backgroundColor: "#141414",
-  border: "1px solid #1a4d30",
-  borderRadius: "12px",
-  padding: "20px 16px",
-};
-
-const statCol = {
-  width: "33.33%",
-  textAlign: "center" as const,
-};
-
-const statNumber = {
-  fontSize: "22px",
-  fontWeight: "700" as const,
-  color: "#22c55e",
-  margin: "0 0 2px 0",
-  textAlign: "center" as const,
-};
-
-const statLabel = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#6b6b6b",
-  letterSpacing: "1px",
-  textTransform: "uppercase" as const,
-  margin: "0",
-  textAlign: "center" as const,
-};
-
-// ── Footer ──
-
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "32px 0 0 0",
-  lineHeight: "20px",
-};
+const ctaCenter = { textAlign: "center" as const, margin: "0" };

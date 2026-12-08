@@ -4,20 +4,20 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
-  IfField,
   SignOff,
-  Small,
   TransactionalLayout,
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_CREATED: a client has booked a service with the practice. */
+/** PROVIDER_BOOKING_CREATED: a client has booked a service with the expert. */
 export default function ProviderBookingCreatedEmail() {
   return (
-    <TransactionalLayout preview={`New booking from ${field("client_name")}`} title="For Providers">
+    <TransactionalLayout preview={`New booking from ${field("client_name")}`} title="For Experts">
       <Eyebrow>New booking</Eyebrow>
-      <Heading>{field("client_name")} has booked in.</Heading>
+      <Heading>{field("client_name")} Has Booked In</Heading>
+      <Greeting />
       <Body>A new booking has landed in your calendar. Here are the details.</Body>
 
       <DetailCard

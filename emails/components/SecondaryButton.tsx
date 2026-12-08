@@ -7,7 +7,7 @@ interface SecondaryButtonProps {
 }
 
 export const SecondaryButton = ({ href, children }: SecondaryButtonProps) => (
-  <Button href={href} style={button}>
+  <Button href={href} style={button} className="secondary-btn">
     {children}
   </Button>
 );
@@ -22,6 +22,8 @@ const button = {
   textDecoration: "none",
   textAlign: "center" as const,
   display: "inline-block",
+  boxSizing: "border-box" as const,
+  maxWidth: "100%",
   border: "1px solid #333333",
   letterSpacing: "0.5px",
   textTransform: "uppercase" as const,

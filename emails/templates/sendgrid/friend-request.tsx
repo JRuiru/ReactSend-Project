@@ -8,11 +8,12 @@ import {
   Button,
 } from "@react-email/components";
 import * as React from "react";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../components/links";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const LINKS = "https://links.seemyhealth.ai";
 
 const IMAGES = {
   hero: `${CDN}/lifestyle-friends-bar/public`,
@@ -27,18 +28,19 @@ export default function FriendRequestEmail() {
         <Img
           src={IMAGES.hero}
           width="560"
-          alt="Friend request"
+          height="560"
+          alt="Friends catching up together"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroLabel}>FRIEND REQUEST</Text>
-          <Text style={heroTitle}>Someone wants to connect.</Text>
+          <Text style={heroTitle}>Someone Wants to Connect</Text>
         </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        Hey {"{{first_name}}"},
+        {"Hey{{#if first_name}} {{first_name}}{{/if}},"}
       </Text>
       <Text style={paragraph}>
         <strong style={{ color: "#f5f5f5" }}>{"{{requester_name}}"}</strong> sent
@@ -82,14 +84,9 @@ export default function FriendRequestEmail() {
 
       {/* ── Actions ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/friends/accept/{{request_id}}`}>
-          Accept Request
+        <PrimaryButton href={`${LINKS}/connections/requests`}>
+          See the Request
         </PrimaryButton>
-      </Section>
-      <Section style={ctaSecondary}>
-        <Button href={`${BASE_URL}/friends/decline/{{request_id}}`} style={declineButton}>
-          Decline
-        </Button>
       </Section>
 
       <Hr style={divider} />
@@ -104,7 +101,7 @@ export default function FriendRequestEmail() {
 
       {/* ── What you can do together ── */}
       <Section style={togetherCard}>
-        <Text style={togetherHeading}>Better together</Text>
+        <Text style={togetherHeading}>Better Together</Text>
 
         <Section style={togetherItem}>
           <Row>
@@ -112,7 +109,7 @@ export default function FriendRequestEmail() {
               <Text style={togetherNum}>1</Text>
             </Column>
             <Column>
-              <Text style={togetherTitle}>Join challenges</Text>
+              <Text style={togetherTitle}>Join Challenges</Text>
               <Text style={togetherDesc}>
                 Compete in health challenges and push each other to do more.
               </Text>
@@ -126,7 +123,7 @@ export default function FriendRequestEmail() {
               <Text style={togetherNum}>2</Text>
             </Column>
             <Column>
-              <Text style={togetherTitle}>Share milestones</Text>
+              <Text style={togetherTitle}>Share Milestones</Text>
               <Text style={togetherDesc}>
                 Celebrate achievements and streaks on each other's feed.
               </Text>
@@ -161,12 +158,12 @@ export default function FriendRequestEmail() {
         <Section style={downloadStoreRow}>
           <Row>
             <Column align="center" style={downloadStoreCol}>
-              <Button href="https://apps.apple.com/app/seemyhealth" style={downloadStoreButton}>
+              <Button href={APP_STORE_URL} style={downloadStoreButton}>
                 App Store
               </Button>
             </Column>
             <Column align="center" style={downloadStoreCol}>
-              <Button href="https://play.google.com/store/apps/details?id=ai.seemyhealth" style={downloadStoreButton}>
+              <Button href={GOOGLE_PLAY_URL} style={downloadStoreButton}>
                 Google Play
               </Button>
             </Column>
@@ -187,7 +184,7 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -247,7 +244,7 @@ const requesterCard = {
   border: "1px solid #1a1a1a",
 };
 
-const avatarImage = {
+const avatarImage = { backgroundColor: "#141414", height: "auto",
   borderRadius: "50%",
   display: "block" as const,
   margin: "0 auto 12px auto",

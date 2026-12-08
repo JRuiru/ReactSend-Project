@@ -11,12 +11,11 @@ import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { PAGES, SITE, image, tagged } from "../../components/links";
 
 const IMAGES = {
-  hero: `${CDN}/scale-pro-athlete-gym/public`,
-  scalePro: `${CDN}/scale-pro-lifestyle-v1/public`,
+  hero: image("app-hero-triple-phones"),
+  scalePro: image("scale-pro-athlete-gym"),
 };
 
 const DEVICE_COLORS = {
@@ -25,30 +24,26 @@ const DEVICE_COLORS = {
 
 export default function WinbackWhatsNew() {
   return (
-    <EmailLayout preview="New devices, new features, new reasons to come back.">
+    <EmailLayout marketing preview="New devices, new things in the app, and a good reason to come back.">
 
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="Scale Pro in the gym"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WHAT'S NEW</Text>
-          <Text style={heroTitle}>A lot has changed.</Text>
-        </Section>
-      </Section>
+      {/* ── Hero ── */}
+      <Img
+        src={IMAGES.hero}
+        width="480"
+        height="360"
+        alt="The SeeMyHealth app on three phones"
+        style={heroImage}
+      />
 
       {/* ── Heading ── */}
       <Section style={greetingSection}>
+        <Text style={eyebrow}>What's New</Text>
         <Text style={heading}>
-          A lot has changed since your last visit.
+          Here's What's New
         </Text>
         <Text style={paragraph}>
-          We have been busy building new devices and features. Here is a
-          quick look at what is new in the SeeMyHealth ecosystem.
+          We've been busy with new devices and new things in the app. Here's
+          a quick look.
         </Text>
       </Section>
 
@@ -56,18 +51,24 @@ export default function WinbackWhatsNew() {
 
       {/* ── NEW Scale Pro ── */}
       <Section style={deviceCard}>
-        <Img src={IMAGES.scalePro} width="480" alt="Scale Pro lifestyle" style={deviceImage} />
+        <Img
+          src={IMAGES.scalePro}
+          width="480"
+          height="270"
+          alt="An athlete using The Scale Pro in the gym"
+          style={deviceImage}
+        />
         <Section style={deviceBody}>
           <Text style={newBadge}>NEW</Text>
-          <Text style={deviceName}>Scale Pro</Text>
+          <Text style={deviceName}>The Scale Pro</Text>
           <Text style={deviceDesc}>
-            Our most advanced body composition scale. Professional-level
-            accuracy with 50+ metrics, Wi-Fi connectivity, and multi-user
-            support.
+            32 body metrics through 8 electrodes and pull-out handles, with
+            fat and muscle for each arm, each leg and your trunk. Unlimited
+            profiles, each one private.
           </Text>
           <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/scale-pro`} style={deviceButton(DEVICE_COLORS.scale)}>
-              Explore Scale Pro
+            <Button href={tagged(`${SITE}/products/scale-pro`, "klaviyo", "winback-2")} style={deviceButton(DEVICE_COLORS.scale)}>
+              Explore The Scale Pro
             </Button>
           </Section>
         </Section>
@@ -89,8 +90,8 @@ export default function WinbackWhatsNew() {
               </Column>
               <Column>
                 <Text style={checkText}>
-                  <strong style={{ color: "#f5f5f5" }}>Weekly Health Reports</strong> — Automated
-                  insights delivered every Sunday
+                  <strong style={{ color: "#f5f5f5" }}>Groups:</strong> find people
+                  who care about the same things, and meet up at their events
                 </Text>
               </Column>
             </Row>
@@ -103,8 +104,8 @@ export default function WinbackWhatsNew() {
               </Column>
               <Column>
                 <Text style={checkText}>
-                  <strong style={{ color: "#f5f5f5" }}>Community Challenges</strong> — Compete
-                  with friends and other users
+                  <strong style={{ color: "#f5f5f5" }}>Challenges:</strong> take one
+                  on with friends and the community
                 </Text>
               </Column>
             </Row>
@@ -117,8 +118,8 @@ export default function WinbackWhatsNew() {
               </Column>
               <Column>
                 <Text style={checkText}>
-                  <strong style={{ color: "#f5f5f5" }}>Health Journal</strong> — Log mood,
-                  energy, and daily notes
+                  <strong style={{ color: "#f5f5f5" }}>Journal:</strong> your mood,
+                  your day and voice notes, all in one place
                 </Text>
               </Column>
             </Row>
@@ -131,8 +132,8 @@ export default function WinbackWhatsNew() {
               </Column>
               <Column>
                 <Text style={checkText}>
-                  <strong style={{ color: "#f5f5f5" }}>Improved Dashboard</strong> — Redesigned
-                  for clarity and speed
+                  <strong style={{ color: "#f5f5f5" }}>Family:</strong> share what you
+                  choose with the people you choose
                 </Text>
               </Column>
             </Row>
@@ -142,16 +143,8 @@ export default function WinbackWhatsNew() {
 
       <Hr style={divider} />
 
-      {/* ── Social Proof ── */}
-      <Section style={socialProofSection}>
-        <Text style={socialProofNumber}>10,000+</Text>
-        <Text style={socialProofText}>
-          people tracking their health with SeeMyHealth
-        </Text>
-      </Section>
-
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
+        <PrimaryButton href={tagged(PAGES.shop, "klaviyo", "winback-2")}>
           Shop Now
         </PrimaryButton>
       </Section>
@@ -162,43 +155,22 @@ export default function WinbackWhatsNew() {
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
+  backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
+const eyebrow = {
   fontSize: "11px",
   fontWeight: "600" as const,
-  color: "#b3b3b3",
+  color: "#8a8a8a",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
+  margin: "0 0 6px 0",
 };
 
 const greetingSection = {
@@ -250,7 +222,10 @@ const deviceCard = {
 
 const deviceImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
+  borderRadius: "12px 12px 0 0",
+  backgroundColor: "#141414",
 };
 
 const deviceBody = {
@@ -344,21 +319,3 @@ const checkText = {
 
 // ── Social proof ──
 
-const socialProofSection = {
-  textAlign: "center" as const,
-  padding: "8px 0",
-};
-
-const socialProofNumber = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
-const socialProofText = {
-  fontSize: "14px",
-  color: "#6b6b6b",
-  margin: "4px 0 0 0",
-};

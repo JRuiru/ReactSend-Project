@@ -3,6 +3,7 @@ import {
   Body,
   Cta,
   Eyebrow,
+  Greeting,
   Heading,
   SignOff,
   Small,
@@ -17,21 +18,18 @@ import {
  */
 export default function ShopAccountConnectEmail() {
   return (
-    <TransactionalLayout preview="Connect the SeeMyHealth shop to your app in one tap.">
+    <TransactionalLayout preview="Connect your SeeMyHealth shop account to the app in one tap.">
       <Eyebrow>Your shop account</Eyebrow>
-      <Heading>Let's join the dots.</Heading>
+      <Heading>Connect Your Shop Account</Heading>
+      <Greeting />
       <Body>
-        You signed in with Apple and kept your email private (good call). It does mean we can't tell
-        which shop account is yours, so tap below, sign in to the shop with the email you use there,
-        and we'll connect the two.
+        You signed in with Apple and kept your email private, so we can't tell which shop account is
+        yours. Tap below, sign in to the shop with the email you use there, and we'll connect the two.
       </Body>
 
       <Cta href={field("action_url")}>Connect My Shop Account</Cta>
 
-      <Body>
-        Once they're connected, your orders, your devices and any Premium discounts all live in one
-        place.
-      </Body>
+      <Body>Once they're connected, your orders, devices and Premium discounts live in one place.</Body>
       <Small>
         This link works once and lasts seven days. Missed it? Connect any time from the app, in
         Account, Shop Account.

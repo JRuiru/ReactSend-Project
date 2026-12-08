@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "email dev --dir emails",
     "build": "email export --dir emails --outDir dist",
+    "links": "tsx scripts/links.ts",
+    "check": "tsc --noEmit && tsx scripts/preview.ts && tsx scripts/links.ts --check",
     "deploy": "tsx scripts/deploy.ts",
     "deploy:klaviyo": "tsx scripts/deploy-klaviyo.ts",
     "test-send": "tsx scripts/test-send.ts"
@@ -19,7 +21,10 @@
     "@react-email/render": "^2.0.8",
     "@sendgrid/client": "^8.1.6",
     "@sendgrid/mail": "^8.1.6",
+    "dom-serializer": "^2.0.0",
+    "domhandler": "^5.0.3",
     "dotenv": "^17.4.2",
+    "htmlparser2": "^8.0.2",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },

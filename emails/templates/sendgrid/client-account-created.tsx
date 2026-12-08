@@ -3,6 +3,7 @@ import {
   Body,
   Cta,
   Eyebrow,
+  Greeting,
   Heading,
   SignOff,
   Small,
@@ -10,23 +11,22 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_ACCOUNT_CREATED: a practice made an account for this person at the counter. */
+/** CLIENT_ACCOUNT_CREATED: a centre made an account for this person at the counter. */
 export default function ClientAccountCreatedEmail() {
   return (
-    <TransactionalLayout preview="Your account is ready. A couple of taps and it's all yours.">
+    <TransactionalLayout preview="Your SeeMyHealth account is ready. Finish setting up in a couple of taps.">
       <Eyebrow>Your account is ready</Eyebrow>
-      <Heading>Hi {field("client_name")}, we saved you a seat.</Heading>
+      <Heading>Your Account Is Ready</Heading>
+      <Greeting />
       <Body>
-        Your SeeMyHealth account has been set up for you
-        {"{{#if practice_name}}"} by {field("practice_name")}{"{{/if}}"}. All that's left
-        is the fun part: pick how you'll sign in and make it yours.
+        {"{{#if centre_name}}"}{field("centre_name")} has set up{"{{else}}"}We've set up{"{{/if}}"} a
+        SeeMyHealth account for you. Pick how you'd like to sign in and it's all yours.
       </Body>
 
       <Cta href={field("action_url")}>Finish Setting Up</Cta>
 
       <Body>
-        Once you're in, your bookings and follow-ups sit right next to your sleep, meals and mood, all
-        in one app. No new paperwork, promise.
+        Once you're in, your bookings sit right beside your sleep, meals and mood, all in one app.
       </Body>
       <Small>
         Weren't expecting this? Nothing happens until you finish setting up, so you can simply ignore

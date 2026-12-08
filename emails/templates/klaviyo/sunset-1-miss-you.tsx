@@ -12,21 +12,21 @@ import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { hiFirstName } from "../../components/klaviyo";
+import { PAGES, image, tagged } from "../../components/links";
 
 export default function SunsetMissYou() {
   return (
-    <EmailLayout preview="We noticed you haven't opened our emails — want to stay connected?">
+    <EmailLayout marketing preview="We haven't heard from you in a while. Want to keep getting our emails?">
 
       {/* ── Hero ── */}
-      <Section style={heroSection}>
-        <Img src={`${CDN}/ring-app-bedside-miss-you/public`} width="560" alt="We miss you" style={heroImage} />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WE MISS YOU</Text>
-          <Text style={heroTitle}>Still there?</Text>
-        </Section>
-      </Section>
+      <Img
+        src={image("ring-sleeping")}
+        width="480"
+        height="480"
+        alt="Someone asleep wearing Ring One"
+        style={heroImage}
+      />
 
       {/* ── Badge ── */}
       <Section style={badgeWrapper}>
@@ -38,24 +38,24 @@ export default function SunsetMissYou() {
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
         <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, we want to respect your inbox.
+          We Want to Respect Your Inbox
         </Text>
         <Text style={paragraph}>
-          We noticed you haven't opened our emails in a while. We only want to
-          send you content you actually want. Let us know if you'd like to stay
-          connected.
+          {hiFirstName()} you haven't opened our emails in a while, and we
+          only want to send what you'd like to read. Let us know if you'd like
+          to stay connected.
         </Text>
       </Section>
 
       {/* ── Stay Connected Card ── */}
       <Section style={stayCard}>
-        <Text style={stayTitle}>Want to keep hearing from us?</Text>
+        <Text style={stayTitle}>Want to Keep Hearing From Us?</Text>
         <Text style={stayDesc}>
-          Click below to stay on our list. You'll continue getting product
-          updates, health tips, and exclusive offers.
+          Tap below to stay on our list. You'll keep getting product news,
+          device tips and our offers.
         </Text>
         <Section style={ctaCenter}>
-          <PrimaryButton href={`${BASE_URL}/shop`}>
+          <PrimaryButton href={tagged(PAGES.shop, "klaviyo", "sunset-1-stay")}>
             Yes, Keep Me Subscribed
           </PrimaryButton>
         </Section>
@@ -65,7 +65,7 @@ export default function SunsetMissYou() {
 
       {/* ── What You'll Get ── */}
       <Text style={sectionLabel}>WHAT YOU'LL GET</Text>
-      <Text style={sectionHeading}>Reasons to stay.</Text>
+      <Text style={sectionHeading}>Reasons to Stay</Text>
 
       <Section style={checklistCard}>
         <Section style={checklistItem}>
@@ -74,9 +74,9 @@ export default function SunsetMissYou() {
               <Text style={checkmark}>&#10003;</Text>
             </Column>
             <Column>
-              <Text style={checkTitle}>New product launches</Text>
+              <Text style={checkTitle}>New Devices</Text>
               <Text style={checkDesc}>
-                Be the first to know when new devices drop.
+                Hear about new devices when they arrive.
               </Text>
             </Column>
           </Row>
@@ -88,9 +88,9 @@ export default function SunsetMissYou() {
               <Text style={checkmark}>&#10003;</Text>
             </Column>
             <Column>
-              <Text style={checkTitle}>Exclusive offers</Text>
+              <Text style={checkTitle}>Offers</Text>
               <Text style={checkDesc}>
-                Subscriber-only discounts and early access deals.
+                Our discounts, whenever we run them.
               </Text>
             </Column>
           </Row>
@@ -102,9 +102,9 @@ export default function SunsetMissYou() {
               <Text style={checkmark}>&#10003;</Text>
             </Column>
             <Column>
-              <Text style={checkTitle}>Health tips</Text>
+              <Text style={checkTitle}>Device Tips</Text>
               <Text style={checkDesc}>
-                Wellness advice and device tutorials to level up your health.
+                Short guides to getting more from your devices and the app.
               </Text>
             </Column>
           </Row>
@@ -116,9 +116,9 @@ export default function SunsetMissYou() {
               <Text style={checkmark}>&#10003;</Text>
             </Column>
             <Column>
-              <Text style={checkTitle}>Early access</Text>
+              <Text style={checkTitle}>What's New in the App</Text>
               <Text style={checkDesc}>
-                Get new features and beta access before anyone else.
+                The features we've added, in a line or two.
               </Text>
             </Column>
           </Row>
@@ -133,56 +133,19 @@ export default function SunsetMissYou() {
         you from our list to keep things clean. No hard feelings.
       </Text>
 
-      <Hr style={divider} />
-
-      {/* ── Footer Note ── */}
-      <Text style={footerNote}>
-        You received this email because you're subscribed to SeeMyHealth emails.
-      </Text>
-
     </EmailLayout>
   );
 }
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
-};
-
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
-  fontSize: "11px",
-  fontWeight: "600" as const,
-  color: "#b3b3b3",
-  letterSpacing: "3px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "28px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.3px",
+  backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
 const badgeWrapper = {
@@ -333,10 +296,3 @@ const italicNote = {
   fontStyle: "italic" as const,
 };
 
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "0",
-  lineHeight: "20px",
-};

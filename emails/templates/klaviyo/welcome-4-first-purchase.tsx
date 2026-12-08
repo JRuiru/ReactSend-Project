@@ -1,241 +1,188 @@
-import {
-  Text,
-  Section,
-  Img,
-  Row,
-  Column,
-  Hr,
-  Button,
-} from "@react-email/components";
+import { Text, Section, Img, Row, Column, Hr, Button, Link } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
+import { COUPONS, coupon, hiFirstName } from "../../components/klaviyo";
+import {
+  APP_STORE_URL,
+  DEVICES,
+  type DeviceKey,
+  GOOGLE_PLAY_URL,
+  IMAGES as LIBRARY,
+  PAGES,
+  image,
+  tagged,
+} from "../../components/links";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const SOURCE = "welcome-4";
 
 const IMAGES = {
-  hero: `${CDN}/ring-gold-shh-portrait/public`,
-  ring: `${CDN}/ring-gold-woman-casual/public`,
-  scale: `${CDN}/scale-bathroom-stepon-v3/public`,
-  hydra: `${CDN}/bottle-black-gym-v2/public`,
-  bp: `${CDN}/bp-breakfast-reading/public`,
-  appScreens: `${CDN}/app-goals-achieved/public`,
+  hero: { src: image("ring-gold-shh-portrait"), width: 480, height: 600 },
+  app: { src: image("app-hero-triple-phones"), width: 480, height: 360 },
 };
 
-const DEVICE_COLORS = {
+const DEVICE_COLORS: Record<DeviceKey, string> = {
   ring: "#F97316",
   scale: "#3B82F6",
   bp: "#EF4444",
   hydra: "#06B6D4",
+  hema: "#A855F7",
 };
+
+const SHOWN: DeviceKey[] = ["ring", "scale", "hydra"];
+
+/** The welcome coupon (Klaviyo coupon WELCOME10): 10% off. Keep this figure in step with the coupon. */
+const OFFER = "10%";
 
 export default function WelcomeFirstPurchase() {
   return (
-    <EmailLayout preview="Your exclusive welcome offer is waiting — don't miss out." title="Your Offer">
-
+    <EmailLayout marketing preview={`Your welcome offer: ${OFFER} off your first order.`} title="Your Offer">
       {/* ── Hero ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="Exclusive offer for you"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>EXCLUSIVE OFFER</Text>
-          <Text style={heroTitle}>Just for you.</Text>
-        </Section>
-      </Section>
+      <Img
+        src={IMAGES.hero.src}
+        width={IMAGES.hero.width}
+        height={IMAGES.hero.height}
+        alt="Ring One in Aurora Gold, worn on a finger held to the lips"
+        style={heroImage}
+      />
 
       {/* ── Greeting ── */}
       <Section style={{ marginBottom: "8px" }}>
-        <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, ready to start?
-        </Text>
+        <Text style={eyebrow}>Welcome Offer</Text>
+        <Text style={heading}>Ready When You Are</Text>
         <Text style={paragraph}>
-          We&rsquo;ve saved a special welcome offer just for you. This is your chance to start your health journey with SeeMyHealth at a discount.
+          {hiFirstName()} here's {OFFER} off your first SeeMyHealth order, whenever you're ready to
+          start.
         </Text>
       </Section>
 
       {/* ── Discount Card ── */}
       <Section style={discountCard}>
         <Text style={discountLabel}>WELCOME OFFER</Text>
-        <Text style={discountAmount}>10% OFF</Text>
-        <Text style={discountDesc}>
-          Your first order. Use this code at checkout &mdash; it expires in 7 days.
-        </Text>
+        <Text style={discountAmount}>{OFFER} OFF</Text>
+        <Text style={discountDesc}>Your first order. Enter this code at checkout.</Text>
         <Section style={couponBox}>
-          <Text style={couponCode}>{"{{ coupon_code }}"}</Text>
+          <Text style={couponCode}>{coupon(COUPONS.welcome)}</Text>
         </Section>
-        <Text style={discountNote}>
-          One-time use. Cannot be combined with other offers.
-        </Text>
+        <Text style={discountNote}>This code is yours alone.</Text>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Most Popular ── */}
-      <Text style={sectionLabel}>MOST POPULAR</Text>
-      <Text style={sectionHeading}>Our bestselling devices.</Text>
+      {/* ── Where to start ── */}
+      <Text style={sectionLabel}>Where to Start</Text>
+      <Text style={sectionHeading}>Pick the Part of Your Day</Text>
       <Text style={sectionSubtext}>
-        Each one tracks a different part of your health. Pick one &mdash; or build the full ecosystem.
+        Each device looks after something different. Start with one and add the rest whenever you
+        like.
       </Text>
 
-      {/* Ring One */}
-      <Section style={deviceCard}>
-        <Img src={IMAGES.ring} width="480" alt="Ring One in Aurora Gold" style={deviceImage} />
-        <Section style={deviceBody}>
-          <Text style={deviceBadge(DEVICE_COLORS.ring)}>WEARABLE</Text>
-          <Text style={deviceName}>Ring One</Text>
-          <Text style={deviceDesc}>
-            Sleep, heart rate, HRV, SpO2, and activity tracking. Our most popular device.
-          </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/ring-one`} style={deviceButton(DEVICE_COLORS.ring)}>
-              Shop Ring One
-            </Button>
+      {SHOWN.map((key) => {
+        const d = DEVICES[key];
+        const img = LIBRARY[key];
+        const href = tagged(d.url, "klaviyo", SOURCE);
+        return (
+          <Section key={key} style={deviceCard}>
+            <Row>
+              <Column style={deviceImageCol}>
+                <Link href={href}>
+                  <Img src={img.src} width="140" height="175" alt={img.alt} style={deviceImage} />
+                </Link>
+              </Column>
+              <Column style={deviceBody}>
+                <Text style={deviceName}>{d.name}</Text>
+                <Text style={deviceDesc}>{d.line}</Text>
+                <Button href={href} style={deviceButton(DEVICE_COLORS[key])}>
+                  Have a Look
+                </Button>
+              </Column>
+            </Row>
           </Section>
-        </Section>
-      </Section>
+        );
+      })}
 
-      {/* The Scale */}
-      <Section style={deviceCard}>
-        <Img src={IMAGES.scale} width="480" alt="The Scale in bathroom" style={deviceImage} />
-        <Section style={deviceBody}>
-          <Text style={deviceBadge(DEVICE_COLORS.scale)}>BODY COMPOSITION</Text>
-          <Text style={deviceName}>The Scale</Text>
-          <Text style={deviceDesc}>
-            Full body composition analysis. Weight, body fat, muscle mass, and 50+ metrics.
-          </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/scale`} style={deviceButton(DEVICE_COLORS.scale)}>
-              Shop The Scale
-            </Button>
-          </Section>
-        </Section>
-      </Section>
-
-      {/* Hydra One */}
-      <Section style={deviceCard}>
-        <Img src={IMAGES.hydra} width="480" alt="Hydra One at the gym" style={deviceImage} />
-        <Section style={deviceBody}>
-          <Text style={deviceBadge(DEVICE_COLORS.hydra)}>HYDRATION</Text>
-          <Text style={deviceName}>Hydra One</Text>
-          <Text style={deviceDesc}>
-            Smart bottle that tracks every sip. Stay hydrated with real-time tracking and daily goals.
-          </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/hydra-one`} style={deviceButton(DEVICE_COLORS.hydra)}>
-              Shop Hydra One
-            </Button>
-          </Section>
-        </Section>
-      </Section>
+      <Text style={rangeLine}>
+        <Link href={tagged(PAGES.shop, "klaviyo", SOURCE)} style={rangeLink}>
+          See all six devices
+        </Link>
+      </Text>
 
       <Hr style={divider} />
 
-      {/* ── Free shipping + guarantee ── */}
+      {/* ── Shipping, returns, warranty (as the site states them) ── */}
       <Section style={guaranteeRow}>
         <Row>
           <Column style={guaranteeCol}>
             <Text style={guaranteeIcon}>&#10003;</Text>
-            <Text style={guaranteeTitle}>Free Shipping</Text>
-            <Text style={guaranteeDesc}>Every order, no minimum.</Text>
+            <Link href={tagged(PAGES.shipping, "klaviyo", SOURCE)} style={guaranteeTitle}>
+              Free Shipping on Qualifying Orders
+            </Link>
           </Column>
           <Column style={guaranteeCol}>
             <Text style={guaranteeIcon}>&#10003;</Text>
-            <Text style={guaranteeTitle}>30-Day Returns</Text>
-            <Text style={guaranteeDesc}>Try it risk-free.</Text>
+            <Link href={tagged(PAGES.shipping, "klaviyo", SOURCE)} style={guaranteeTitle}>
+              30-Day Returns
+            </Link>
           </Column>
           <Column style={guaranteeCol}>
             <Text style={guaranteeIcon}>&#10003;</Text>
-            <Text style={guaranteeTitle}>1-Year Warranty</Text>
-            <Text style={guaranteeDesc}>Every device covered.</Text>
+            <Link href={tagged(PAGES.warranty, "klaviyo", SOURCE)} style={guaranteeTitle}>
+              1-Year Limited Warranty
+            </Link>
           </Column>
         </Row>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Social Proof ── */}
-      <Section style={socialSection}>
-        <Text style={socialNumber}>10,000+</Text>
-        <Text style={socialText}>people tracking their health with SeeMyHealth</Text>
-      </Section>
-
-      <Hr style={divider} />
-
       {/* ── App teaser ── */}
       <Img
-        src={IMAGES.appScreens}
-        width="480"
-        alt="SeeMyHealth app"
+        src={IMAGES.app.src}
+        width={IMAGES.app.width}
+        height={IMAGES.app.height}
+        alt={LIBRARY.app.alt}
         style={fullImage}
       />
       <Section style={{ textAlign: "center" as const, marginTop: "16px" }}>
-        <Text style={sectionHeading}>All your data. One app.</Text>
+        <Text style={sectionHeading}>All Your Data, One App</Text>
         <Text style={sectionSubtext}>
-          Download the SeeMyHealth app so it&rsquo;s ready when your devices arrive.
+          Get the SeeMyHealth app now so it's ready when your devices arrive.{" "}
+          <Link href={APP_STORE_URL} style={rangeLink}>
+            App Store
+          </Link>{" "}
+          ·{" "}
+          <Link href={GOOGLE_PLAY_URL} style={rangeLink}>
+            Google Play
+          </Link>
         </Text>
       </Section>
 
       {/* ── Final CTA ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
-          Shop Now &mdash; 10% Off
-        </PrimaryButton>
+        <PrimaryButton href={tagged(PAGES.shop, "klaviyo", SOURCE)}>Use My {OFFER} Off</PrimaryButton>
       </Section>
-
-      {/* Spacer */}
-      <Section style={{ height: "16px" }} />
-
-      <Text style={footerNote}>
-        You received this email because you created an account at seemyhealth.ai. This is the final email in our welcome series.
-      </Text>
     </EmailLayout>
   );
 }
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
+  backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
+const eyebrow = {
   fontSize: "11px",
   fontWeight: "600" as const,
   color: "#22c55e",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
+  margin: "0 0 6px 0",
 };
 
 const heading = {
@@ -348,56 +295,64 @@ const discountNote = {
 
 const deviceCard = {
   borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "16px",
   border: "1px solid #1a1a1a",
   backgroundColor: "#141414",
+  padding: "12px",
+  marginBottom: "12px",
+};
+
+const deviceImageCol = {
+  width: "152px",
+  verticalAlign: "top" as const,
 };
 
 const deviceImage = {
-  width: "100%",
   display: "block" as const,
+  borderRadius: "8px",
+  backgroundColor: "#1f1f1f",
 };
 
 const deviceBody = {
-  padding: "20px 24px 24px",
+  verticalAlign: "top" as const,
+  paddingLeft: "8px",
 };
 
-const deviceBadge = (color: string) => ({
-  fontSize: "10px",
-  fontWeight: "700" as const,
-  color: color,
-  letterSpacing: "2px",
-  margin: "0 0 8px 0",
-  textTransform: "uppercase" as const,
-});
-
 const deviceName = {
-  fontSize: "20px",
+  fontSize: "18px",
   fontWeight: "700" as const,
   color: "#f5f5f5",
-  margin: "0 0 8px 0",
+  margin: "4px 0 6px 0",
 };
 
 const deviceDesc = {
   fontSize: "14px",
-  lineHeight: "22px",
+  lineHeight: "21px",
   color: "#8a8a8a",
-  margin: "0",
+  margin: "0 0 12px 0",
 };
 
 const deviceButton = (color: string) => ({
   backgroundColor: color,
   color: "#ffffff",
-  padding: "10px 22px",
-  borderRadius: "50px",
+  padding: "8px 18px",
+  borderRadius: "12px",
   fontSize: "12px",
   fontWeight: "600" as const,
   textDecoration: "none",
   display: "inline-block",
   letterSpacing: "0.5px",
-  textTransform: "uppercase" as const,
 });
+
+const rangeLine = {
+  fontSize: "14px",
+  textAlign: "center" as const,
+  margin: "8px 0 0 0",
+};
+
+const rangeLink = {
+  color: "#d4d4d4",
+  textDecoration: "underline",
+};
 
 // ── Guarantee ──
 
@@ -412,6 +367,7 @@ const guaranteeCol = {
   width: "33.33%",
   textAlign: "center" as const,
   verticalAlign: "top" as const,
+  padding: "0 4px",
 };
 
 const guaranteeIcon = {
@@ -423,51 +379,16 @@ const guaranteeIcon = {
 };
 
 const guaranteeTitle = {
-  margin: "0 0 2px 0",
   fontSize: "13px",
   fontWeight: "600" as const,
   color: "#f5f5f5",
-  textAlign: "center" as const,
-};
-
-const guaranteeDesc = {
-  margin: "0",
-  fontSize: "11px",
-  color: "#6b6b6b",
-  textAlign: "center" as const,
-};
-
-// ── Social proof ──
-
-const socialSection = {
-  textAlign: "center" as const,
-  padding: "8px 0",
-};
-
-const socialNumber = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
-const socialText = {
-  fontSize: "14px",
-  color: "#6b6b6b",
-  margin: "4px 0 0 0",
+  textDecoration: "none",
 };
 
 const fullImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
-};
-
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "16px 0 0 0",
-  lineHeight: "20px",
+  backgroundColor: "#141414",
 };

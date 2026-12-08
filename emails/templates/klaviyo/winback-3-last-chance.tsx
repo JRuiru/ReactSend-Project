@@ -6,46 +6,41 @@ import {
   Column,
   Hr,
   Button,
+  Link,
 } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { SecondaryButton } from "../../components/SecondaryButton";
-
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { COUPONS, coupon, hiFirstName } from "../../components/klaviyo";
+import { DEVICES, PAGES, image, tagged } from "../../components/links";
 
 const IMAGES = {
-  hero: `${CDN}/ring-gold-shh-portrait/public`,
-  ringProduct: `${CDN}/ring-gold-woman-casual/public`,
+  hero: image("ring-gold-shh-portrait"),
+  ringProduct: image("ring-gold-woman-casual"),
 };
 
 export default function WinbackLastChance() {
   return (
-    <EmailLayout preview="We have a special offer to welcome you back — don't miss it.">
+    <EmailLayout marketing preview="15% off your next order, to welcome you back.">
 
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="Welcome back to SeeMyHealth"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>WELCOME BACK OFFER</Text>
-          <Text style={heroTitle}>One more chance.</Text>
-        </Section>
-      </Section>
+      {/* ── Hero ── */}
+      <Img
+        src={IMAGES.hero}
+        width="480"
+        height="600"
+        alt="Ring One in Aurora Gold, worn with a finger to the lips"
+        style={heroImage}
+      />
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
+        <Text style={eyebrow}>Welcome Back Offer</Text>
         <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, we'd love to have you back.
+          We'd Love to Have You Back
         </Text>
         <Text style={paragraph}>
-          It's been a while since you visited SeeMyHealth. As a thank you for
-          being part of our community, here's an exclusive offer just for you.
+          {hiFirstName()} it's been a while since you visited SeeMyHealth. As
+          a thank you for being part of it, here's an offer just for you.
         </Text>
       </Section>
 
@@ -54,38 +49,39 @@ export default function WinbackLastChance() {
         <Text style={discountLabel}>WELCOME BACK</Text>
         <Text style={discountAmount}>15% OFF</Text>
         <Text style={discountDesc}>
-          Use this code on your next order. It expires in 14 days.
+          Use this code at checkout on your next order.
         </Text>
         <Section style={couponBox}>
-          <Text style={couponCode}>{"{{ coupon_code }}"}</Text>
+          <Text style={couponCode}>{coupon(COUPONS.winback)}</Text>
         </Section>
         <Text style={discountNote}>
-          One-time use. Cannot be combined with other offers.
+          This code is yours alone and works once.
         </Text>
       </Section>
 
       <Hr style={divider} />
 
       {/* ── Ring One Card ── */}
-      <Text style={sectionLabel}>BESTSELLER</Text>
-      <Text style={sectionHeading}>Our most popular device.</Text>
+      <Text style={sectionLabel}>WORTH A LOOK</Text>
+      <Text style={sectionHeading}>Start With Ring One</Text>
 
       <Section style={deviceCard}>
         <Img
           src={IMAGES.ringProduct}
           width="480"
-          alt="Ring One in Aurora Gold"
+          height="480"
+          alt="Someone wearing Ring One in Aurora Gold"
           style={deviceImage}
         />
         <Section style={deviceBody}>
-          <Text style={deviceBadge}>MOST POPULAR</Text>
+          <Text style={deviceBadge}>WEARABLE</Text>
           <Text style={deviceName}>Ring One</Text>
           <Text style={deviceDesc}>
-            Sleep, heart rate, HRV, SpO2, temperature and activity tracking.
-            24/7 on your finger. Our bestseller.
+            {DEVICES.ring.line} Light, deep and REM sleep, HRV, SpO2 and skin
+            temperature, picked up in the background.
           </Text>
           <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/ring-one`} style={deviceButton}>
+            <Button href={tagged(DEVICES.ring.url, "klaviyo", "winback-3")} style={deviceButton}>
               Shop Ring One
             </Button>
           </Section>
@@ -99,45 +95,40 @@ export default function WinbackLastChance() {
         <Row>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>Free Shipping</Text>
-            <Text style={guaranteeDesc}>On all orders</Text>
+            <Link href={PAGES.shipping} style={guaranteeLink}>
+              <Text style={guaranteeTitle}>Free Shipping</Text>
+              <Text style={guaranteeDesc}>On qualifying orders</Text>
+            </Link>
           </Column>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>30-Day Returns</Text>
-            <Text style={guaranteeDesc}>No questions asked</Text>
+            <Link href={PAGES.shipping} style={guaranteeLink}>
+              <Text style={guaranteeTitle}>30-Day Returns</Text>
+              <Text style={guaranteeDesc}>See the returns policy</Text>
+            </Link>
           </Column>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>1-Year Warranty</Text>
-            <Text style={guaranteeDesc}>Full coverage</Text>
+            <Link href={PAGES.warranty} style={guaranteeLink}>
+              <Text style={guaranteeTitle}>1-Year Warranty</Text>
+              <Text style={guaranteeDesc}>Limited warranty</Text>
+            </Link>
           </Column>
         </Row>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Social Proof ── */}
-      <Section style={socialProofSection}>
-        <Text style={socialProofNumber}>10,000+</Text>
-        <Text style={socialProofText}>
-          people tracking their health with SeeMyHealth
-        </Text>
-      </Section>
-
       {/* ── Final CTA ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
-          Shop Now — 15% Off
+        <PrimaryButton href={tagged(PAGES.shop, "klaviyo", "winback-3")}>
+          Shop Now, 15% Off
         </PrimaryButton>
       </Section>
 
-      <Hr style={divider} />
-
-      {/* ── Footer Note ── */}
       <Text style={footerNote}>
-        This is our last email in this series. We won't send more unless you
-        engage. Thank you for being part of the SeeMyHealth community.
+        This is the last email in this series. Thank you for being part of
+        SeeMyHealth.
       </Text>
 
     </EmailLayout>
@@ -146,43 +137,22 @@ export default function WinbackLastChance() {
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
+  backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
+const eyebrow = {
   fontSize: "11px",
   fontWeight: "600" as const,
-  color: "#b3b3b3",
+  color: "#8a8a8a",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
+  margin: "0 0 6px 0",
 };
 
 const greetingSection = {
@@ -301,6 +271,14 @@ const deviceCard = {
 
 const deviceImage = {
   width: "100%",
+  height: "auto",
+  display: "block" as const,
+  borderRadius: "12px 12px 0 0",
+  backgroundColor: "#141414",
+};
+
+const guaranteeLink = {
+  textDecoration: "none",
   display: "block" as const,
 };
 
@@ -380,27 +358,6 @@ const guaranteeDesc = {
   fontSize: "11px",
   color: "#6b6b6b",
   textAlign: "center" as const,
-};
-
-// ── Social proof ──
-
-const socialProofSection = {
-  textAlign: "center" as const,
-  padding: "8px 0",
-};
-
-const socialProofNumber = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
-const socialProofText = {
-  fontSize: "14px",
-  color: "#6b6b6b",
-  margin: "4px 0 0 0",
 };
 
 // ── Footer ──

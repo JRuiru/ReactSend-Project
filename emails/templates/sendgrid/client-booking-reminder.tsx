@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -15,21 +16,19 @@ import {
 /** CLIENT_BOOKING_REMINDER: a booked visit is coming up. */
 export default function AppointmentReminderEmail() {
   return (
-    <TransactionalLayout preview="Your visit is coming up. Quick reminder.">
+    <TransactionalLayout preview="Your session is coming up. A quick reminder.">
       <Eyebrow>Coming up {field("time_until")}</Eyebrow>
-      <Heading>Your visit is nearly here.</Heading>
-      <Body>
-        A friendly nudge, so it doesn't sneak up on you. Here's who, when and where.
-      </Body>
+      <Heading>Your Session Is Nearly Here</Heading>
+      <Greeting />
+      <Body>A quick reminder, so it doesn't sneak up on you. Here's who, when and where.</Body>
 
       <DetailCard
         rows={[
-          ["With", field("doctor_name")],
-          ["Specialty", field("doctor_specialty")],
+          ["With", field("expert_name")],
           ["Date", field("appointment_date")],
           ["Time", field("appointment_time")],
           ["Duration", field("duration")],
-          ["Visit type", field("visit_type")],
+          ["Type", field("visit_type")],
           ["Location", field("location")],
         ]}
       />
@@ -37,8 +36,8 @@ export default function AppointmentReminderEmail() {
       <Cta href={field("action_url")}>View Booking</Cta>
 
       <Body>
-        Got questions? Write them down now, while you remember them. Video visit? Find a quiet
-        corner and a decent signal (pyjamas still fine).
+        Got questions? Jot them down now, while they're fresh. Joining by video? Find a quiet spot
+        with a good connection.
       </Body>
       <Small>Can't make it? You can reschedule or cancel from the app.</Small>
 

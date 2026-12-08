@@ -12,7 +12,7 @@ import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const LINKS = "https://links.seemyhealth.ai";
 
 const IMAGES = {
   hero: `${CDN}/lifestyle-athlete/public`,
@@ -27,21 +27,22 @@ export default function ChallengeWonEmail() {
         <Img
           src={IMAGES.hero}
           width="560"
-          alt="Challenge champion"
+          height="315"
+          alt="Someone mid-workout, giving it everything"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroLabel}>CHALLENGE CHAMPION</Text>
-          <Text style={heroTitle}>You did it.</Text>
+          <Text style={heroTitle}>You Did It</Text>
         </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        Congrats, {"{{first_name}}"}.
+        {"Congratulations{{#if first_name}}, {{first_name}}{{/if}}"}
       </Text>
       <Text style={paragraph}>
-        You crushed the <strong style={{ color: "#f5f5f5" }}>{"{{challenge_name}}"}</strong> challenge
+        You won the <strong style={{ color: "#f5f5f5" }}>{"{{challenge_name}}"}</strong> challenge
         and came out on top. Your dedication is paying off.
       </Text>
 
@@ -142,7 +143,7 @@ export default function ChallengeWonEmail() {
 
       {/* ── Share ── */}
       <Section style={shareSection} className="force-white">
-        <Text style={shareHeading}>Share your win</Text>
+        <Text style={shareHeading}>Share Your Win</Text>
         <Text style={shareText}>
           Let your friends know you are a challenge champion.
         </Text>
@@ -180,12 +181,12 @@ export default function ChallengeWonEmail() {
 
       {/* ── Next challenge CTA ── */}
       <Section style={ctaSection}>
-        <Text style={ctaHeading}>Ready for the next one?</Text>
+        <Text style={ctaHeading}>Ready for the Next One?</Text>
         <Text style={ctaText}>
-          New challenges start every week. Keep your momentum going.
+          Find your next challenge in the app and keep the momentum going.
         </Text>
         <Section style={ctaCenter}>
-          <PrimaryButton href={`${BASE_URL}/app`}>
+          <PrimaryButton href={`${LINKS}/challenges`}>
             Browse Challenges
           </PrimaryButton>
         </Section>
@@ -204,7 +205,7 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -246,19 +247,19 @@ const heading = {
 const paragraph = {
   fontSize: "16px",
   lineHeight: "26px",
-  color: "rgba(255, 255, 255, 0.6)",
+  color: "#9d9d9d",
   margin: "0",
 };
 
 const divider = {
-  borderColor: "rgba(255, 255, 255, 0.06)",
+  borderColor: "#191919",
   margin: "28px 0",
 };
 
 const sectionLabel = {
   fontSize: "11px",
   fontWeight: "600" as const,
-  color: "rgba(255, 255, 255, 0.35)",
+  color: "#5e5e5e",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
   margin: "0 0 16px 0",
@@ -270,7 +271,7 @@ const resultsCard = {
   backgroundColor: "#141414",
   borderRadius: "12px",
   padding: "28px 24px",
-  border: "1px solid rgba(255, 255, 255, 0.06)",
+  border: "1px solid #222222",
 };
 
 const categoryBadge = {
@@ -291,12 +292,12 @@ const challengeName = {
 
 const challengeType = {
   fontSize: "14px",
-  color: "rgba(255, 255, 255, 0.4)",
+  color: "#6e6e6e",
   margin: "0",
 };
 
 const cardDivider = {
-  borderColor: "rgba(255, 255, 255, 0.06)",
+  borderColor: "#222222",
   margin: "20px 0",
 };
 
@@ -320,7 +321,7 @@ const statValue = {
 const statLabel = {
   fontSize: "10px",
   fontWeight: "600" as const,
-  color: "rgba(255, 255, 255, 0.3)",
+  color: "#555555",
   letterSpacing: "1.5px",
   margin: "0",
 };
@@ -337,7 +338,7 @@ const dateCell = {
 const dateLabel = {
   fontSize: "10px",
   fontWeight: "600" as const,
-  color: "rgba(255, 255, 255, 0.3)",
+  color: "#555555",
   letterSpacing: "1.5px",
   margin: "0 0 4px 0",
 };
@@ -345,7 +346,7 @@ const dateLabel = {
 const dateValue = {
   fontSize: "13px",
   fontWeight: "600" as const,
-  color: "rgba(255, 255, 255, 0.6)",
+  color: "#9f9f9f",
   margin: "0",
 };
 
@@ -377,7 +378,7 @@ const achievementEmoji = {
 const achievementLabel = {
   fontSize: "10px",
   fontWeight: "600" as const,
-  color: "rgba(255, 255, 255, 0.5)",
+  color: "#b3b3b3",
   letterSpacing: "2px",
   margin: "0 0 6px 0",
 };
@@ -391,7 +392,7 @@ const achievementName = {
 
 const achievementDesc = {
   fontSize: "13px",
-  color: "rgba(255, 255, 255, 0.6)",
+  color: "#c2c2c2",
   margin: "0",
 };
 
@@ -401,7 +402,7 @@ const journeyCard = {
   backgroundColor: "#141414",
   borderRadius: "12px",
   padding: "24px 12px",
-  border: "1px solid rgba(255, 255, 255, 0.06)",
+  border: "1px solid #222222",
   textAlign: "center" as const,
 };
 
@@ -420,7 +421,7 @@ const journeyValue = {
 const journeyLabel = {
   fontSize: "10px",
   fontWeight: "600" as const,
-  color: "rgba(255, 255, 255, 0.3)",
+  color: "#555555",
   letterSpacing: "1.5px",
   margin: "0",
 };
@@ -432,7 +433,7 @@ const shareSection = {
   borderRadius: "12px",
   padding: "28px 24px",
   textAlign: "center" as const,
-  border: "1px solid rgba(255, 255, 255, 0.06)",
+  border: "1px solid #222222",
 };
 
 const shareHeading = {
@@ -444,7 +445,7 @@ const shareHeading = {
 
 const shareText = {
   fontSize: "14px",
-  color: "rgba(255, 255, 255, 0.45)",
+  color: "#7d7d7d",
   margin: "0 0 16px 0",
 };
 
@@ -452,7 +453,7 @@ const shareLinks = { marginTop: "0" };
 const shareCol = { width: "33.33%", padding: "0 4px" };
 
 const shareLink = {
-  color: "rgba(255, 255, 255, 0.5)",
+  color: "#898989",
   fontSize: "12px",
   fontWeight: "600" as const,
   textDecoration: "underline",
@@ -474,7 +475,7 @@ const ctaHeading = {
 
 const ctaText = {
   fontSize: "15px",
-  color: "rgba(255, 255, 255, 0.5)",
+  color: "#858585",
   lineHeight: "24px",
   margin: "0",
   textAlign: "center" as const,

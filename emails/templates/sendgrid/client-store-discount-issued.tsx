@@ -1,10 +1,12 @@
 import * as React from "react";
+import { CompleteYourSet } from "../../components/CompleteYourSet";
 import {
   BigValue,
   Body,
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   SignOff,
   Small,
@@ -15,12 +17,13 @@ import {
 /** CLIENT_STORE_DISCOUNT_ISSUED: a discount code for the SeeMyHealth store. The code is in the body only. */
 export default function StoreDiscountIssuedEmail() {
   return (
-    <TransactionalLayout preview="Psst. A little something for the store.">
+    <TransactionalLayout preview="A store discount, just for you.">
       <Eyebrow>Store discount</Eyebrow>
-      <Heading>Psst. This one's for you.</Heading>
+      <Heading>A Discount Just for You</Heading>
+      <Greeting />
       <Body>
-        A little thank you for being here. Use the code below at checkout in the SeeMyHealth store.
-        We're not pushy. Okay, maybe a little.
+        A little thank you for being here. Use this code at checkout in the SeeMyHealth store, or tap
+        below and it's already on your cart.
       </Body>
 
       <BigValue>{field("discount_code")}</BigValue>
@@ -34,8 +37,10 @@ export default function StoreDiscountIssuedEmail() {
 
       <Cta href={field("action_url")}>Shop Now</Cta>
 
-      <Small>One code, one checkout. It's yours, so maybe don't post it in the group chat.</Small>
+      <Small>One code, one checkout. It's yours, so keep it to yourself.</Small>
       <SignOff />
+
+      <CompleteYourSet source="sendgrid" heading="Where to Spend It" line="A few ideas, if you're browsing. Each one adds its own part of the picture in the app." />
     </TransactionalLayout>
   );
 }

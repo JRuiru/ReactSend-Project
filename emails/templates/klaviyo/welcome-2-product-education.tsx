@@ -1,187 +1,105 @@
-import {
-  Text,
-  Section,
-  Img,
-  Row,
-  Column,
-  Hr,
-} from "@react-email/components";
+import { Text, Section, Img, Hr } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
+import { GetTheApp } from "../../components/CompleteYourSet";
+import { hiFirstName } from "../../components/klaviyo";
+import { PAGES, image, tagged } from "../../components/links";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+const SOURCE = "welcome-2";
 
-const IMAGES = {
-  hero: `${CDN}/ring-one-sunset-meditation/public`,
-  track: `${CDN}/ring-activity-fitness/public`,
-  sync: `${CDN}/app-hubby-progress/public`,
-  understand: `${CDN}/app-goals-achieved/public`,
-  improve: `${CDN}/app-community-challenges/public`,
-  app: `${CDN}/app-couch-download/public`,
-};
+const HERO = { src: image("ring-sleeping"), width: 480, height: 480 };
+
+const STEPS = [
+  {
+    label: "STEP 01",
+    title: "Wear, Step, Sip",
+    text: "Wear Ring One to bed. Step on The Scale in the morning. Drink from Hydra One through the day. Each device picks up its part on its own, with nothing to log by hand.",
+    image: { src: image("fitness-sprint-motion"), width: 480, height: 270, alt: "Someone sprinting outdoors" },
+  },
+  {
+    label: "STEP 02",
+    title: "It Syncs Itself",
+    text: "Readings reach the SeeMyHealth app over Bluetooth. No cables. Open the app and they're there.",
+    image: { src: image("app-hero-triple-phones"), width: 480, height: 360, alt: "The SeeMyHealth app on three phones" },
+  },
+  {
+    label: "STEP 03",
+    title: "See It Side by Side",
+    text: "Sleep, weight, water and more on one timeline, so you can spot what moves together over the weeks.",
+    image: { src: image("app-goals-achieved"), width: 480, height: 600, alt: "Goals met for the day in the SeeMyHealth app" },
+  },
+  {
+    label: "STEP 04",
+    title: "Make It Yours",
+    text: "Set your own goals, join challenges with friends and watch your progress build, at your own pace.",
+    image: { src: image("app-community-challenges"), width: 480, height: 360, alt: "Community challenges in the SeeMyHealth app" },
+  },
+];
 
 export default function WelcomeProductEducation() {
   return (
-    <EmailLayout preview="See how SeeMyHealth devices work together to give you the full picture.">
-
-      {/* ── Hero Image ── */}
-      <Section style={heroSection}>
-        <Img
-          src={IMAGES.hero}
-          width="560"
-          alt="Ring One during sunset meditation"
-          style={heroImage}
-        />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>HOW IT WORKS</Text>
-          <Text style={heroTitle}>Four simple steps.</Text>
-        </Section>
-      </Section>
+    <EmailLayout marketing preview="How SeeMyHealth devices work together, in four steps.">
+      {/* ── Hero ── */}
+      <Img
+        src={HERO.src}
+        width={HERO.width}
+        height={HERO.height}
+        alt="Someone asleep wearing Ring One"
+        style={heroImage}
+      />
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
-        <Text style={heading}>One ecosystem. Full picture.</Text>
+        <Text style={eyebrow}>How It Works</Text>
+        <Text style={heading}>Four Simple Steps</Text>
         <Text style={paragraph}>
-          Each SeeMyHealth device tracks a different part of your health.
-          Together, they give you a complete view — all in one app.
+          {hiFirstName()} each SeeMyHealth device looks after a different part of your day.
+          Together they build one picture, all in one app. Here's how.
         </Text>
       </Section>
 
       <Hr style={divider} />
 
-      {/* ── Step 1: Track ── */}
-      <Section style={stepCard}>
-        <Img src={IMAGES.track} width="480" alt="Activity tracking during workout" style={stepImage} />
-        <Section style={stepBody}>
-          <Text style={stepLabel}>STEP 01</Text>
-          <Text style={stepTitle}>Track</Text>
-          <Text style={stepDesc}>
-            Wear the Ring One to bed. Step on the Scale each morning. Drink
-            from the Hydra One throughout the day. Each device captures data
-            passively — no manual logging.
-          </Text>
-        </Section>
-      </Section>
-
-      {/* ── Step 2: Sync ── */}
-      <Section style={stepCard}>
-        <Img src={IMAGES.sync} width="480" alt="SeeMyHealth app syncing data" style={stepImage} />
-        <Section style={stepBody}>
-          <Text style={stepLabel}>STEP 02</Text>
-          <Text style={stepTitle}>Sync</Text>
-          <Text style={stepDesc}>
-            Everything syncs automatically to the SeeMyHealth app via Bluetooth.
-            No cables, no setup headaches. Open the app and your data is there.
-          </Text>
-        </Section>
-      </Section>
-
-      {/* ── Step 3: Understand ── */}
-      <Section style={stepCard}>
-        <Img src={IMAGES.understand} width="480" alt="Health insights and goals in the app" style={stepImage} />
-        <Section style={stepBody}>
-          <Text style={stepLabel}>STEP 03</Text>
-          <Text style={stepTitle}>Understand</Text>
-          <Text style={stepDesc}>
-            The app connects the dots. See how your sleep affects your weight.
-            How hydration impacts your energy. Real insights, not just numbers.
-          </Text>
-        </Section>
-      </Section>
-
-      {/* ── Step 4: Improve ── */}
-      <Section style={stepCard}>
-        <Img src={IMAGES.improve} width="480" alt="Community challenges in the app" style={stepImage} />
-        <Section style={stepBody}>
-          <Text style={stepLabel}>STEP 04</Text>
-          <Text style={stepTitle}>Improve</Text>
-          <Text style={stepDesc}>
-            Get personalized recommendations. Set goals, join challenges, and
-            track your progress. Your health journey, on your terms.
-          </Text>
-        </Section>
-      </Section>
-
-      <Hr style={divider} />
-
-      {/* ── The App ── */}
-      <Section style={appCard}>
-        <Img src={IMAGES.app} width="480" alt="Download the SeeMyHealth app" style={stepImage} />
-        <Section style={stepBody}>
-          <Text style={appLabel}>THE APP</Text>
-          <Text style={stepTitle}>Your health dashboard.</Text>
-          <Text style={stepDesc}>
-            All your devices, data, and insights in one place. Available on iOS
-            and Android.
-          </Text>
-          <Section style={{ marginTop: "16px" }}>
-            <PrimaryButton href={`${BASE_URL}/app`}>
-              Learn More
-            </PrimaryButton>
+      {STEPS.map((s) => (
+        <Section key={s.label} style={stepCard}>
+          <Img src={s.image.src} width={s.image.width} height={s.image.height} alt={s.image.alt} style={stepImage} />
+          <Section style={stepBody}>
+            <Text style={stepLabel}>{s.label}</Text>
+            <Text style={stepTitle}>{s.title}</Text>
+            <Text style={stepDesc}>{s.text}</Text>
           </Section>
         </Section>
-      </Section>
-
-      <Hr style={divider} />
+      ))}
 
       {/* ── CTA ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
-          Start Shopping
-        </PrimaryButton>
+        <PrimaryButton href={tagged(PAGES.shop, "klaviyo", SOURCE)}>Explore the Shop</PrimaryButton>
       </Section>
 
-      {/* ── Footer Note ── */}
-      <Text style={footerNote}>
-        You received this email because you created an account at
-        seemyhealth.ai. This is email 2 of 4 in our welcome series.
-      </Text>
-
+      <GetTheApp source="klaviyo" />
     </EmailLayout>
   );
 }
 
 // ── Styles ──
 
-const heroSection = {
-  position: "relative" as const,
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  marginBottom: "32px",
-};
-
 const heroImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
   borderRadius: "12px",
+  backgroundColor: "#141414",
+  marginBottom: "28px",
 };
 
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
-const heroTagline = {
+const eyebrow = {
   fontSize: "11px",
   fontWeight: "600" as const,
-  color: "#b3b3b3",
+  color: "#8a8a8a",
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
+  margin: "0 0 6px 0",
 };
 
 const greetingSection = {
@@ -209,7 +127,7 @@ const divider = {
 
 const ctaCenter = {
   textAlign: "center" as const,
-  margin: "0 0 16px 0",
+  margin: "28px 0 0 0",
 };
 
 // ── Step cards ──
@@ -224,7 +142,10 @@ const stepCard = {
 
 const stepImage = {
   width: "100%",
+  height: "auto",
   display: "block" as const,
+  borderRadius: "12px 12px 0 0",
+  backgroundColor: "#141414",
 };
 
 const stepBody = {
@@ -251,32 +172,4 @@ const stepDesc = {
   lineHeight: "22px",
   color: "#8a8a8a",
   margin: "0",
-};
-
-// ── App card ──
-
-const appCard = {
-  borderRadius: "12px",
-  overflow: "hidden" as const,
-  border: "1px solid #1a1a1a",
-  backgroundColor: "#141414",
-};
-
-const appLabel = {
-  fontSize: "10px",
-  fontWeight: "700" as const,
-  color: "#22c55e",
-  letterSpacing: "2px",
-  textTransform: "uppercase" as const,
-  margin: "0 0 4px 0",
-};
-
-// ── Footer ──
-
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "0",
-  lineHeight: "20px",
 };

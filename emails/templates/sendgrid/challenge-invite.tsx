@@ -8,20 +8,18 @@ import {
   Button,
 } from "@react-email/components";
 import * as React from "react";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../components/links";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-import { SecondaryButton } from "../../components/SecondaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
 const BASE_URL = "https://seemyhealth.ai";
+const LINKS = "https://links.seemyhealth.ai";
 
 const IMAGES = {
   hero: `${CDN}/challenge-accepted/public`,
   challengeCard: `${CDN}/app-community-challenges/public`,
   lifestyle: `${CDN}/ring-fitness-body/public`,
-  // The official badges, served by the website (an email cannot draw SVG, so PNG).
-  appStore: `${BASE_URL}/badges/download-on-the-app-store.png`,
-  googlePlay: `${BASE_URL}/badges/get-it-on-google-play.png`,
 };
 
 export default function ChallengeInviteEmail() {
@@ -33,21 +31,22 @@ export default function ChallengeInviteEmail() {
         <Img
           src={IMAGES.hero}
           width="560"
-          alt="Challenge invite"
+          height="391"
+          alt="Two friends taking on a fitness challenge together"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
           <Text style={heroLabel}>{"{{challenge_category}}"}</Text>
-          <Text style={heroTitle}>You have been challenged.</Text>
+          <Text style={heroTitle}>You've Been Challenged</Text>
         </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        {"{{inviter_name}}"} thinks you are up for it.
+        {"{{#if inviter_name}}{{inviter_name}} Thinks You're Up for It{{else}}Someone Thinks You're Up for It{{/if}}"}
       </Text>
       <Text style={paragraph}>
-        Hey {"{{first_name}}"}, you have been invited to join a health
+        {"Hey{{#if first_name}} {{first_name}}{{/if}},"} you've been invited to join a health
         challenge. Think you can keep up?
       </Text>
 
@@ -60,7 +59,8 @@ export default function ChallengeInviteEmail() {
         <Img
           src={IMAGES.challengeCard}
           width="560"
-          alt="Community challenges"
+          height="420"
+          alt="The Challenges screen in the SeeMyHealth app"
           style={challengeCardImage}
         />
         <Section style={challengeDetails} className="force-white">
@@ -112,14 +112,9 @@ export default function ChallengeInviteEmail() {
 
       {/* ── CTAs ── */}
       <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/challenges/{{challenge_id}}/join`}>
-          Accept Challenge
+        <PrimaryButton href={`${LINKS}/challenges/{{challenge_id}}`}>
+          See the Challenge
         </PrimaryButton>
-      </Section>
-      <Section style={ctaSecondary}>
-        <SecondaryButton href={`${BASE_URL}/challenges/{{challenge_id}}`}>
-          View Details
-        </SecondaryButton>
       </Section>
 
       <Hr style={divider} />
@@ -135,7 +130,7 @@ export default function ChallengeInviteEmail() {
             <Text style={reasonNum}>1</Text>
           </Column>
           <Column>
-            <Text style={reasonTitle}>Build healthy habits</Text>
+            <Text style={reasonTitle}>Build Healthy Habits</Text>
             <Text style={reasonDesc}>
               Challenges create consistency and accountability.
             </Text>
@@ -149,7 +144,7 @@ export default function ChallengeInviteEmail() {
             <Text style={reasonNum}>2</Text>
           </Column>
           <Column>
-            <Text style={reasonTitle}>Compete with friends</Text>
+            <Text style={reasonTitle}>Compete with Friends</Text>
             <Text style={reasonDesc}>
               A little friendly competition goes a long way.
             </Text>
@@ -163,7 +158,7 @@ export default function ChallengeInviteEmail() {
             <Text style={reasonNum}>3</Text>
           </Column>
           <Column>
-            <Text style={reasonTitle}>Earn achievements</Text>
+            <Text style={reasonTitle}>Earn Awards</Text>
             <Text style={reasonDesc}>
               Winners get badges displayed on their profile.
             </Text>
@@ -176,7 +171,8 @@ export default function ChallengeInviteEmail() {
         <Img
           src={IMAGES.lifestyle}
           width="560"
-          alt="Ring fitness tracking"
+          height="315"
+          alt="Ring One worn during a workout"
           style={lifestyleImage}
         />
         <Text style={lifestyleCaption}>
@@ -188,7 +184,7 @@ export default function ChallengeInviteEmail() {
 
       {/* ── Invite friends ── */}
       <Section style={inviteCard}>
-        <Text style={inviteHeading}>Bring your crew</Text>
+        <Text style={inviteHeading}>Bring Your Crew</Text>
         <Text style={inviteText}>
           Challenges are better with friends. Invite someone to join and
           compete together.
@@ -202,42 +198,19 @@ export default function ChallengeInviteEmail() {
 
       <Hr style={divider} />
 
-      {/* ── Testimonial ── */}
-      <Section style={testimonialSection}>
-        <Text style={testimonialQuote}>
-          "Our step challenge pushed me to walk 15,000 steps a day for two
-          weeks. I have never been more motivated."
-        </Text>
-        <Text style={testimonialAuthor}>
-          Rachel T., challenge winner
-        </Text>
-      </Section>
-
-      <Hr style={divider} />
-
       {/* ── App download ── */}
       <Section style={appDownloadSection}>
-        <Text style={appDownloadHeading}>Get the app</Text>
+        <Text style={appDownloadHeading}>Get the App</Text>
         <Section style={appBadgeRow}>
           <Row>
             <Column style={appBadgeCol}>
-              <a href={`${BASE_URL}/download/ios`}>
-                <Img
-                  src={IMAGES.appStore}
-                  width="120"
-                  alt="Download on the App Store"
-                  style={appBadge}
-                />
+              <a href={APP_STORE_URL} style={storeLink}>
+                App Store
               </a>
             </Column>
             <Column style={appBadgeCol}>
-              <a href={`${BASE_URL}/download/android`}>
-                <Img
-                  src={IMAGES.googlePlay}
-                  width="155"
-                  alt="Get it on Google Play"
-                  style={appBadge}
-                />
+              <a href={GOOGLE_PLAY_URL} style={storeLink}>
+                Google Play
               </a>
             </Column>
           </Row>
@@ -257,7 +230,7 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -324,7 +297,7 @@ const challengeCard = {
   overflow: "hidden" as const,
 };
 
-const challengeCardImage = {
+const challengeCardImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px 12px 0 0",
@@ -472,7 +445,7 @@ const lifestyleSection = {
   marginTop: "28px",
 };
 
-const lifestyleImage = {
+const lifestyleImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -532,6 +505,14 @@ const appBadgeCol = {
   verticalAlign: "middle" as const,
 };
 
-const appBadge = {
+const storeLink = {
   display: "inline-block" as const,
+  backgroundColor: "#1a1a1a",
+  color: "#f5f5f5",
+  border: "1px solid #333333",
+  borderRadius: "12px",
+  padding: "10px 20px",
+  fontSize: "13px",
+  fontWeight: "600" as const,
+  textDecoration: "none",
 };

@@ -8,11 +8,13 @@ import {
   Button,
 } from "@react-email/components";
 import * as React from "react";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../components/links";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 
 const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
 const BASE_URL = "https://seemyhealth.ai";
+const LINKS = "https://links.seemyhealth.ai";
 
 const IMAGES = {
   hero: `${CDN}/ring-yoga/public`,
@@ -31,7 +33,8 @@ export default function StreakMilestoneEmail() {
         <Img
           src={IMAGES.hero}
           width="560"
-          alt="Streak milestone"
+          height="560"
+          alt="Ring One worn during a yoga session"
           style={heroImage}
         />
         <Section style={heroOverlay} className="force-white">
@@ -43,7 +46,7 @@ export default function StreakMilestoneEmail() {
 
       {/* ── Greeting ── */}
       <Text style={heading}>
-        Unstoppable, {"{{first_name}}"}.
+        {"Unstoppable{{#if first_name}}, {{first_name}}{{/if}}"}
       </Text>
       <Text style={paragraph}>
         You have been consistent for <strong style={{ color: "#f5f5f5" }}>{"{{streak_count}}"} days
@@ -80,7 +83,7 @@ export default function StreakMilestoneEmail() {
         <Row>
           <Column style={statCell}>
             <Text style={statValue}>{"{{avg_performance}}"}</Text>
-            <Text style={statLabel}>AVG PERFORMANCE</Text>
+            <Text style={statLabel}>AVERAGE</Text>
           </Column>
         </Row>
       </Section>
@@ -149,7 +152,8 @@ export default function StreakMilestoneEmail() {
         <Img
           src={IMAGES.lifestyle}
           width="560"
-          alt="Stay consistent with SeeMyHealth"
+          height="315"
+          alt="Ring One worn during a workout"
           style={lifestyleImage}
         />
         <Text style={lifestyleCaption}>
@@ -172,13 +176,13 @@ export default function StreakMilestoneEmail() {
 
       {/* ── Challenge nudge ── */}
       <Section style={challengeCard}>
-        <Text style={challengeHeading}>Take it to the next level</Text>
+        <Text style={challengeHeading}>Take It to the Next Level</Text>
         <Text style={challengeText}>
           You are on fire. Channel that momentum into a challenge and
           compete with friends.
         </Text>
         <Section style={ctaCenter}>
-          <Button href={`${BASE_URL}/challenges`} style={challengeButton}>
+          <Button href={`${LINKS}/challenges`} style={challengeButton}>
             Browse Challenges
           </Button>
         </Section>
@@ -188,7 +192,7 @@ export default function StreakMilestoneEmail() {
 
       {/* ── Invite ── */}
       <Section style={inviteCard}>
-        <Text style={inviteHeading}>Bring a friend along</Text>
+        <Text style={inviteHeading}>Bring a Friend Along</Text>
         <Text style={inviteText}>
           Streaks are easier with accountability. Invite someone to join
           and build streaks together.
@@ -203,18 +207,19 @@ export default function StreakMilestoneEmail() {
       <Hr style={divider} />
 
       {/* ── Ecosystem Strip ── */}
-      <Text style={ecosystemHeading}>Level up your tracking</Text>
+      <Text style={ecosystemHeading}>Level Up Your Tracking</Text>
       <Section style={ecosystemStrip}>
         <Row>
           <Column align="center" style={ecosystemCol}>
             <Img
               src={IMAGES.ring}
               width="160"
-              alt="SeeMyHealth Ring"
+              height="200"
+              alt="Ring One in Aurora Gold, held in two hands"
               style={ecosystemImage}
             />
-            <Text style={ecosystemName}>Smart Ring</Text>
-            <Button href={`${BASE_URL}/shop/ring`} style={ecosystemShopLink}>
+            <Text style={ecosystemName}>Ring One</Text>
+            <Button href={`${BASE_URL}/products/ring-one`} style={ecosystemShopLink}>
               Shop
             </Button>
           </Column>
@@ -222,11 +227,12 @@ export default function StreakMilestoneEmail() {
             <Img
               src={IMAGES.scale}
               width="160"
-              alt="SeeMyHealth Scale"
+              height="200"
+              alt="The Scale on a wooden floor"
               style={ecosystemImage}
             />
-            <Text style={ecosystemName}>Smart Scale</Text>
-            <Button href={`${BASE_URL}/shop/scale`} style={ecosystemShopLink}>
+            <Text style={ecosystemName}>The Scale</Text>
+            <Button href={`${BASE_URL}/products/scale`} style={ecosystemShopLink}>
               Shop
             </Button>
           </Column>
@@ -234,11 +240,12 @@ export default function StreakMilestoneEmail() {
             <Img
               src={IMAGES.bp}
               width="160"
-              alt="SeeMyHealth Blood Pressure Monitor"
+              height="200"
+              alt="The BP Monitor"
               style={ecosystemImage}
             />
             <Text style={ecosystemName}>BP Monitor</Text>
-            <Button href={`${BASE_URL}/shop/bp-monitor`} style={ecosystemShopLink}>
+            <Button href={`${BASE_URL}/products/bp-monitor`} style={ecosystemShopLink}>
               Shop
             </Button>
           </Column>
@@ -250,10 +257,10 @@ export default function StreakMilestoneEmail() {
       {/* ── CTA ── */}
       <Section style={ctaSection}>
         <Text style={ctaText}>
-          Do not break the chain. Open the app and keep it going.
+          Don't break the chain. Open the app and keep it going.
         </Text>
         <Section style={ctaCenter}>
-          <PrimaryButton href={`${BASE_URL}/app`}>
+          <PrimaryButton href={`${LINKS}/home`}>
             Keep the Streak Alive
           </PrimaryButton>
         </Section>
@@ -265,12 +272,12 @@ export default function StreakMilestoneEmail() {
         <Section style={{ textAlign: "center" as const, marginTop: "12px" }}>
           <Row>
             <Column align="center" style={storeCol}>
-              <Button href="https://apps.apple.com/app/seemyhealth" style={storeButton}>
+              <Button href={APP_STORE_URL} style={storeButton}>
                 App Store
               </Button>
             </Column>
             <Column align="center" style={storeCol}>
-              <Button href="https://play.google.com/store/apps/details?id=ai.seemyhealth" style={storeButton}>
+              <Button href={GOOGLE_PLAY_URL} style={storeButton}>
                 Google Play
               </Button>
             </Column>
@@ -291,7 +298,7 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
+const heroImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -569,7 +576,7 @@ const lifestyleSection = {
   textAlign: "center" as const,
 };
 
-const lifestyleImage = {
+const lifestyleImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "12px",
@@ -607,7 +614,7 @@ const ecosystemCol = {
   verticalAlign: "top" as const,
 };
 
-const ecosystemImage = {
+const ecosystemImage = { backgroundColor: "#141414", height: "auto",
   width: "100%",
   display: "block" as const,
   borderRadius: "8px",

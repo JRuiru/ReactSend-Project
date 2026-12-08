@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   SignOff,
   Small,
@@ -18,12 +19,13 @@ import {
  */
 export default function ShopAccountReadyEmail() {
   return (
-    <TransactionalLayout preview="Your SeeMyHealth shop account is ready, and it already knows you.">
+    <TransactionalLayout preview="Your SeeMyHealth shop account is ready, and joined to your app.">
       <Eyebrow>Your shop account</Eyebrow>
-      <Heading>One you, everywhere.</Heading>
+      <Heading>Your Shop Account Is Ready</Heading>
+      <Greeting />
       <Body>
-        We've set up your account at the SeeMyHealth shop and joined it to your app, so your orders,
-        your devices and any Premium discounts all live in one place.
+        We've set up your SeeMyHealth shop account and joined it to the app, so your orders, devices
+        and Premium discounts all live in one place. Have a look whenever you like.
       </Body>
 
       <DetailCard rows={[["Sign in with", field("shop_email")]]} />

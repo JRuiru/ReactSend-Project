@@ -6,19 +6,19 @@ import {
   Column,
   Hr,
   Button,
+  Link,
 } from "@react-email/components";
 import * as React from "react";
 import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
-
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { COUPONS, coupon, hiFirstName } from "../../components/klaviyo";
+import { DEVICES, PAGES, image, tagged } from "../../components/links";
 
 const IMAGES = {
-  hero: `${CDN}/ring-gold-shh-portrait/public`,
-  ring: `${CDN}/ring-gold-portrait-email/public`,
-  scale: `${CDN}/scale-bathroom-stepon-v3/public`,
-  hydra: `${CDN}/bottle-black-gym-v2/public`,
+  hero: image("ring-gold-shh-portrait"),
+  ring: image("ring-gold-portrait-email"),
+  scale: image("scale-bathroom-stepon-v3"),
+  hydra: image("bottle-black-gym-v2"),
 };
 
 const DEVICE_COLORS = {
@@ -27,32 +27,30 @@ const DEVICE_COLORS = {
   hydra: "#06B6D4",
 };
 
+const link = (url: string) => tagged(url, "klaviyo", "cross-sell-3");
+
 export default function CrossSellBundle() {
   return (
-    <EmailLayout preview="Exclusive offer for existing customers — 15% off your next device.">
+    <EmailLayout marketing preview="A thank you for being a customer: 15% off your next device.">
 
       {/* ── Hero Image ── */}
       <Section style={heroSection}>
         <Img
           src={IMAGES.hero}
-          width="560"
-          alt="Exclusive customer offer"
-          style={heroImage}
+          width="480"
+          height="600"
+          alt="Ring One in Aurora Gold, worn on a raised finger"
+          style={img}
         />
-        <Section style={heroOverlay} className="force-white">
-          <Text style={heroTagline}>CUSTOMER EXCLUSIVE</Text>
-          <Text style={heroTitle}>Just for you.</Text>
-        </Section>
       </Section>
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
-        <Text style={heading}>
-          {"{{ person|lookup:'first_name'|default:'Hey' }}"}, this one is yours.
-        </Text>
+        <Text style={heroTagline}>Customer offer</Text>
+        <Text style={heading}>This One's for You</Text>
         <Text style={paragraph}>
-          As a valued customer, here is an exclusive offer to expand your
-          health ecosystem and unlock deeper insights.
+          {hiFirstName()} thanks for being with us. Here's 15% off your next
+          device, so you can add another part of your day to the picture.
         </Text>
       </Section>
 
@@ -61,33 +59,30 @@ export default function CrossSellBundle() {
         <Text style={discountLabel}>CUSTOMER OFFER</Text>
         <Text style={discountAmount}>15% OFF</Text>
         <Text style={discountDesc}>
-          Your next device. Use this code at checkout — it expires in 14 days.
+          Your next device. Use this code at checkout.
         </Text>
         <Section style={couponBox}>
-          <Text style={couponCode}>{"{{ coupon_code }}"}</Text>
+          <Text style={couponCode}>{coupon(COUPONS.crossSell)}</Text>
         </Section>
         <Text style={discountNote}>
-          One-time use. Cannot be combined with other offers.
+          One-time use.
         </Text>
       </Section>
 
       <Hr style={divider} />
 
       {/* ── Expand Your Setup ── */}
-      <Text style={sectionLabel}>EXPAND YOUR SETUP</Text>
+      <Text style={sectionLabel}>EXPAND YOUR SET</Text>
 
       {/* Ring One */}
       <Section style={deviceCard}>
-        <Img src={IMAGES.ring} width="480" alt="Ring One on hand" style={deviceImage} />
+        <Img src={IMAGES.ring} width="480" height="600" alt="Ring One in Aurora Gold, worn on a finger" style={img} />
         <Section style={deviceBody}>
           <Text style={deviceBadge(DEVICE_COLORS.ring)}>WEARABLE</Text>
           <Text style={deviceName}>Ring One</Text>
-          <Text style={deviceDesc}>
-            Sleep, heart rate, HRV, SpO2, and activity tracking. The most
-            popular device in the ecosystem.
-          </Text>
+          <Text style={deviceDesc}>{DEVICES.ring.line}</Text>
           <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/ring-one`} style={deviceButton(DEVICE_COLORS.ring)}>
+            <Button href={link(DEVICES.ring.url)} style={deviceButton(DEVICE_COLORS.ring)}>
               Shop Ring One
             </Button>
           </Section>
@@ -96,16 +91,16 @@ export default function CrossSellBundle() {
 
       {/* The Scale */}
       <Section style={deviceCard}>
-        <Img src={IMAGES.scale} width="480" alt="The Scale in bathroom" style={deviceImage} />
+        <Img src={IMAGES.scale} width="480" height="397" alt="Stepping on The Scale in the bathroom" style={img} />
         <Section style={deviceBody}>
           <Text style={deviceBadge(DEVICE_COLORS.scale)}>BODY COMPOSITION</Text>
           <Text style={deviceName}>The Scale</Text>
           <Text style={deviceDesc}>
-            Full body composition. Weight, body fat, muscle mass, and 50+
-            metrics that sync automatically.
+            Body fat, muscle mass, visceral fat and more. 14 numbers from one step,
+            for everyone in the house.
           </Text>
           <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/scale`} style={deviceButton(DEVICE_COLORS.scale)}>
+            <Button href={link(DEVICES.scale.url)} style={deviceButton(DEVICE_COLORS.scale)}>
               Shop The Scale
             </Button>
           </Section>
@@ -114,16 +109,16 @@ export default function CrossSellBundle() {
 
       {/* Hydra One */}
       <Section style={deviceCard}>
-        <Img src={IMAGES.hydra} width="480" alt="Hydra One at the gym" style={deviceImage} />
+        <Img src={IMAGES.hydra} width="480" height="612" alt="Hydra One at the gym" style={img} />
         <Section style={deviceBody}>
           <Text style={deviceBadge(DEVICE_COLORS.hydra)}>HYDRATION</Text>
           <Text style={deviceName}>Hydra One</Text>
           <Text style={deviceDesc}>
-            Smart bottle that tracks every sip. Real-time hydration tracking
-            and daily goals to keep you on track.
+            Twelve lights round the lid fill up as your day goes. Full ring, goal
+            done. No phone needed.
           </Text>
           <Section style={{ marginTop: "16px" }}>
-            <Button href={`${BASE_URL}/products/hydra-one`} style={deviceButton(DEVICE_COLORS.hydra)}>
+            <Button href={link(DEVICES.hydra.url)} style={deviceButton(DEVICE_COLORS.hydra)}>
               Shop Hydra One
             </Button>
           </Section>
@@ -132,46 +127,52 @@ export default function CrossSellBundle() {
 
       <Hr style={divider} />
 
-      {/* ── Guarantee Row ── */}
+      {/* ── Policies ── */}
       <Section style={guaranteeSection}>
         <Row>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>Free Shipping</Text>
-            <Text style={guaranteeDesc}>On every order</Text>
+            <Text style={guaranteeTitle}>
+              <Link href={PAGES.shipping} style={policyLink}>Free Shipping on Qualifying Orders</Link>
+            </Text>
           </Column>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>30-Day Returns</Text>
-            <Text style={guaranteeDesc}>Full refund, no hassle</Text>
+            <Text style={guaranteeTitle}>
+              <Link href={PAGES.shipping} style={policyLink}>30-Day Returns</Link>
+            </Text>
           </Column>
           <Column style={guaranteeCol}>
             <Text style={guaranteeCheck}>&#10003;</Text>
-            <Text style={guaranteeTitle}>1-Year Warranty</Text>
-            <Text style={guaranteeDesc}>We have got you covered</Text>
+            <Text style={guaranteeTitle}>
+              <Link href={PAGES.warranty} style={policyLink}>1-Year Limited Warranty</Link>
+            </Text>
           </Column>
         </Row>
       </Section>
 
-      <Hr style={divider} />
-
-      {/* ── Social Proof ── */}
-      <Section style={socialProofSection}>
-        <Text style={socialProofNumber}>10,000+</Text>
-        <Text style={socialProofText}>
-          people tracking their health with SeeMyHealth
-        </Text>
-      </Section>
-
-      <Section style={ctaCenter}>
-        <PrimaryButton href={`${BASE_URL}/shop`}>
-          Shop Now — 15% Off
+      <Section style={{ ...ctaCenter, marginTop: "32px" }}>
+        <PrimaryButton href={link(PAGES.shop)}>
+          Shop Now, 15% Off
         </PrimaryButton>
       </Section>
 
     </EmailLayout>
   );
 }
+
+const img = {
+  width: "100%",
+  height: "auto",
+  display: "block" as const,
+  borderRadius: "12px",
+  backgroundColor: "#141414",
+};
+
+const policyLink = {
+  color: "#f5f5f5",
+  textDecoration: "underline",
+};
 
 // ── Styles ──
 
@@ -182,21 +183,6 @@ const heroSection = {
   marginBottom: "32px",
 };
 
-const heroImage = {
-  width: "100%",
-  display: "block" as const,
-  borderRadius: "12px",
-};
-
-const heroOverlay = {
-  position: "absolute" as const,
-  bottom: "0",
-  left: "0",
-  right: "0",
-  padding: "40px 24px 24px",
-  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
-};
-
 const heroTagline = {
   fontSize: "11px",
   fontWeight: "600" as const,
@@ -204,14 +190,6 @@ const heroTagline = {
   letterSpacing: "3px",
   textTransform: "uppercase" as const,
   margin: "0 0 4px 0",
-};
-
-const heroTitle = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#ffffff",
-  margin: "0",
-  letterSpacing: "-0.5px",
 };
 
 const greetingSection = {
@@ -319,11 +297,6 @@ const deviceCard = {
   backgroundColor: "#141414",
 };
 
-const deviceImage = {
-  width: "100%",
-  display: "block" as const,
-};
-
 const deviceBody = {
   padding: "20px 24px 24px",
 };
@@ -389,31 +362,4 @@ const guaranteeTitle = {
   fontWeight: "600" as const,
   color: "#f5f5f5",
   margin: "0 0 2px 0",
-};
-
-const guaranteeDesc = {
-  fontSize: "12px",
-  color: "#6b6b6b",
-  margin: "0",
-};
-
-// ── Social proof ──
-
-const socialProofSection = {
-  textAlign: "center" as const,
-  padding: "8px 0",
-};
-
-const socialProofNumber = {
-  fontSize: "32px",
-  fontWeight: "700" as const,
-  color: "#f5f5f5",
-  margin: "0",
-  letterSpacing: "-0.5px",
-};
-
-const socialProofText = {
-  fontSize: "14px",
-  color: "#6b6b6b",
-  margin: "4px 0 0 0",
 };

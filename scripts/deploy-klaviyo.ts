@@ -9,6 +9,8 @@ import "dotenv/config";
 import { render } from "@react-email/render";
 import * as fs from "fs";
 import * as path from "path";
+import { assertNoEscapedTags } from "./klaviyo-tags";
+import { finishEmailHtml } from "./email-html";
 
 const KLAVIYO_API_KEY = process.env.KLAVIYO_API_KEY;
 if (!KLAVIYO_API_KEY) {
@@ -63,7 +65,9 @@ async function deployTemplate(key: string, entry: TemplateEntry) {
     path.resolve(__dirname, `../emails/templates/klaviyo/${entry.module}.tsx`)
   );
   const Component = mod.default;
-  const html = await render(Component());
+  // React escapes the quotes inside Klaviyo's tags; undo that, or the tags render blank.
+  const html = finishEmailHtml(await render(Component()));
+  assertNoEscapedTags(html, key);
 
   let templateId = entry.klaviyo_template_id;
 

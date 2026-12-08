@@ -4,6 +4,7 @@ import {
   Cta,
   DetailCard,
   Eyebrow,
+  Greeting,
   Heading,
   IfField,
   SignOff,
@@ -12,12 +13,13 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_CANCELLED: a client's booking with the practice has been cancelled. */
+/** PROVIDER_BOOKING_CANCELLED: a client's booking with the expert has been cancelled. */
 export default function ProviderBookingCancelledEmail() {
   return (
-    <TransactionalLayout preview={`${field("client_name")}'s booking has been cancelled`} title="For Providers">
+    <TransactionalLayout preview={`${field("client_name")}'s booking has been cancelled`} title="For Experts">
       <Eyebrow>Booking cancelled</Eyebrow>
-      <Heading>{field("client_name")}'s booking is cancelled.</Heading>
+      <Heading>{field("client_name")}'s Booking Is Cancelled</Heading>
+      <Greeting />
       <Body>
         This slot is free again. Here's what was booked, in case you want to follow up.
       </Body>

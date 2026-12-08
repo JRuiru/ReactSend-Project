@@ -12,12 +12,12 @@ import { EmailLayout } from "../../components/EmailLayout";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { SecondaryButton } from "../../components/SecondaryButton";
 
-const CDN = "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg";
-const BASE_URL = "https://seemyhealth.ai";
+import { hiFirstName } from "../../components/klaviyo";
+import { PAGES, tagged } from "../../components/links";
 
 export default function SunsetFinalGoodbye() {
   return (
-    <EmailLayout preview="Last chance to stay subscribed — we're cleaning up our list.">
+    <EmailLayout marketing preview="Last chance to stay subscribed. We're tidying up our list.">
 
       {/* ── Badge ── */}
       <Section style={badgeWrapper}>
@@ -28,23 +28,22 @@ export default function SunsetFinalGoodbye() {
 
       {/* ── Greeting ── */}
       <Section style={greetingSection}>
-        <Text style={heading}>This is our last email.</Text>
+        <Text style={heading}>This Is Our Last Email</Text>
         <Text style={paragraph}>
-          We sent you an email a few days ago asking if you wanted to stay
-          subscribed. Since we haven't heard back, we're going to remove you
-          from our mailing list.
+          {hiFirstName()} we asked a few days ago whether you'd like to stay
+          subscribed. We haven't heard back, so we'll take you off our list.
         </Text>
       </Section>
 
       {/* ── Want to Stay Card ── */}
       <Section style={lastChanceCard}>
-        <Text style={lastChanceTitle}>Want to stay?</Text>
+        <Text style={lastChanceTitle}>Want to Stay?</Text>
         <Text style={lastChanceDesc}>
-          Just click the button below and you'll stay on our list. If not, no
-          worries. You can always come back to seemyhealth.ai anytime.
+          Tap the button below and you'll stay on our list. If not, no
+          worries. seemyhealth.ai is always here when you want it.
         </Text>
         <Section style={ctaCenter}>
-          <PrimaryButton href={`${BASE_URL}/shop`}>
+          <PrimaryButton href={tagged(PAGES.shop, "klaviyo", "sunset-2-stay")}>
             Keep Me Subscribed
           </PrimaryButton>
         </Section>
@@ -54,12 +53,12 @@ export default function SunsetFinalGoodbye() {
 
       {/* ── What You'll Miss ── */}
       <Text style={sectionLabel}>WHAT YOU'LL MISS</Text>
-      <Text style={sectionHeading}>We'll miss you too.</Text>
+      <Text style={sectionHeading}>We'll Miss You Too</Text>
 
       <Section style={missCard}>
         <Text style={missText}>
-          Exclusive offers, new product launches, health tips, and early access
-          to features. We only email a few times a month and never spam.
+          Offers when we run them, news of new devices, device tips and
+          what's new in the app.
         </Text>
       </Section>
 
@@ -67,16 +66,12 @@ export default function SunsetFinalGoodbye() {
 
       {/* ── Italic Note ── */}
       <Text style={italicNote}>
-        If you don't click, we'll unsubscribe you automatically within 48 hours.
-        You can always re-subscribe anytime at seemyhealth.ai.
+        If we don't hear from you, we'll take you off our list soon. You can
+        sign up again any time at seemyhealth.ai.
       </Text>
 
-      <Hr style={divider} />
-
-      {/* ── Footer Note ── */}
-      <Text style={footerNote}>
-        This is the last email in this series. Thank you for being part of the
-        SeeMyHealth community.
+      <Text style={italicNote}>
+        Thank you for being part of SeeMyHealth.
       </Text>
 
     </EmailLayout>
@@ -205,10 +200,3 @@ const italicNote = {
   fontStyle: "italic" as const,
 };
 
-const footerNote = {
-  fontSize: "13px",
-  color: "#525252",
-  textAlign: "center" as const,
-  margin: "0",
-  lineHeight: "20px",
-};
