@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_DISPUTE_UPDATED: a client raised a problem with a session, or the dispute moved on. */
+/** provider_dispute_updated: a client raised a problem with a session, or the dispute moved on. */
 export default function ProviderDisputeUpdatedEmail() {
   return (
     <TransactionalLayout preview="There's news on a dispute" title="For Experts">

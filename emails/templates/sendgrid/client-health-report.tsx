@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_HEALTH_REPORT: the periodic (weekly or monthly) health report is ready in the app. */
+/** client_health_report: the periodic (weekly or monthly) health report is ready in the app. */
 export default function HealthReportEmail() {
   return (
     <TransactionalLayout preview="Your report is in. Come and have a look.">

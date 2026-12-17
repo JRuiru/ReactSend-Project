@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_FORM_COMPLETED: a client sent their answers to a form or check-in. */
+/** provider_form_completed: a client sent their answers to a form or check-in. */
 export default function ProviderFormCompletedEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")} sent their answers`} title="For Experts">

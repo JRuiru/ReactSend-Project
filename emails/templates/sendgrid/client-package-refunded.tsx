@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_PACKAGE_REFUNDED: unused package credits have been refunded. */
+/** client_package_refunded: unused package credits have been refunded. */
 export default function PackageRefundedEmail() {
   return (
     <TransactionalLayout preview="Your unused credits have been refunded.">

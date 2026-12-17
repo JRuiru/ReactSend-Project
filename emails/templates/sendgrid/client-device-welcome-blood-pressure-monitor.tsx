@@ -15,7 +15,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_DEVICE_WELCOME_BLOOD_PRESSURE_MONITOR: the first time this account paired a blood pressure
+ * client_device_welcome_blood_pressure_monitor: the first time this account paired a blood pressure
  * monitor. Calm and practical: how to measure well and what the two ways of using it mean, in the
  * app's own words (BPWords: the measuring steps, the User button, Just me and Shared), never what a
  * reading means. model is "BP Monitor", or blank when the app did not know it.

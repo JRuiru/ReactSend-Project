@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_BOOKING_REMINDER: a booked visit is coming up. */
+/** client_booking_reminder: a booked visit is coming up. */
 export default function AppointmentReminderEmail() {
   return (
     <TransactionalLayout preview="Your session is coming up. A quick reminder.">

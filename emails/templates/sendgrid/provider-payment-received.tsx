@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_PAYMENT_RECEIVED: a client's payment to the expert has come through. */
+/** provider_payment_received: a client's payment to the expert has come through. */
 export default function ProviderPaymentReceivedEmail() {
   return (
     <TransactionalLayout preview={`Payment received from ${field("client_name")}`} title="For Experts">

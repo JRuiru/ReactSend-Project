@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_SERVICE_BACK: a service the client asked about ("Tell me when it's back") is offered again at the centre. */
+/** client_service_back: a service the client asked about ("Tell me when it's back") is offered again at the centre. */
 export default function ServiceBackEmail() {
   return (
     <TransactionalLayout preview="A service you asked about is back.">

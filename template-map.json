@@ -4,14 +4,14 @@
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-welcome",
     "sendgrid_template_id": "d-d3a2c264613a490bbec73d732eaf5e04",
-    "type": "CLIENT_WELCOME"
+    "type": "client_welcome"
   },
   "client-booking-reminder": {
     "name": "Client: Booking Reminder",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-booking-reminder",
     "sendgrid_template_id": "d-1d247a43f50847f19ebc2004d8f72c5d",
-    "type": "CLIENT_BOOKING_REMINDER"
+    "type": "client_booking_reminder"
   },
   "challenge-won": {
     "name": "Challenge Won",
@@ -24,7 +24,7 @@
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-family-request",
     "sendgrid_template_id": "d-f60257d5cb68483ab99557f1669474b5",
-    "type": "CLIENT_FAMILY_REQUEST"
+    "type": "client_family_request"
   },
   "password-reset": {
     "name": "Password Reset",
@@ -37,7 +37,7 @@
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-health-report",
     "sendgrid_template_id": "d-fe610f23d31d4d2498464786c29f1027",
-    "type": "CLIENT_HEALTH_REPORT"
+    "type": "client_health_report"
   },
   "challenge-invite": {
     "name": "Challenge Invite",
@@ -92,35 +92,35 @@
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-booking-confirmed",
     "sendgrid_template_id": "d-d92882ef656c43f699d20506a7f8ac17",
-    "type": "CLIENT_BOOKING_CONFIRMED"
+    "type": "client_booking_confirmed"
   },
   "client-booking-cancelled": {
     "name": "Client: Booking Cancelled",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-booking-cancelled",
     "sendgrid_template_id": "d-fc873ff98d2c4d29a96863ad5bc2a7ec",
-    "type": "CLIENT_BOOKING_CANCELLED"
+    "type": "client_booking_cancelled"
   },
   "client-payment-successful": {
     "name": "Client: Payment Successful",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-payment-successful",
     "sendgrid_template_id": "d-d7bbb2106f854490b45125bb0a495039",
-    "type": "CLIENT_PAYMENT_SUCCESSFUL"
+    "type": "client_payment_successful"
   },
   "client-payment-failed": {
     "name": "Client: Payment Failed",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-payment-failed",
     "sendgrid_template_id": "d-76fcc55af40c488f8cd74cc0c33fac1a",
-    "type": "CLIENT_PAYMENT_FAILED"
+    "type": "client_payment_failed"
   },
   "client-payment-refunded": {
     "name": "Client: Payment Refunded",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-payment-refunded",
     "sendgrid_template_id": "d-c8bb5383b1cc46c7976c327d3ff00c6a",
-    "type": "CLIENT_PAYMENT_REFUNDED"
+    "type": "client_payment_refunded"
   },
   "practice-created": {
     "name": "Practice Created",
@@ -139,167 +139,167 @@
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-team-invite",
     "sendgrid_template_id": "d-e354a68dffd14f94a8959d614e59d242",
-    "type": "PROVIDER_TEAM_INVITE"
+    "type": "provider_team_invite"
   },
   "provider-team-member-removed": {
     "name": "Provider: Team Member Removed",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-team-member-removed",
     "sendgrid_template_id": "d-b6969e1858874464a902bfff69ea6589",
-    "type": "PROVIDER_TEAM_MEMBER_REMOVED"
+    "type": "provider_team_member_removed"
   },
   "provider-booking-created": {
     "name": "Provider: Booking Created",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-booking-created",
     "sendgrid_template_id": "d-da51a24426664eeb9d4147ccb2efc61e",
-    "type": "PROVIDER_BOOKING_CREATED"
+    "type": "provider_booking_created"
   },
   "provider-booking-cancelled": {
     "name": "Provider: Booking Cancelled",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-booking-cancelled",
     "sendgrid_template_id": "d-5876c18d08ea41deabbf6961eb1ec059",
-    "type": "PROVIDER_BOOKING_CANCELLED"
+    "type": "provider_booking_cancelled"
   },
   "provider-booking-confirmed": {
     "name": "Provider: Booking Confirmed",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-booking-confirmed",
     "sendgrid_template_id": "d-f51e2e068ee5439388d74203b01e33c6",
-    "type": "PROVIDER_BOOKING_CONFIRMED"
+    "type": "provider_booking_confirmed"
   },
   "provider-booking-reminder": {
     "name": "Provider: Booking Reminder",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-booking-reminder",
     "sendgrid_template_id": "d-95ee38b6c99442e896cfb0f95b6118de",
-    "type": "PROVIDER_BOOKING_REMINDER"
+    "type": "provider_booking_reminder"
   },
   "provider-payment-received": {
     "name": "Provider: Payment Received",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-payment-received",
     "sendgrid_template_id": "d-ccff0b64443d4059a9775f069ca32dff",
-    "type": "PROVIDER_PAYMENT_RECEIVED"
+    "type": "provider_payment_received"
   },
   "client-account-data-deleted": {
     "name": "Client: Account Data Deleted",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-account-data-deleted",
-    "type": "CLIENT_ACCOUNT_DATA_DELETED",
+    "type": "client_account_data_deleted",
     "sendgrid_template_id": "d-43d51f52fc024e7186b7dd358d180b0d"
   },
   "client-booking-rescheduled": {
     "name": "Client: Booking Rescheduled",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-booking-rescheduled",
-    "type": "CLIENT_BOOKING_RESCHEDULED",
+    "type": "client_booking_rescheduled",
     "sendgrid_template_id": "d-bf1d64a735854a7396938d469763481d"
   },
   "client-booking-new-time-proposed": {
     "name": "Client: Booking New Time Proposed",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-booking-new-time-proposed",
-    "type": "CLIENT_BOOKING_NEW_TIME_PROPOSED",
+    "type": "client_booking_new_time_proposed",
     "sendgrid_template_id": "d-b04b98fad36240cf9bf7009ff4f56ede"
   },
   "client-account-created": {
     "name": "Client: Account Created",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-account-created",
-    "type": "CLIENT_ACCOUNT_CREATED",
+    "type": "client_account_created",
     "sendgrid_template_id": "d-8694a554bea4419d92d0b2db015a649b"
   },
   "client-verification-code": {
     "name": "Client: Verification Code",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-verification-code",
-    "type": "CLIENT_VERIFICATION_CODE",
+    "type": "client_verification_code",
     "sendgrid_template_id": "d-98766778bea446dd8bb0f05411709d52"
   },
   "client-email-verification": {
     "name": "Client: Email Verification",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-email-verification",
-    "type": "CLIENT_EMAIL_VERIFICATION",
+    "type": "client_email_verification",
     "sendgrid_template_id": "d-4cc219dba5824cbfaec9541321ee53cb"
   },
   "client-package-refunded": {
     "name": "Client: Package Refunded",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-package-refunded",
-    "type": "CLIENT_PACKAGE_REFUNDED",
+    "type": "client_package_refunded",
     "sendgrid_template_id": "d-b6564fe2698c4a7ebdbfc682fe47dcfd"
   },
   "staff-report": {
     "name": "Staff: Report",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "staff-report",
-    "type": "STAFF_REPORT",
+    "type": "staff_report",
     "sendgrid_template_id": "d-7dc548c20cad4b6aa03127b906cc7a29"
   },
   "client-store-discount-issued": {
     "name": "Client: Store Discount Issued",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-store-discount-issued",
-    "type": "CLIENT_STORE_DISCOUNT_ISSUED",
+    "type": "client_store_discount_issued",
     "sendgrid_template_id": "d-49884891b21b45389552d2edc015935e"
   },
   "client-device-welcome-ring": {
     "name": "Client: Device Welcome Ring",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-device-welcome-ring",
-    "type": "CLIENT_DEVICE_WELCOME_RING",
+    "type": "client_device_welcome_ring",
     "sendgrid_template_id": "d-fa7de512d8f54e82a4dfbb7b969305fe"
   },
   "client-device-welcome-scale": {
     "name": "Client: Device Welcome Scale",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-device-welcome-scale",
-    "type": "CLIENT_DEVICE_WELCOME_SCALE",
+    "type": "client_device_welcome_scale",
     "sendgrid_template_id": "d-b5f9a039d2be4b14a54c84f6a5722f63"
   },
   "client-device-welcome-blood-pressure-monitor": {
     "name": "Client: Device Welcome Blood Pressure Monitor",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-device-welcome-blood-pressure-monitor",
-    "type": "CLIENT_DEVICE_WELCOME_BLOOD_PRESSURE_MONITOR",
+    "type": "client_device_welcome_blood_pressure_monitor",
     "sendgrid_template_id": "d-d7fd8168c6684d14bd9ddc22a8538a7c"
   },
   "client-device-welcome-bottle": {
     "name": "Client: Device Welcome Bottle",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-device-welcome-bottle",
-    "type": "CLIENT_DEVICE_WELCOME_BOTTLE",
+    "type": "client_device_welcome_bottle",
     "sendgrid_template_id": "d-83bf516f70cf43cb82d650804b366000"
   },
   "client-device-welcome-blood-analyzer": {
     "name": "Client: Device Welcome Blood Analyzer",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-device-welcome-blood-analyzer",
-    "type": "CLIENT_DEVICE_WELCOME_BLOOD_ANALYZER",
+    "type": "client_device_welcome_blood_analyzer",
     "sendgrid_template_id": "d-e43e2b7ec8924e46b53f25980c1edfb1"
   },
   "client-device-complete-set": {
     "name": "Client: Device Complete Set",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-device-complete-set",
-    "type": "CLIENT_DEVICE_COMPLETE_SET",
+    "type": "client_device_complete_set",
     "sendgrid_template_id": "d-acb8e7db33bc48fcb13156ad271462b9"
   },
   "client-shop-account-ready": {
     "name": "Client: Shop Account Ready",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-shop-account-ready",
-    "type": "CLIENT_SHOP_ACCOUNT_READY",
+    "type": "client_shop_account_ready",
     "sendgrid_template_id": "d-307ef8f4811042ff90e323bca04f8491"
   },
   "client-shop-account-connect": {
     "name": "Client: Shop Account Connect",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-shop-account-connect",
-    "type": "CLIENT_SHOP_ACCOUNT_CONNECT",
+    "type": "client_shop_account_connect",
     "sendgrid_template_id": "d-257a331c7e384a99a62c09970247b0a2"
   },
   "client-appointment-soon": {
@@ -307,202 +307,202 @@
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-appointment-soon",
     "sendgrid_template_id": "d-ba2342c06ee248179287dc5548659479",
-    "type": "CLIENT_APPOINTMENT_SOON"
+    "type": "client_appointment_soon"
   },
   "client-booking-now-virtual": {
     "name": "Client: Booking Now Virtual",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-booking-now-virtual",
     "sendgrid_template_id": "d-65b21533620b407fa7bbc7a65dc7628c",
-    "type": "CLIENT_BOOKING_NOW_VIRTUAL"
+    "type": "client_booking_now_virtual"
   },
   "client-centre-terms-updated": {
     "name": "Client: Centre Terms Updated",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-centre-terms-updated",
     "sendgrid_template_id": "d-dd31adb48724400795095a80a881c1fd",
-    "type": "CLIENT_CENTRE_TERMS_UPDATED"
+    "type": "client_centre_terms_updated"
   },
   "client-dispute-updated": {
     "name": "Client: Dispute Updated",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-dispute-updated",
     "sendgrid_template_id": "d-958e0ec739a1430b92a8f74eaa34800f",
-    "type": "CLIENT_DISPUTE_UPDATED"
+    "type": "client_dispute_updated"
   },
   "client-expert-cancelled": {
     "name": "Client: Expert Cancelled",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-expert-cancelled",
     "sendgrid_template_id": "d-9586263d74dc476f92a5ac79a53ccd77",
-    "type": "CLIENT_EXPERT_CANCELLED"
+    "type": "client_expert_cancelled"
   },
   "client-form-requested": {
     "name": "Client: Form Requested",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-form-requested",
     "sendgrid_template_id": "d-7999e9218c444aea8149d04238f6c0e9",
-    "type": "CLIENT_FORM_REQUESTED"
+    "type": "client_form_requested"
   },
   "client-group-email-invite": {
     "name": "Client: Group Email Invite",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-group-email-invite",
     "sendgrid_template_id": "d-b3573ccc667742419a70214ede6e0f6a",
-    "type": "CLIENT_GROUP_EMAIL_INVITE"
+    "type": "client_group_email_invite"
   },
   "client-group-invited": {
     "name": "Client: Group Invited",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-group-invited",
     "sendgrid_template_id": "d-1de88f2a865b4f069958204ce04f59ab",
-    "type": "CLIENT_GROUP_INVITED"
+    "type": "client_group_invited"
   },
   "client-group-session-changed": {
     "name": "Client: Group Session Changed",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-group-session-changed",
     "sendgrid_template_id": "d-14a77694f9f945f39e9cfd6d1cf84d8a",
-    "type": "CLIENT_GROUP_SESSION_CHANGED"
+    "type": "client_group_session_changed"
   },
   "client-group-updated": {
     "name": "Client: Group Updated",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-group-updated",
     "sendgrid_template_id": "d-750d5787aaa244a8925ccde61dd17fb0",
-    "type": "CLIENT_GROUP_UPDATED"
+    "type": "client_group_updated"
   },
   "client-package-expiring": {
     "name": "Client: Package Expiring",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-package-expiring",
     "sendgrid_template_id": "d-ab733d96f4ed457a9a1bbaea4a8a1422",
-    "type": "CLIENT_PACKAGE_EXPIRING"
+    "type": "client_package_expiring"
   },
   "client-package-extension-answered": {
     "name": "Client: Package Extension Answered",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-package-extension-answered",
     "sendgrid_template_id": "d-a7c64be527e947bab6600aa673bea04d",
-    "type": "CLIENT_PACKAGE_EXTENSION_ANSWERED"
+    "type": "client_package_extension_answered"
   },
   "client-queue-called": {
     "name": "Client: Queue Called",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-queue-called",
     "sendgrid_template_id": "d-8cb1de9676ee4fb9b91fe8c7e4464c3a",
-    "type": "CLIENT_QUEUE_CALLED"
+    "type": "client_queue_called"
   },
   "client-queue-nearly": {
     "name": "Client: Queue Nearly",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-queue-nearly",
     "sendgrid_template_id": "d-38a84568f1b5440496ebea6e099c4d2c",
-    "type": "CLIENT_QUEUE_NEARLY"
+    "type": "client_queue_nearly"
   },
   "client-review-prompt": {
     "name": "Client: Review Prompt",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-review-prompt",
     "sendgrid_template_id": "d-019221597f0e49508a33d0b2a44cd2a6",
-    "type": "CLIENT_REVIEW_PROMPT"
+    "type": "client_review_prompt"
   },
   "client-review-reminder": {
     "name": "Client: Review Reminder",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-review-reminder",
     "sendgrid_template_id": "d-3df1d4d5de5f4844b9f6bf27096026ab",
-    "type": "CLIENT_REVIEW_REMINDER"
+    "type": "client_review_reminder"
   },
   "client-service-back": {
     "name": "Client: Service Back",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-service-back",
     "sendgrid_template_id": "d-9ce881c2aed4402ca2da11327773964c",
-    "type": "CLIENT_SERVICE_BACK"
+    "type": "client_service_back"
   },
   "client-team-item-shared": {
     "name": "Client: Team Item Shared",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-team-item-shared",
     "sendgrid_template_id": "d-34785ce5c24a4172be545d95d6440b92",
-    "type": "CLIENT_TEAM_ITEM_SHARED"
+    "type": "client_team_item_shared"
   },
   "client-video-room-open": {
     "name": "Client: Video Room Open",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "client-video-room-open",
     "sendgrid_template_id": "d-63b9201e095e453886365a31dea0d312",
-    "type": "CLIENT_VIDEO_ROOM_OPEN"
+    "type": "client_video_room_open"
   },
   "provider-booking-handed-over": {
     "name": "Provider: Booking Handed Over",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-booking-handed-over",
     "sendgrid_template_id": "d-ce058d0a6e054e309e04182025c80442",
-    "type": "PROVIDER_BOOKING_HANDED_OVER"
+    "type": "provider_booking_handed_over"
   },
   "provider-booking-moved": {
     "name": "Provider: Booking Moved",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-booking-moved",
     "sendgrid_template_id": "d-3aea43024bd34fb490418b55a4edbd41",
-    "type": "PROVIDER_BOOKING_MOVED"
+    "type": "provider_booking_moved"
   },
   "provider-booking-now-virtual": {
     "name": "Provider: Booking Now Virtual",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-booking-now-virtual",
     "sendgrid_template_id": "d-57b19893a3a84bf4a80f26bbf328e2ac",
-    "type": "PROVIDER_BOOKING_NOW_VIRTUAL"
+    "type": "provider_booking_now_virtual"
   },
   "provider-booking-rebooked": {
     "name": "Provider: Booking Rebooked",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-booking-rebooked",
     "sendgrid_template_id": "d-9fea4deac901418c93a41bef526d893d",
-    "type": "PROVIDER_BOOKING_REBOOKED"
+    "type": "provider_booking_rebooked"
   },
   "provider-client-risk": {
     "name": "Provider: Client Risk",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-client-risk",
     "sendgrid_template_id": "d-d61d25a543dd456b85f8d471a207a9ab",
-    "type": "PROVIDER_CLIENT_RISK"
+    "type": "provider_client_risk"
   },
   "provider-client-waiting": {
     "name": "Provider: Client Waiting",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-client-waiting",
     "sendgrid_template_id": "d-b3fd329fc74041c49343111d15284866",
-    "type": "PROVIDER_CLIENT_WAITING"
+    "type": "provider_client_waiting"
   },
   "provider-dispute-updated": {
     "name": "Provider: Dispute Updated",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-dispute-updated",
     "sendgrid_template_id": "d-a6f23b15d9564e04b9eef89684f2c164",
-    "type": "PROVIDER_DISPUTE_UPDATED"
+    "type": "provider_dispute_updated"
   },
   "provider-form-completed": {
     "name": "Provider: Form Completed",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-form-completed",
     "sendgrid_template_id": "d-f5d83f4fa9ca4e279997e8d05eb32760",
-    "type": "PROVIDER_FORM_COMPLETED"
+    "type": "provider_form_completed"
   },
   "provider-package-extension-requested": {
     "name": "Provider: Package Extension Requested",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-package-extension-requested",
     "sendgrid_template_id": "d-1b867ea3ff564d9c9f31d2a4d5c93cde",
-    "type": "PROVIDER_PACKAGE_EXTENSION_REQUESTED"
+    "type": "provider_package_extension_requested"
   },
   "provider-session-missed": {
     "name": "Provider: Session Missed",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
     "module": "provider-session-missed",
     "sendgrid_template_id": "d-a3b4d941ed064e818c26be4ad65f7cc7",
-    "type": "PROVIDER_SESSION_MISSED"
+    "type": "provider_session_missed"
   }
 }

@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_CLIENT_RISK: a client's check-in answers say they may be at risk; sent the moment they submit. */
+/** provider_client_risk: a client's check-in answers say they may be at risk; sent the moment they submit. */
 export default function ProviderClientRiskEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")}'s check-in needs you now`} title="For Experts">

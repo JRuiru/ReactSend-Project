@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_REVIEW_PROMPT: after a session, asks the client to review their expert. */
+/** client_review_prompt: after a session, asks the client to review their expert. */
 export default function ReviewPromptEmail() {
   return (
     <TransactionalLayout preview="How was your session? A quick review helps others choose.">

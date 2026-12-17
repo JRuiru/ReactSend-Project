@@ -12,7 +12,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_VERIFICATION_CODE: a walk-in at a centre's counter. The code is read back to the staff,
+ * client_verification_code: a walk-in at a centre's counter. The code is read back to the staff,
  * never clicked, so there is no button. Calm: it is a security code.
  */
 export default function ClientVerificationCodeEmail() {

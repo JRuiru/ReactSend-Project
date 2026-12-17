@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_REVIEW_REMINDER: a gentle second ask to review a session the client hasn't reviewed yet. */
+/** client_review_reminder: a gentle second ask to review a session the client hasn't reviewed yet. */
 export default function ReviewReminderEmail() {
   return (
     <TransactionalLayout preview="Got a minute? Your review helps others choose.">

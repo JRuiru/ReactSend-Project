@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_MOVED: a client moved their session to a new time. */
+/** provider_booking_moved: a client moved their session to a new time. */
 export default function ProviderBookingMovedEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")} moved their session`} title="For Experts">

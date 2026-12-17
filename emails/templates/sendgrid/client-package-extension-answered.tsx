@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_PACKAGE_EXTENSION_ANSWERED: the expert answered a request for more time on a package (granted or declined). */
+/** client_package_extension_answered: the expert answered a request for more time on a package (granted or declined). */
 export default function PackageExtensionAnsweredEmail() {
   return (
     <TransactionalLayout preview="Your expert has answered your request for more time.">

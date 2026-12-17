@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_PAYMENT_FAILED: a booking payment did not go through. Calm and kind, never jokey. */
+/** client_payment_failed: a booking payment did not go through. Calm and kind, never jokey. */
 export default function PaymentFailedEmail() {
   return (
     <TransactionalLayout preview="Your payment didn't go through. Here's how to sort it.">

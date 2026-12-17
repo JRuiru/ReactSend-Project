@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_PACKAGE_EXTENSION_REQUESTED: a client asked the expert for more time on a package. */
+/** provider_package_extension_requested: a client asked the expert for more time on a package. */
 export default function ProviderPackageExtensionRequestedEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")} asked for more time on their package`} title="For Experts">

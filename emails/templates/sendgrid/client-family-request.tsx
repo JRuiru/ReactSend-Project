@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_FAMILY_REQUEST: someone asks this person to join their family circle. */
+/** client_family_request: someone asks this person to join their family circle. */
 export default function FamilyInviteEmail() {
   return (
     <TransactionalLayout preview="Somebody would like you in their family circle.">

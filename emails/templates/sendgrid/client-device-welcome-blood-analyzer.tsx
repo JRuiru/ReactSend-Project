@@ -17,7 +17,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_DEVICE_WELCOME_BLOOD_ANALYZER: the first time this account paired a blood analyser (Hema
+ * client_device_welcome_blood_analyzer: the first time this account paired a blood analyser (Hema
  * One). Calm and practical: how to test well and what the two ways of using it mean, in the app's own
  * words (BloodAnalyzerWords: the test steps, a strip per test, Just me and Shared), never what a
  * result means. model is "Hema One", or blank when the app did not know it.

@@ -10,7 +10,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_ACCOUNT_DATA_DELETED: sent at the purge, when the account and everything in it is gone. No link, and the
+ * client_account_data_deleted: sent at the purge, when the account and everything in it is gone. No link, and the
  * greeting has no name (the account no longer exists). Calm: this is a deletion, not a moment for jokes.
  */
 export default function AccountDataDeletedEmail() {

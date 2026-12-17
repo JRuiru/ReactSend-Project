@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_QUEUE_CALLED: it's the client's turn in a centre's walk-in queue, and where to go. */
+/** client_queue_called: it's the client's turn in a centre's walk-in queue, and where to go. */
 export default function QueueCalledEmail() {
   return (
     <TransactionalLayout preview="It's your turn. Head over now.">

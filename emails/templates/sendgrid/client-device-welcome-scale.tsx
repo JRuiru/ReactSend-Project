@@ -15,7 +15,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_DEVICE_WELCOME_SCALE: the first time this account paired a scale. How to weigh in well, in
+ * client_device_welcome_scale: the first time this account paired a scale. How to weigh in well, in
  * the app's own words (ScaleWords: barefoot on the pads, the Pro's handles, before you weigh in, Just
  * me and Shared). model is "The Scale" or "The Scale Pro" (blank when the app did not know it), which
  * picks the stance: the Pro reads through its handles too.

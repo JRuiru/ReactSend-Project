@@ -16,7 +16,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_DEVICE_WELCOME_BOTTLE: the first time this account paired a bottle (Hydra One). Every sip
+ * client_device_welcome_bottle: the first time this account paired a bottle (Hydra One). Every sip
  * counted with no logging, and the glow reminders, in the app's own words (BottleWords: sips counted,
  * glow reminders, Smart timing, charging, syncing). model is "Hydra One", or blank when the app did
  * not know it. The bottle is one per account, so there is no Just me or Shared to explain.

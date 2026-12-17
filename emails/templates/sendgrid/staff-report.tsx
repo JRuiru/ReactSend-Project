@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** STAFF_REPORT: a person reported something in the app; internal to the SeeMyHealth team. */
+/** staff_report: a person reported something in the app; internal to the SeeMyHealth team. */
 export default function StaffReportEmail() {
   return (
     <TransactionalLayout preview={`New report: ${field("report_kind_label")}, ${field("item_name")}`} title="Staff">

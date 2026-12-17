@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_APPOINTMENT_SOON: sent an hour before a session starts, so the person can get ready or set off. */
+/** client_appointment_soon: sent an hour before a session starts, so the person can get ready or set off. */
 export default function AppointmentSoonEmail() {
   return (
     <TransactionalLayout preview="Your session starts in about an hour.">

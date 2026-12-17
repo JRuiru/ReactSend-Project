@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_GROUP_SESSION_CHANGED: a group session this client is a guest at has moved or been cancelled. */
+/** client_group_session_changed: a group session this client is a guest at has moved or been cancelled. */
 export default function GroupSessionChangedEmail() {
   return (
     <TransactionalLayout preview="There's a change to your group session.">

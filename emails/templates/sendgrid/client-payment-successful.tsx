@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_PAYMENT_SUCCESSFUL: the receipt for a booking payment. */
+/** client_payment_successful: the receipt for a booking payment. */
 export default function PaymentSuccessfulEmail() {
   return (
     <TransactionalLayout preview="Paid and sorted. Here's your receipt.">

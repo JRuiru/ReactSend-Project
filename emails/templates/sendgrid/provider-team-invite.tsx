@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_TEAM_INVITE: someone at a centre invites a colleague onto its team. */
+/** provider_team_invite: someone at a centre invites a colleague onto its team. */
 export default function ProviderTeamInviteEmail() {
   return (
     <TransactionalLayout preview={`You're invited to join ${field("practice_name")}`} title="For Experts">

@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_CENTRE_TERMS_UPDATED: a centre changed a document the client signed (consent form, waiver or terms). */
+/** client_centre_terms_updated: a centre changed a document the client signed (consent form, waiver or terms). */
 export default function CentreTermsUpdatedEmail() {
   return (
     <TransactionalLayout preview="A centre you've visited has updated a document you signed.">

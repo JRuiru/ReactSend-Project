@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_SESSION_MISSED: a session was recorded a no-show, the client's or the expert's. */
+/** provider_session_missed: a session was recorded a no-show, the client's or the expert's. */
 export default function ProviderSessionMissedEmail() {
   return (
     <TransactionalLayout preview={`Missed: ${field("client_name")}'s session`} title="For Experts">

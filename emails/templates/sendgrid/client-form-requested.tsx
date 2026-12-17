@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_FORM_REQUESTED: an expert asked the client to fill in a form. */
+/** client_form_requested: an expert asked the client to fill in a form. */
 export default function FormRequestedEmail() {
   return (
     <TransactionalLayout preview="Your expert has a form for you to fill in.">

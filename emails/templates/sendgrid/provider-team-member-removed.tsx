@@ -10,7 +10,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_TEAM_MEMBER_REMOVED: a team member's access to a centre has ended. */
+/** provider_team_member_removed: a team member's access to a centre has ended. */
 export default function ProviderMemberRemovedEmail() {
   return (
     <TransactionalLayout preview={`Your access to ${field("practice_name")} has ended`} title="For Experts">

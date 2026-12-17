@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_CLIENT_WAITING: a video session has started, the client is waiting and the expert hasn't joined. */
+/** provider_client_waiting: a video session has started, the client is waiting and the expert hasn't joined. */
 export default function ProviderClientWaitingEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")} is waiting for you`} title="For Experts">

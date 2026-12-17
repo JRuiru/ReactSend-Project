@@ -13,7 +13,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_SHOP_ACCOUNT_READY: a day after sign-up, the app account has been joined to a store account
+ * client_shop_account_ready: a day after sign-up, the app account has been joined to a store account
  * with the same verified email. Says which email to sign in with on the website. No marketing: the
  * store account was created with marketing consent off.
  */

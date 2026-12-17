@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_EMAIL_VERIFICATION: an email and password sign-up confirming the address is theirs. */
+/** client_email_verification: an email and password sign-up confirming the address is theirs. */
 export default function EmailVerificationEmail() {
   return (
     <TransactionalLayout preview="One tap to confirm this email is yours.">

@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_CANCELLED: a client's booking with the expert has been cancelled. */
+/** provider_booking_cancelled: a client's booking with the expert has been cancelled. */
 export default function ProviderBookingCancelledEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")}'s booking has been cancelled`} title="For Experts">

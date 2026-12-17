@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_BOOKING_NOW_VIRTUAL: the client changed their in-person session to a Video visit; this confirms it. */
+/** client_booking_now_virtual: the client changed their in-person session to a Video visit; this confirms it. */
 export default function BookingNowVirtualEmail() {
   return (
     <TransactionalLayout preview="Your session is now a video call. Join from the app.">

@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_DISPUTE_UPDATED: the client's dispute moved on (an offer, a reply, SeeMyHealth stepping in, a decision). */
+/** client_dispute_updated: the client's dispute moved on (an offer, a reply, SeeMyHealth stepping in, a decision). */
 export default function DisputeUpdatedEmail() {
   return (
     <TransactionalLayout preview="There's an update on your dispute.">

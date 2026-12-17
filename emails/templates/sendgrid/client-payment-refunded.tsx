@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_PAYMENT_REFUNDED: a booking payment has been refunded. */
+/** client_payment_refunded: a booking payment has been refunded. */
 export default function PaymentRefundedEmail() {
   return (
     <TransactionalLayout preview="Your refund is on its way.">

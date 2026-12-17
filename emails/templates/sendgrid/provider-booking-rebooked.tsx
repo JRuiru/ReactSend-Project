@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_REBOOKED: a client rebooked after the expert cancelled their session. */
+/** provider_booking_rebooked: a client rebooked after the expert cancelled their session. */
 export default function ProviderBookingRebookedEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")} has rebooked`} title="For Experts">

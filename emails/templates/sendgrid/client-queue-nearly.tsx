@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_QUEUE_NEARLY: it's almost the client's turn in a centre's walk-in queue. */
+/** client_queue_nearly: it's almost the client's turn in a centre's walk-in queue. */
 export default function QueueNearlyEmail() {
   return (
     <TransactionalLayout preview="It's almost your turn. Stay close.">

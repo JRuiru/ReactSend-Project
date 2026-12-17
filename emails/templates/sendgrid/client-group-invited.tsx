@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_GROUP_INVITED: a booker invited this client (who has an account) into their group session. */
+/** client_group_invited: a booker invited this client (who has an account) into their group session. */
 export default function GroupInvitedEmail() {
   return (
     <TransactionalLayout preview="You're invited to a group session, and your place is paid for.">

@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_TEAM_ITEM_SHARED: an expert on the client's team shared something (a plan update, an exercise, a goal, a note). */
+/** client_team_item_shared: an expert on the client's team shared something (a plan update, an exercise, a goal, a note). */
 export default function TeamItemSharedEmail() {
   return (
     <TransactionalLayout preview="Your expert shared something with you.">

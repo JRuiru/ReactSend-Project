@@ -47,7 +47,7 @@
       ]
     },
     "sendgrid/client-account-created": {
-      "type": "CLIENT_ACCOUNT_CREATED",
+      "type": "client_account_created",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -57,7 +57,7 @@
       ]
     },
     "sendgrid/client-account-data-deleted": {
-      "type": "CLIENT_ACCOUNT_DATA_DELETED",
+      "type": "client_account_data_deleted",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -66,7 +66,7 @@
       ]
     },
     "sendgrid/client-appointment-soon": {
-      "type": "CLIENT_APPOINTMENT_SOON",
+      "type": "client_appointment_soon",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -76,7 +76,7 @@
       ]
     },
     "sendgrid/client-booking-cancelled": {
-      "type": "CLIENT_BOOKING_CANCELLED",
+      "type": "client_booking_cancelled",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -86,7 +86,7 @@
       ]
     },
     "sendgrid/client-booking-confirmed": {
-      "type": "CLIENT_BOOKING_CONFIRMED",
+      "type": "client_booking_confirmed",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -96,7 +96,7 @@
       ]
     },
     "sendgrid/client-booking-new-time-proposed": {
-      "type": "CLIENT_BOOKING_NEW_TIME_PROPOSED",
+      "type": "client_booking_new_time_proposed",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -106,7 +106,7 @@
       ]
     },
     "sendgrid/client-booking-now-virtual": {
-      "type": "CLIENT_BOOKING_NOW_VIRTUAL",
+      "type": "client_booking_now_virtual",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -116,7 +116,7 @@
       ]
     },
     "sendgrid/client-booking-reminder": {
-      "type": "CLIENT_BOOKING_REMINDER",
+      "type": "client_booking_reminder",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -126,7 +126,7 @@
       ]
     },
     "sendgrid/client-booking-rescheduled": {
-      "type": "CLIENT_BOOKING_RESCHEDULED",
+      "type": "client_booking_rescheduled",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -136,7 +136,7 @@
       ]
     },
     "sendgrid/client-centre-terms-updated": {
-      "type": "CLIENT_CENTRE_TERMS_UPDATED",
+      "type": "client_centre_terms_updated",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -146,7 +146,7 @@
       ]
     },
     "sendgrid/client-device-complete-set": {
-      "type": "CLIENT_DEVICE_COMPLETE_SET",
+      "type": "client_device_complete_set",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bottle-black-bedside/public",
@@ -164,7 +164,7 @@
       ]
     },
     "sendgrid/client-device-welcome-blood-analyzer": {
-      "type": "CLIENT_DEVICE_WELCOME_BLOOD_ANALYZER",
+      "type": "client_device_welcome_blood_analyzer",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bp-breakfast-reading/public",
@@ -182,7 +182,7 @@
       ]
     },
     "sendgrid/client-device-welcome-blood-pressure-monitor": {
-      "type": "CLIENT_DEVICE_WELCOME_BLOOD_PRESSURE_MONITOR",
+      "type": "client_device_welcome_blood_pressure_monitor",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bottle-black-bedside/public",
@@ -199,7 +199,7 @@
       ]
     },
     "sendgrid/client-device-welcome-bottle": {
-      "type": "CLIENT_DEVICE_WELCOME_BOTTLE",
+      "type": "client_device_welcome_bottle",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bottle-smart-reminder/public",
@@ -217,7 +217,7 @@
       ]
     },
     "sendgrid/client-device-welcome-ring": {
-      "type": "CLIENT_DEVICE_WELCOME_RING",
+      "type": "client_device_welcome_ring",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bottle-black-bedside/public",
@@ -234,7 +234,7 @@
       ]
     },
     "sendgrid/client-device-welcome-scale": {
-      "type": "CLIENT_DEVICE_WELCOME_SCALE",
+      "type": "client_device_welcome_scale",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bottle-black-bedside/public",
@@ -251,7 +251,7 @@
       ]
     },
     "sendgrid/client-dispute-updated": {
-      "type": "CLIENT_DISPUTE_UPDATED",
+      "type": "client_dispute_updated",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -261,7 +261,7 @@
       ]
     },
     "sendgrid/client-email-verification": {
-      "type": "CLIENT_EMAIL_VERIFICATION",
+      "type": "client_email_verification",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -272,7 +272,7 @@
       ]
     },
     "sendgrid/client-expert-cancelled": {
-      "type": "CLIENT_EXPERT_CANCELLED",
+      "type": "client_expert_cancelled",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -282,7 +282,7 @@
       ]
     },
     "sendgrid/client-family-request": {
-      "type": "CLIENT_FAMILY_REQUEST",
+      "type": "client_family_request",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/app-family-sharing/public",
@@ -293,7 +293,7 @@
       ]
     },
     "sendgrid/client-form-requested": {
-      "type": "CLIENT_FORM_REQUESTED",
+      "type": "client_form_requested",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -303,7 +303,7 @@
       ]
     },
     "sendgrid/client-group-email-invite": {
-      "type": "CLIENT_GROUP_EMAIL_INVITE",
+      "type": "client_group_email_invite",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -313,7 +313,7 @@
       ]
     },
     "sendgrid/client-group-invited": {
-      "type": "CLIENT_GROUP_INVITED",
+      "type": "client_group_invited",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -323,7 +323,7 @@
       ]
     },
     "sendgrid/client-group-session-changed": {
-      "type": "CLIENT_GROUP_SESSION_CHANGED",
+      "type": "client_group_session_changed",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -333,7 +333,7 @@
       ]
     },
     "sendgrid/client-group-updated": {
-      "type": "CLIENT_GROUP_UPDATED",
+      "type": "client_group_updated",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -343,7 +343,7 @@
       ]
     },
     "sendgrid/client-health-report": {
-      "type": "CLIENT_HEALTH_REPORT",
+      "type": "client_health_report",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/lifestyle-athlete/public",
@@ -354,7 +354,7 @@
       ]
     },
     "sendgrid/client-package-expiring": {
-      "type": "CLIENT_PACKAGE_EXPIRING",
+      "type": "client_package_expiring",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -364,7 +364,7 @@
       ]
     },
     "sendgrid/client-package-extension-answered": {
-      "type": "CLIENT_PACKAGE_EXTENSION_ANSWERED",
+      "type": "client_package_extension_answered",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -374,7 +374,7 @@
       ]
     },
     "sendgrid/client-package-refunded": {
-      "type": "CLIENT_PACKAGE_REFUNDED",
+      "type": "client_package_refunded",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -384,7 +384,7 @@
       ]
     },
     "sendgrid/client-payment-failed": {
-      "type": "CLIENT_PAYMENT_FAILED",
+      "type": "client_payment_failed",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -394,7 +394,7 @@
       ]
     },
     "sendgrid/client-payment-refunded": {
-      "type": "CLIENT_PAYMENT_REFUNDED",
+      "type": "client_payment_refunded",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -404,7 +404,7 @@
       ]
     },
     "sendgrid/client-payment-successful": {
-      "type": "CLIENT_PAYMENT_SUCCESSFUL",
+      "type": "client_payment_successful",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -414,7 +414,7 @@
       ]
     },
     "sendgrid/client-queue-called": {
-      "type": "CLIENT_QUEUE_CALLED",
+      "type": "client_queue_called",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -424,7 +424,7 @@
       ]
     },
     "sendgrid/client-queue-nearly": {
-      "type": "CLIENT_QUEUE_NEARLY",
+      "type": "client_queue_nearly",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -434,7 +434,7 @@
       ]
     },
     "sendgrid/client-review-prompt": {
-      "type": "CLIENT_REVIEW_PROMPT",
+      "type": "client_review_prompt",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -444,7 +444,7 @@
       ]
     },
     "sendgrid/client-review-reminder": {
-      "type": "CLIENT_REVIEW_REMINDER",
+      "type": "client_review_reminder",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -454,7 +454,7 @@
       ]
     },
     "sendgrid/client-service-back": {
-      "type": "CLIENT_SERVICE_BACK",
+      "type": "client_service_back",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -464,7 +464,7 @@
       ]
     },
     "sendgrid/client-shop-account-connect": {
-      "type": "CLIENT_SHOP_ACCOUNT_CONNECT",
+      "type": "client_shop_account_connect",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -474,7 +474,7 @@
       ]
     },
     "sendgrid/client-shop-account-ready": {
-      "type": "CLIENT_SHOP_ACCOUNT_READY",
+      "type": "client_shop_account_ready",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -484,7 +484,7 @@
       ]
     },
     "sendgrid/client-store-discount-issued": {
-      "type": "CLIENT_STORE_DISCOUNT_ISSUED",
+      "type": "client_store_discount_issued",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bp-breakfast-reading/public",
@@ -501,7 +501,7 @@
       ]
     },
     "sendgrid/client-team-item-shared": {
-      "type": "CLIENT_TEAM_ITEM_SHARED",
+      "type": "client_team_item_shared",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -511,7 +511,7 @@
       ]
     },
     "sendgrid/client-verification-code": {
-      "type": "CLIENT_VERIFICATION_CODE",
+      "type": "client_verification_code",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -520,7 +520,7 @@
       ]
     },
     "sendgrid/client-video-room-open": {
-      "type": "CLIENT_VIDEO_ROOM_OPEN",
+      "type": "client_video_room_open",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -530,7 +530,7 @@
       ]
     },
     "sendgrid/client-welcome": {
-      "type": "CLIENT_WELCOME",
+      "type": "client_welcome",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/bp-breakfast-reading/public",
@@ -626,7 +626,7 @@
       ]
     },
     "sendgrid/provider-booking-cancelled": {
-      "type": "PROVIDER_BOOKING_CANCELLED",
+      "type": "provider_booking_cancelled",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -636,7 +636,7 @@
       ]
     },
     "sendgrid/provider-booking-confirmed": {
-      "type": "PROVIDER_BOOKING_CONFIRMED",
+      "type": "provider_booking_confirmed",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -646,7 +646,7 @@
       ]
     },
     "sendgrid/provider-booking-created": {
-      "type": "PROVIDER_BOOKING_CREATED",
+      "type": "provider_booking_created",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -656,7 +656,7 @@
       ]
     },
     "sendgrid/provider-booking-handed-over": {
-      "type": "PROVIDER_BOOKING_HANDED_OVER",
+      "type": "provider_booking_handed_over",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -666,7 +666,7 @@
       ]
     },
     "sendgrid/provider-booking-moved": {
-      "type": "PROVIDER_BOOKING_MOVED",
+      "type": "provider_booking_moved",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -676,7 +676,7 @@
       ]
     },
     "sendgrid/provider-booking-now-virtual": {
-      "type": "PROVIDER_BOOKING_NOW_VIRTUAL",
+      "type": "provider_booking_now_virtual",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -686,7 +686,7 @@
       ]
     },
     "sendgrid/provider-booking-rebooked": {
-      "type": "PROVIDER_BOOKING_REBOOKED",
+      "type": "provider_booking_rebooked",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -696,7 +696,7 @@
       ]
     },
     "sendgrid/provider-booking-reminder": {
-      "type": "PROVIDER_BOOKING_REMINDER",
+      "type": "provider_booking_reminder",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -706,7 +706,7 @@
       ]
     },
     "sendgrid/provider-client-risk": {
-      "type": "PROVIDER_CLIENT_RISK",
+      "type": "provider_client_risk",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -716,7 +716,7 @@
       ]
     },
     "sendgrid/provider-client-waiting": {
-      "type": "PROVIDER_CLIENT_WAITING",
+      "type": "provider_client_waiting",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -726,7 +726,7 @@
       ]
     },
     "sendgrid/provider-dispute-updated": {
-      "type": "PROVIDER_DISPUTE_UPDATED",
+      "type": "provider_dispute_updated",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -736,7 +736,7 @@
       ]
     },
     "sendgrid/provider-form-completed": {
-      "type": "PROVIDER_FORM_COMPLETED",
+      "type": "provider_form_completed",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -746,7 +746,7 @@
       ]
     },
     "sendgrid/provider-package-extension-requested": {
-      "type": "PROVIDER_PACKAGE_EXTENSION_REQUESTED",
+      "type": "provider_package_extension_requested",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -756,7 +756,7 @@
       ]
     },
     "sendgrid/provider-payment-received": {
-      "type": "PROVIDER_PAYMENT_RECEIVED",
+      "type": "provider_payment_received",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -766,7 +766,7 @@
       ]
     },
     "sendgrid/provider-session-missed": {
-      "type": "PROVIDER_SESSION_MISSED",
+      "type": "provider_session_missed",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -776,7 +776,7 @@
       ]
     },
     "sendgrid/provider-team-invite": {
-      "type": "PROVIDER_TEAM_INVITE",
+      "type": "provider_team_invite",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -786,7 +786,7 @@
       ]
     },
     "sendgrid/provider-team-member-removed": {
-      "type": "PROVIDER_TEAM_MEMBER_REMOVED",
+      "type": "provider_team_member_removed",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
@@ -834,7 +834,7 @@
       ]
     },
     "sendgrid/staff-report": {
-      "type": "STAFF_REPORT",
+      "type": "staff_report",
       "links": [
         "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
         "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",

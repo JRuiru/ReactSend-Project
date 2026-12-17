@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_NOW_VIRTUAL: a client made their in-person session a video call. */
+/** provider_booking_now_virtual: a client made their in-person session a video call. */
 export default function ProviderBookingNowVirtualEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")} made their session a video call`} title="For Experts">

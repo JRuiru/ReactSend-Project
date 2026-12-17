@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_EXPERT_CANCELLED: the expert cancelled the session; the client can rebook by a deadline or get their money back. */
+/** client_expert_cancelled: the expert cancelled the session; the client can rebook by a deadline or get their money back. */
 export default function ExpertCancelledEmail() {
   return (
     <TransactionalLayout preview="Your session was cancelled. Rebook, or get your money back.">

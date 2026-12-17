@@ -16,7 +16,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_DEVICE_COMPLETE_SET: a week after somebody's first pairing, the devices they don't have yet
+ * client_device_complete_set: a week after somebody's first pairing, the devices they don't have yet
  * (one or two), and their store discount when they hold an unused one. Never sent when nothing is
  * missing, so device_1 always has a value; device_2 and the discount may be blank. The names are the
  * store's (cmh-golang device_emails.go setDevices), so each picks its photo by name. action_url is the

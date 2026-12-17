@@ -14,7 +14,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_DEVICE_WELCOME_RING: the first time this account paired a ring. The first week's habits, in
+ * client_device_welcome_ring: the first time this account paired a ring. The first week's habits, in
  * the app's own words (RingWords: the fit, the charge, the sync, the finger it's on).
  */
 export default function DeviceWelcomeRingEmail() {

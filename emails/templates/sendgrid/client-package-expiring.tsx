@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_PACKAGE_EXPIRING: sent 30 and 7 days before a session package expires with sessions still left. */
+/** client_package_expiring: sent 30 and 7 days before a session package expires with sessions still left. */
 export default function PackageExpiringEmail() {
   return (
     <TransactionalLayout preview="You still have sessions left on your package. Book them before it expires.">

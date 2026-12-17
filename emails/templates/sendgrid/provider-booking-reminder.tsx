@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_REMINDER: a client's booking is coming up soon. */
+/** provider_booking_reminder: a client's booking is coming up soon. */
 export default function ProviderBookingReminderEmail() {
   return (
     <TransactionalLayout preview={`Coming up: ${field("client_name")} in ${field("time_until")}`} title="For Experts">

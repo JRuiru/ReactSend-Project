@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_BOOKING_CONFIRMED: a booking with an expert is confirmed. */
+/** client_booking_confirmed: a booking with an expert is confirmed. */
 export default function BookingConfirmedEmail() {
   return (
     <TransactionalLayout preview="You're booked in. Here's everything you need for your session.">

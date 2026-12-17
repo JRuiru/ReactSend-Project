@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_ACCOUNT_CREATED: a centre made an account for this person at the counter. */
+/** client_account_created: a centre made an account for this person at the counter. */
 export default function ClientAccountCreatedEmail() {
   return (
     <TransactionalLayout preview="Your SeeMyHealth account is ready. Finish setting up in a couple of taps.">

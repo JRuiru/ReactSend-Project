@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_CREATED: a client has booked a service with the expert. */
+/** provider_booking_created: a client has booked a service with the expert. */
 export default function ProviderBookingCreatedEmail() {
   return (
     <TransactionalLayout preview={`New booking from ${field("client_name")}`} title="For Experts">

@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_CONFIRMED: the client has paid and the booking is confirmed. */
+/** provider_booking_confirmed: the client has paid and the booking is confirmed. */
 export default function ProviderBookingConfirmedEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")} has paid. Booking confirmed.`} title="For Experts">

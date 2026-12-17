@@ -12,7 +12,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** PROVIDER_BOOKING_HANDED_OVER: a client moved their session to a colleague at the centre, at the same time. */
+/** provider_booking_handed_over: a client moved their session to a colleague at the centre, at the same time. */
 export default function ProviderBookingHandedOverEmail() {
   return (
     <TransactionalLayout preview={`${field("client_name")} moved their session to ${field("colleague_name")}`} title="For Experts">

@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_BOOKING_NEW_TIME_PROPOSED: an expert suggested a new time; the person accepts or declines in the app. */
+/** client_booking_new_time_proposed: an expert suggested a new time; the person accepts or declines in the app. */
 export default function AppointmentRescheduleProposedEmail() {
   return (
     <TransactionalLayout preview="Your expert suggested a new time. Your call.">

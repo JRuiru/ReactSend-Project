@@ -14,7 +14,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_STORE_DISCOUNT_ISSUED: a discount code for the SeeMyHealth store. The code is in the body only. */
+/** client_store_discount_issued: a discount code for the SeeMyHealth store. The code is in the body only. */
 export default function StoreDiscountIssuedEmail() {
   return (
     <TransactionalLayout preview="A store discount, just for you.">

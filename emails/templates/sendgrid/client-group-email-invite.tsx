@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_GROUP_EMAIL_INVITE: a booker invited someone by email (maybe with no account yet) to their group session. Email only. */
+/** client_group_email_invite: a booker invited someone by email (maybe with no account yet) to their group session. Email only. */
 export default function GroupEmailInviteEmail() {
   return (
     <TransactionalLayout preview="You're invited to a group session on SeeMyHealth.">

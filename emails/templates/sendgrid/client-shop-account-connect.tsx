@@ -12,7 +12,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_SHOP_ACCOUNT_CONNECT: a day after sign-up, for an account behind Apple's Hide My Email, which
+ * client_shop_account_connect: a day after sign-up, for an account behind Apple's Hide My Email, which
  * no store email can ever match. The button is a single-use connect link (seven days), where the
  * person signs in to the shop with the email they actually use.
  */

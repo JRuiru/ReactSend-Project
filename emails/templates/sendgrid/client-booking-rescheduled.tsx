@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_BOOKING_RESCHEDULED: a booking has moved to a new time. */
+/** client_booking_rescheduled: a booking has moved to a new time. */
 export default function AppointmentRescheduledEmail() {
   return (
     <TransactionalLayout preview="Your booking has moved. Here's the new time.">

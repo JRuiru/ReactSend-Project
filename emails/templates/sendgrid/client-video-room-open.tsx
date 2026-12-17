@@ -13,7 +13,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_VIDEO_ROOM_OPEN: the room for a video session is open to join. */
+/** client_video_room_open: the room for a video session is open to join. */
 export default function VideoRoomOpenEmail() {
   return (
     <TransactionalLayout preview="Your video room is open. Join when you're ready.">

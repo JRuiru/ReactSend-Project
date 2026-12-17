@@ -11,7 +11,7 @@ import {
   field,
 } from "../../components/Transactional";
 
-/** CLIENT_GROUP_UPDATED: tells the booker of a group session that a guest answered their invitation. */
+/** client_group_updated: tells the booker of a group session that a guest answered their invitation. */
 export default function GroupUpdatedEmail() {
   return (
     <TransactionalLayout preview="One of your guests has answered.">

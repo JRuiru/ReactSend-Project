@@ -16,7 +16,7 @@ import {
 } from "../../components/Transactional";
 
 /**
- * CLIENT_WELCOME: the first email anybody gets from us, and the first thing SeeMyHealth says to them
+ * client_welcome: the first email anybody gets from us, and the first thing SeeMyHealth says to them
  * outside the app. Sent once they have typed their name on onboarding's first screen (accounts'
  * PersonNamed), so first_name is that name; blank, the heading and greeting go without it.
  *
