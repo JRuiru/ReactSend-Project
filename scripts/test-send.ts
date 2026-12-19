@@ -3,8 +3,7 @@
  *
  * Usage:
  *   npm run test-send -- client-welcome you@email.com
- *   npm run test-send -- password-reset you@email.com
- *   npm run test-send -- appointment-reminder you@email.com
+ *   npm run test-send -- client-booking-reminder you@email.com
  */
 import "dotenv/config";
 import sgMail from "@sendgrid/mail";
@@ -46,33 +45,10 @@ const TEST_DATA: Record<string, Record<string, string>> = {
     duration: "30 minutes",
     time_until: "24 hours",
   },
-  "challenge-won": {
-    first_name: "John",
-    challenge_name: "10K Steps Daily",
-    challenge_category: "MOVEMENT",
-    challenge_type: "Steps",
-    goal_type: "Most Total",
-    final_rank: "#1",
-    your_score: "142,500",
-    total_participants: "24",
-    start_date: "Apr 1, 2026",
-    end_date: "Apr 30, 2026",
-    duration: "30 days",
-    achievement_name: "Steps Champion",
-    personal_best: "18,200 steps",
-    longest_streak: "22",
-    improvement: "+34%",
-  },
   "client-family-request": {
     first_name: "Sarah",
     inviter_name: "John",
     invite_id: "invite-001",
-  },
-  "password-reset": {
-    first_name: "John",
-    email: "john@example.com",
-    reset_token: "test-token-abc123",
-    expiry_time: "30 minutes",
   },
   "client-health-report": {
     first_name: "John",
@@ -118,78 +94,6 @@ const TEST_DATA: Record<string, Record<string, string>> = {
     avg_mood: "Good",
     journal_count: "12",
     mood_streak: "8",
-  },
-  "challenge-invite": {
-    first_name: "John",
-    inviter_name: "Sarah",
-    challenge_name: "30-Day Step Challenge",
-    challenge_category: "MOVEMENT",
-    challenge_description: "Walk 10,000 steps every day for 30 days. The person with the most total steps wins!",
-    challenge_goal: "10,000 steps/day",
-    challenge_id: "challenge-001",
-    start_date: "Jun 1, 2026",
-    end_date: "Jun 30, 2026",
-    duration: "30 days",
-    participant_count: "12",
-    goal_type: "Most Total",
-  },
-  "achievement-unlocked": {
-    first_name: "John",
-    achievement_icon: "🏆",
-    achievement_name: "Steps Champion",
-    achievement_description: "Walk over 10,000 steps every day for 30 consecutive days.",
-    earned_date: "May 7, 2026",
-    achievement_category: "Movement",
-    achievement_criteria: "10,000+ steps daily for 30 days straight",
-    total_achievements: "12",
-    achievements_remaining: "23",
-  },
-  "streak-milestone": {
-    first_name: "John",
-    streak_count: "30",
-    streak_category: "Movement",
-    streak_goal: "10,000 steps per day",
-    streak_start_date: "Apr 7, 2026",
-    personal_record: "45",
-    avg_performance: "11,240 steps/day",
-    milestone_14_icon: "✅",
-    milestone_30_icon: "✅",
-    milestone_60_icon: "⭕",
-    milestone_100_icon: "⭕",
-  },
-  "re-engagement": {
-    first_name: "John",
-    days_inactive: "14",
-    unsynced_days: "12",
-    active_goal: "Daily 10K Steps",
-    last_streak: "18",
-    friend_activity: "8",
-    active_challenges: "3",
-    new_feature_1_title: "AI Health Insights",
-    new_feature_1_desc: "Get personalized health recommendations powered by AI based on your data.",
-    new_feature_2_title: "Group Challenges",
-    new_feature_2_desc: "Create or join group challenges and compete with friends.",
-  },
-  "friend-request": {
-    first_name: "John",
-    requester_name: "Sarah Kimani",
-    requester_avatar_url: "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
-    requester_bio: "Fitness enthusiast on a wellness journey",
-    requester_challenges: "8",
-    requester_achievements: "15",
-    requester_friends: "42",
-    request_id: "req-001",
-  },
-  "group-invite": {
-    first_name: "John",
-    inviter_name: "Sarah Kimani",
-    group_name: "Nairobi Runners",
-    group_description: "A community of runners in Nairobi pushing each other to hit new milestones.",
-    member_count: "34",
-    group_category: "Running & Cardio",
-    created_date: "Jan 15, 2026",
-    active_challenges: "2",
-    group_id: "group-001",
   },
 };
 
