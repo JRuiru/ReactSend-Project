@@ -165,6 +165,13 @@
     "type": "client_email_verification",
     "sendgrid_template_id": "d-4cc219dba5824cbfaec9541321ee53cb"
   },
+  "password-reset": {
+    "name": "Account: Password Reset",
+    "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",
+    "module": "password-reset",
+    "type": "password_reset",
+    "sendgrid_template_id": "d-703d5f7312c94f779e22727fead26dda"
+  },
   "client-package-refunded": {
     "name": "Client: Package Refunded",
     "subject": "{{#if subject}}{{{subject}}}{{else}}A note from SeeMyHealth{{/if}}",

@@ -615,6 +615,17 @@
         "mailto:{{email}}?subject=Re:%20Your%20SeeMyHealth%20enquiry&cc=sales@seemyhealth.ai"
       ]
     },
+    "sendgrid/password-reset": {
+      "type": "password_reset",
+      "links": [
+        "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+        "https://imagedelivery.net/NnC2JvU8j4bgBbmedVhjJg/logo/public",
+        "https://seemyhealth.ai",
+        "mailto:{{support_email}}",
+        "{{action_url}}",
+        "{{reset_url}}"
+      ]
+    },
     "sendgrid/practice-created": {
       "type": null,
       "links": [
